@@ -1,0 +1,34 @@
+\chapter{Parts of the article that are not formalized}\label{chap:leftout}
+
+The following statements are in the article and have \textbf{no Lean counterpart}. No result above depends on them.
+
+\begin{corollary}[Dimension of the quotient]\label{cor:dimension}
+\leftout
+\uses{thm:theorem_A, def:quotient_points}
+$\Mbar$ is an irreducible normal projective variety of dimension $4$.
+\end{corollary}
+
+In Lean only the local statement at $o$ is proved (Theorem~\ref{thm:smooth}).
+
+\begin{proposition}[The quotient at a stable point]\label{prop:stable_points}
+\leftout
+\uses{def:stability, def:quotient_points}
+Let $[f]$ be stable, with stabilizer $\Gamma_f\subset\Gamma$ and normal space $N_f$ to its orbit. Then $\Gamma_f$ is
+finite, $\dim N_f=4$, and $\Mbar$ at $\pi([f])$ is \'etale locally isomorphic to $N_f/\Gamma_f$ at $0$.
+\end{proposition}
+
+This needs Luna's full slice theorem, which is not among the assumed inputs.
+
+\begin{corollary}[The locus of singular surfaces is closed]\label{cor:disc_closed}
+\leftout
+\uses{def:sing_locus, def:quotient_points}
+$\mathcal D$ is closed in all of $\Mbar$.
+\end{corollary}
+
+This uses that images of closed invariant sets are closed, a part of the quotient theorem that is not assumed.
+Corollary~\ref{cor:discriminant} proves it near $o$.
+
+\begin{remark}
+The examples of the article (Cayley's cubic and $wxy+z^3+x^3=0$) are not formalized either. The article's splitting
+lemma is not formalized, because the proof here does not use it.
+\end{remark}

@@ -1,0 +1,127 @@
+\chapter{Definitions}\label{chap:definitions}
+
+\begin{definition}[Cubic forms]\label{def:cubic_forms}
+\lean{CubicGIT.CubicForm, CubicGIT.Mon3, CubicGIT.subst}
+\leanok
+$V=k[x,y,z,w]_3$ is the space of cubic forms and $\SL_4$ acts on it by linear substitution: $g$ sends
+the variable $x_j$ to $\sum_ig_{ij}x_i$. This is a left action. There are $20$ cubic monomials.
+\end{definition}
+
+\begin{definition}[Stability]\label{def:stability}
+\lean{CubicGIT.evalAt, CubicGIT.IsInvariant, CubicGIT.Semistable, CubicGIT.SameOrbit, CubicGIT.InOrbitClosure, CubicGIT.ClosedOrbit, CubicGIT.projStab, CubicGIT.Polystable, CubicGIT.Stable}
+\leanok
+\uses{def:cubic_forms}
+A form $f$ is \emph{semistable} if some homogeneous $\SL_4$-invariant polynomial of positive degree in
+the coefficients does not vanish at $f$, and \emph{unstable} otherwise. It is \emph{polystable} if it is
+semistable and its orbit in $\PP V$ is closed in the semistable locus $\PP V^{\sst}$. It is
+\emph{stable} if it is polystable and the stabilizer of $[f]$ in $\SL_4$ is finite. Orbit closures are
+defined by the vanishing of homogeneous polynomials.
+\end{definition}
+
+\begin{definition}[Points of the quotient]\label{def:quotient_points}
+\lean{CubicGIT.GITEquiv, CubicGIT.gitSetoid, CubicGIT.Mbar}
+\leanok
+\uses{def:cubic_forms, def:stability}
+Two forms are \emph{GIT equivalent} if exactly the same homogeneous invariants vanish at them. The set
+of points of $\Mbar$ is the set of semistable forms modulo GIT equivalence.
+\end{definition}
+
+\begin{definition}[One-parameter subgroups]\label{def:one_ps}
+\lean{CubicGIT.OnePS, CubicGIT.HasLimit}
+\leanok
+\uses{def:cubic_forms}
+A one-parameter subgroup of $\SL_4$ is a group homomorphism $\rho\colon k^\times\to\SL_4(k)$ whose
+entries are Laurent polynomials. We write $\lim_{t\to0}\rho(t)\cdot f=h$ if $t\mapsto\rho(t)\cdot f$
+extends to a polynomial curve with value $h$ at $t=0$.
+\end{definition}
+
+\begin{definition}[Families of monomials]\label{def:families}
+\lean{CubicGIT.N1, CubicGIT.N2, CubicGIT.N3, CubicGIT.U1, CubicGIT.U2, CubicGIT.U3, CubicGIT.wt, CubicGIT.SuppIn, CubicGIT.UpToCoords}
+\leanok
+\uses{def:cubic_forms}
+The weight of $x^ay^bz^cw^d$ for $r\in\ZZ^4$ is $ar_0+br_1+cr_2+dr_3$. The six families of cubic
+monomials are given by the conditions
+\[
+N_1: d\le a,\quad N_2: 2d\le a+b,\quad N_3: c+d\le2a,
+\]
+\[
+U_1: b+c+d<3a,\quad U_2: 5d<3a+b+c,\quad U_3: c+5d<3a+3b .
+\]
+A form lies in a family \emph{up to coordinates} if after an invertible linear change of variables all
+its monomials satisfy the condition.
+\end{definition}
+
+\begin{definition}[Singular points of type $A_n$]\label{def:type_A}
+\lean{CubicGIT.SingularAt, CubicGIT.localEq, CubicGIT.IsTypeA}
+\leanok
+\uses{def:cubic_forms}
+A point $p\ne0$ of $k^4$ is a singular point of $\{f=0\}$ if $f$ and its partial derivatives vanish at
+$p$. It is of \emph{type $A_n$} if in some affine chart at $p$, with local equation $g$, there is an
+isomorphism of $k$-algebras $k[[X,Y,Z]]/(g)\cong k[[X,Y,Z]]/(XY+Z^{n+1})$.
+\end{definition}
+
+\begin{definition}[The boundary form]\label{def:f0}
+\lean{CubicGIT.f₀}
+\leanok
+\uses{def:cubic_forms}
+$f_0=xyz+w^3$.
+\end{definition}
+
+\begin{definition}[The slice and the group $H$]\label{def:slice}
+\lean{CubicGIT.hMat, CubicGIT.sliceAct, CubicGIT.sliceForm, CubicGIT.sliceAt, CubicGIT.HInvariant, CubicGIT.invAlg, CubicGIT.HClosed}
+\leanok
+\uses{def:cubic_forms, def:f0}
+For $(u,v)\in W=k^6$ put
+\[
+F_{u,v}=xyz+w^3+u_1x^3+u_2y^3+u_3z^3+v_1x^2w+v_2y^2w+v_3z^2w .
+\]
+$H=T\rtimes S_3$ is the group of pairs $(\sigma,a)$ with $\sigma\in S_3$ and $a_1a_2a_3=1$. It acts on
+$W$ by $u_i\mapsto a_i^3u_i$, $v_i\mapsto a_i^2v_i$ and by permuting the indices. $k[W]^H$ is the
+algebra of $H$-invariant polynomials.
+\end{definition}
+
+\begin{definition}[The four invariants]\label{def:inv_gen}
+\lean{CubicGIT.invGen}
+\leanok
+$A=v_1v_2v_3$, $B=u_1u_2u_3$, and $E_1,E_2$ are defined by
+$\prod_i(v_i^3+\sigma u_i^2)=A^3+\sigma E_1+\sigma^2E_2+\sigma^3B^2$.
+\end{definition}
+
+\begin{definition}[Terms used in Luna's lemma]\label{def:luna_terms}
+\lean{CubicGIT.IsRegularAction, CubicGIT.PointOrbitClosed, CubicGIT.invMap}
+\leanok
+For a $k$-algebra $A$ on which $\SL_4$ acts: the action is \emph{algebraic} if each $g\cdot a$ is
+polynomial in the entries of $g$; the orbit of a $k$-point of $\Spec A$ is \emph{closed} if every
+$k$-point at which all functions vanishing on the orbit vanish lies in the orbit. An equivariant map
+$A\to B$ induces a map $A^{\SL_4}\to B^{\SL_4}$.
+\end{definition}
+
+\begin{definition}[A chart of the quotient at $o$]\label{def:chart}
+\lean{CubicGIT.ChartData, CubicGIT.chartRing, CubicGIT.chartEval, CubicGIT.LocalRingAt, CubicGIT.ChartData.ringA}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0}
+Let $I$ be an invariant, homogeneous of degree $d>0$, with $I(f_0)\ne0$. The \emph{chart ring} is
+$(k[V]^{\SL_4}[1/I])_0$, the ring of functions of the affine open set $D_+(I)\ni o$ of $\Mbar$. A form
+$f$ with $I(f)\neq0$ gives a point of the chart, by evaluation. The local ring of $\Mbar$ at that point is
+the localization of the chart ring there. The ring of functions of $X=\pi^{-1}(D_+(I))$ is
+$(k[V][1/I])_0$.
+\end{definition}
+
+\begin{definition}[The model of $\Gamma\times^HW_\theta$]\label{def:model}
+\lean{CubicGIT.Yp, CubicGIT.ringB, CubicGIT.SliceData, CubicGIT.phi}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0, def:slice, def:chart, lem:equivariant}
+Let $\Gamma=\PGL_4$, let $\theta\in k[W]^H$ and $W_\theta=\{\theta\ne0\}$. The ring of functions of
+$\Gamma\times^HW_\theta$ is modelled by the regular functions on $\GL_4\times W_\theta$ that are constant
+on the orbits of $k^\times\times H$. If $I(F_s)\ne0$ on $W_\theta$, the map
+$\varphi\colon[g,s]\mapsto g\cdot[F_s]$ to $X$ is given on rings by $\varphi^*$.
+\end{definition}
+
+\begin{definition}[The locus of singular surfaces]\label{def:sing_locus}
+\lean{CubicGIT.singIdeal, CubicGIT.RegularQuotient, CubicGIT.discInv}
+\leanok
+\uses{def:cubic_forms, def:stability, def:type_A, def:slice, def:inv_gen, def:chart, thm:invariants}
+In a chart, the ideal of the locus $\mathcal D$ of singular surfaces consists of the functions that vanish
+at every form of the chart that has a singular point. It is a radical ideal. On the slice, put
+$\Delta_i=4v_i^3+27u_i^2$ and $\Delta=\Delta_1\Delta_2\Delta_3$.
+\end{definition}

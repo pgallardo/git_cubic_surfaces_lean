@@ -1,0 +1,172 @@
+\chapter{One-parameter subgroups and maximal families}\label{chap:families}
+
+\section{Orbits and limits}
+
+\begin{lemma}[Stability depends only on the orbit]\label{lem:orbit_invariance}
+\lean{CubicGIT.Semistable.of_sameOrbit, CubicGIT.Stable.of_sameOrbit, CubicGIT.GITEquiv.of_sameOrbit}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points}
+If $h=c\,(g\cdot f)$ with $g\in\SL_4$ and $c\ne0$, then $f$ and $h$ are GIT equivalent, and if $f$ is
+semistable or stable, so is $h$.
+\end{lemma}
+\begin{proof}
+\leanok
+An invariant of degree $d$ satisfies $P(c\,g\cdot f)=c^dP(f)$. The closure of an orbit depends only on the
+orbit, and the stabilizers of $[f]$ and $[h]$ are conjugate.
+\end{proof}
+
+\begin{lemma}[Orbit closures and the quotient]\label{lem:closure_git}
+\lean{CubicGIT.GITEquiv.of_inOrbitClosure}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points}
+If $h$ is semistable and lies in the closure of the orbit of $f$, then $f$ and $h$ are GIT equivalent.
+\end{lemma}
+\begin{proof}
+\leanok
+An invariant that vanishes at $f$ vanishes on its orbit, hence at $h$. Conversely let $P$ be an invariant
+of degree $d$ with $P(h)=0$, and choose an invariant $Q$ of degree $e>0$ with $Q(h)\ne0$. The polynomial
+$Q(f)^dP^e-P(f)^eQ^d$ vanishes on the orbit of $f$, hence at $h$. So $P(f)^eQ(h)^d=0$ and $P(f)=0$.
+\end{proof}
+
+\begin{lemma}[Hilbert--Mumford, easy direction]\label{lem:hm_easy}
+\lean{CubicGIT.not_semistable_of_limit_zero, CubicGIT.not_stable_of_limit}
+\leanok
+\uses{def:cubic_forms, def:stability, def:one_ps}
+If $\lim_{t\to0}\rho(t)\cdot f=0$ for some $\rho$, then $f$ is unstable. If the limit exists for a nontrivial
+$\rho$, then $f$ is not stable.
+\end{lemma}
+\begin{proof}
+\leanok
+For an invariant $P$, the polynomial $t\mapsto P(\rho(t)\cdot f)$ is constant on $k^\times$, so it equals its
+value at the limit. This gives the first claim. For the second, the limit $h$ is fixed by $\rho$ and lies in
+the closure of the orbit of $f$. If $f$ were stable, $h$ would be semistable and so in the orbit of $f$. Then
+the stabilizer of $[f]$ would be infinite.
+\end{proof}
+
+\begin{lemma}[Diagonalization]\label{lem:diagonalization}
+\lean{CubicGIT.OnePS.exists_diagonal}
+\leanok
+\uses{def:one_ps}
+For every one-parameter subgroup $\rho$ of $\SL_4$ there are $g\in\SL_4$ and integers
+$r_0\ge r_1\ge r_2\ge r_3$ with sum $0$ such that $g\,\rho(t)\,g^{-1}=\diag(t^{r_0},\dots,t^{r_3})$.
+\end{lemma}
+\begin{proof}
+\leanok
+Write $\rho(t)=\sum_nt^nA_n$. Comparing coefficients in $\rho(st)=\rho(s)\rho(t)$ gives $A_nA_m=\delta_{nm}A_n$,
+and $\rho(1)=1$ gives $\sum A_n=1$. So $k^4$ is the direct sum of the images of the $A_n$, and $\rho(t)$ acts
+by $t^n$ on the $n$-th. Take a basis adapted to this sum, ordered by decreasing $n$, and rescale one vector to
+get determinant $1$. The sum of the weights is $0$ because $\det\rho(t)=1$.
+\end{proof}
+
+\begin{lemma}[Limits of diagonal subgroups]\label{lem:diagonal_limits}
+\lean{CubicGIT.nonneg_of_hasLimit_diag, CubicGIT.pos_of_hasLimit_diag_zero, CubicGIT.exists_hasLimit_diag, CubicGIT.hasLimit_diag_zero}
+\leanok
+\uses{def:cubic_forms, def:one_ps}
+Let $\lambda(t)=\diag(t^{r_0},\dots,t^{r_3})$ with $\sum r_i=0$. The limit of $\lambda(t)\cdot f$ exists if and
+only if all monomials of $f$ have weight $\ge0$, and it is $0$ if and only if they all have weight $>0$.
+\end{lemma}
+\begin{proof}
+\leanok
+The coefficient of a monomial $m$ in $\lambda(t)\cdot f$ is $c_mt^{n}$, where $n$ is the weight of $m$. If
+$c_m\ne0$ and $n<0$, this is not a polynomial in $t$.
+\end{proof}
+
+\begin{lemma}[From $\GL_4$ to $\SL_4$]\label{lem:gl_to_sl}
+\lean{CubicGIT.sameOrbit_of_subst}
+\leanok
+\uses{def:cubic_forms, def:stability}
+If $h$ is obtained from $f$ by an invertible linear substitution and rescaling, then $[f]$ and $[h]$ lie in the
+same $\SL_4$-orbit.
+\end{lemma}
+\begin{proof}
+\leanok
+Multiply the matrix by a fourth root of the inverse of its determinant. This multiplies the form by a scalar.
+\end{proof}
+
+\begin{corollary}[Numerical criterion on supports]\label{cor:hm_support}
+\lean{CubicGIT.not_stable_iff_supp, CubicGIT.not_semistable_iff_supp}
+\leanok
+\uses{def:cubic_forms, def:stability}
+Let $f\ne0$. Then $f$ is not stable (respectively, unstable) if and only if there are $g\in\SL_4$ and a nonzero
+$r\in\ZZ^4$, decreasing with sum $0$, such that all monomials of $g\cdot f$ have weight $\ge0$
+(respectively, $>0$).
+\end{corollary}
+\begin{proof}
+\leanok
+\uses{def:one_ps, ax:hilbert_mumford, lem:orbit_invariance, lem:hm_easy, lem:diagonalization, lem:diagonal_limits}
+Apply Axiom~\ref{ax:hilbert_mumford}, diagonalize the subgroup and read off the limit. The converse is
+Lemma~\ref{lem:hm_easy}.
+\end{proof}
+
+\section{The maximal families}
+
+\begin{proposition}[Maximal families for stability]\label{prop:max_N}
+\lean{CubicGIT.maxN, CubicGIT.N_not_subset}
+\leanok
+\uses{def:families}
+Let $r\ne0$ be decreasing with sum $0$. The set of cubic monomials of weight $\ge0$ is contained in $N_1$, $N_2$ or
+$N_3$. None of these three is contained in another.
+\end{proposition}
+\begin{proof}
+\leanok
+If $r_1>0$, a monomial outside $N_2$ has weight at most $r_0+r_2+r_3=-r_1<0$. If $r_1=r_2=0$, the condition is that
+of $N_1$. Otherwise $r_2<0$ and $r_1\le0$, and a monomial outside $N_3$ has weight at most $2r_1+r_2<0$. The
+monomials $xzw$, $y^2w$, $xw^2$ and $z^3$ show the last claim.
+\end{proof}
+
+\begin{proposition}[Maximal families for semistability]\label{prop:max_U}
+\lean{CubicGIT.maxU, CubicGIT.U_not_subset}
+\leanok
+\uses{def:families}
+Let $r$ be decreasing with sum $0$. The set of cubic monomials of weight $>0$ is contained in $U_1$, $U_2$ or $U_3$.
+None of these three is contained in another.
+\end{proposition}
+\begin{proof}
+\leanok
+If $r_1\le0$, a monomial without $x$ has weight at most $3r_1\le0$, which gives $U_1$. If $r_1>0$ and $r_2\ge0$, a
+monomial outside $U_2$ has weight at most $r_0+r_1+r_3=-r_2\le0$. If $r_1>0$ and $r_2<0$, a monomial outside $U_3$
+has weight at most $\max(3r_2,-r_1)<0$. The monomials $xw^2$, $z^3$ and $y^2w$ show the last claim.
+\end{proof}
+
+\begin{theorem}[Stability by families]\label{thm:combinatorial}
+\lean{CubicGIT.stable_iff, CubicGIT.semistable_iff}
+\leanok
+\uses{def:cubic_forms, def:stability, def:families}
+Let $f\neq0$. Then $f$ is stable if and only if, up to coordinates, it lies in none of $N_1,N_2,N_3$. It is
+semistable if and only if, up to coordinates, it lies in none of $U_1,U_2,U_3$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{def:one_ps, lem:orbit_invariance, lem:hm_easy, lem:diagonal_limits, cor:hm_support, prop:max_N, prop:max_U}
+Combine Corollary~\ref{cor:hm_support} with Propositions~\ref{prop:max_N} and~\ref{prop:max_U}. For the converse, each
+family is the set of monomials of weight $\ge0$ (or $>0$) for an explicit $r$: $(1,0,0,-1)$, $(1,1,0,-2)$,
+$(2,0,-1,-1)$ for the $N_i$, and $(3,-1,-1,-1)$, $(3,1,1,-5)$, $(3,3,-1,-5)$ for the $U_i$.
+\end{proof}
+
+\begin{lemma}[One family of each kind is enough]\label{lem:reduce}
+\lean{CubicGIT.reduce_N2, CubicGIT.reduce_N3, CubicGIT.reduce_U1, CubicGIT.reduce_U2}
+\leanok
+\uses{def:cubic_forms, def:families}
+Up to coordinates, every form in $N_2$ or $N_3$ lies in $N_1$, and every form in $U_1$ or $U_2$ lies in $U_3$.
+\end{lemma}
+\begin{proof}
+\leanok
+A binary form of positive degree over $k$ has a nontrivial zero, which can be moved to a coordinate point. For
+$N_2$, $f=w\,q(x,y)+c(x,y,z)$ and one makes $x$ a factor of $q$. For $N_3$, $f=x\,q+ay^3$ and one moves a zero of
+$q(0,0,z,w)$ to $(0,1)$. For $U_1$, $f=x\,q$; one moves a zero of $q(0,y,z,w)$ to $(0,0,1)$ and then makes the
+coefficient of $xw$ a form in $x,y$. For $U_2$, $f=a\,wx^2+c(x,y,z)$ and one moves a zero of $c(0,y,z)$ to $(0,1)$.
+\end{proof}
+
+\begin{corollary}[Normal forms]\label{cor:normal_forms}
+\lean{CubicGIT.not_stable_iff_N1, CubicGIT.not_semistable_iff_U3}
+\leanok
+\uses{def:cubic_forms, def:stability, def:families}
+Let $f\ne0$. Then $f$ is not stable if and only if up to coordinates it lies in $N_1$, that is
+$f=wx\,\ell(x,y,z)+c(x,y,z)$. It is unstable if and only if up to coordinates it lies in $U_3$, that is
+$f=w\,q(x,y)+c(x,y,z)$ with no $z^3$ term in $c$.
+\end{corollary}
+\begin{proof}
+\leanok
+\uses{thm:combinatorial, lem:reduce}
+Theorem~\ref{thm:combinatorial} and Lemma~\ref{lem:reduce}.
+\end{proof}

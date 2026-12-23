@@ -1,0 +1,850 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=(\alph*)}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Mbar}{\overline{M}}
+\newcommand{\wt}[2]{\langle #1,#2\rangle}
+\newcommand{\sst}{\mathrm{ss}}
+\newcommand{\st}{\mathrm{s}}
+\newcommand{\git}{/\!\!/}
+\newcommand{\gl}{\mathfrak{gl}}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ord}{ord}
+
+\title[The GIT quotient of cubic surfaces]{The GIT quotient of cubic surfaces\\ via maximal destabilized families}
+\author{[Author]}
+\subjclass[2020]{Primary 14L24; Secondary 14J26, 14D20, 14J17}
+\keywords{Cubic surfaces, geometric invariant theory, Hilbert--Mumford criterion, Luna slice theorem}
+
+\begin{document}
+\begin{abstract}
+We give a detailed account of the GIT quotient of the space of cubic surfaces in $\PP^3$ by
+$\SL_4$. We determine the maximal families of cubic forms destabilized by a one-parameter
+subgroup, and deduce that a cubic surface is stable if and only if its singularities are at worst
+$A_1$, and semistable if and only if they are at worst $A_1$ or $A_2$. We show that the only
+strictly polystable orbit is that of the surface $xyz+w^3=0$, so that the GIT boundary is a single
+point. Finally, we use Luna's slice theorem to describe the quotient near this point, where it is
+smooth. The results are classical, and the proofs are elementary apart from the general theorems
+of geometric invariant theory that we cite.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The classification of stable and semistable cubic surfaces goes back to Hilbert~\cite{Hil93}. In
+the language of geometric invariant theory it appears in Mumford's book
+\cite[Ch.~4, \S2]{MFK94}, and an account close to ours in spirit is in Beauville's
+survey~\cite{Bea09}. The aim of this paper is to give complete proofs organized around
+\emph{maximal destabilized families}: the finitely many maximal sets of monomials that a
+one-parameter subgroup can destabilize. This method is used systematically
+for other hypersurfaces and pairs, for example in \cite{Laz09,GMG18}. For cubic surfaces it can be
+carried out by hand.
+
+Let $k$ be an algebraically closed field of characteristic $0$, let $V=k[x,y,z,w]_3$ be the space
+of cubic forms, and let $\Mbar=\PP V^{\sst}\git\SL_4$ be the GIT quotient, with quotient map
+$\pi\colon\PP V^{\sst}\to\Mbar$. Our main results are the following.
+
+\begin{maintheorem}[Theorem~\ref{geometric}]
+A cubic surface is stable if and only if each of its singular points is of type $A_1$. It is
+semistable if and only if each of its singular points is of type $A_1$ or $A_2$.
+\end{maintheorem}
+
+\begin{maintheorem}[Theorem~\ref{polystable} and Corollary~\ref{boundary}]
+The surface $xyz+w^3=0$, which has three $A_2$ points, is up to projective equivalence the only
+strictly polystable cubic surface. Hence the GIT boundary $\Mbar\setminus(\PP V^{\st}/\SL_4)$ is a
+single point $o$. The fibre $\pi^{-1}(o)$ consists of the cubic surfaces whose singularities are of
+type $A_1$ or $A_2$, with at least one $A_2$ point.
+\end{maintheorem}
+
+\begin{maintheorem}[Theorems~\ref{explicitslice} and~\ref{local}, Corollary~\ref{discriminant}]
+The stabilizer of $xyz+w^3$ in $\PGL_4$ is $H=\Gm^2\rtimes S_3$, and an \'etale slice to its orbit
+is given by an open subset of
+\[
+\bigl\{xyz+w^3+u_1x^3+u_2y^3+u_3z^3+v_1x^2w+v_2y^2w+v_3z^2w\bigr\}\cong W=k^6 .
+\]
+A point of this open subset is stable if and only if $(u_i,v_i)\neq(0,0)$ for $i=1,2,3$. Moreover
+$W\git H\cong\mathbb{A}^4$, so $\Mbar$ is smooth at $o$. The locus of singular surfaces in $\Mbar$
+is also smooth at $o$.
+\end{maintheorem}
+
+The last statement agrees with the classical isomorphism $\Mbar\cong\PP(1,2,3,4,5)$, which we do
+not use.
+
+\subsection*{Outline}
+Section~\ref{sec:prelim} fixes notation and recalls the general theorems that we need.
+Section~\ref{sec:families} determines the maximal families. Section~\ref{sec:stability} translates
+them into singularities. Section~\ref{sec:boundary} treats strictly polystable points and the GIT
+boundary. Section~\ref{sec:luna} applies Luna's slice theorem.
+
+\subsection*{Conventions}
+Varieties are over $k$ and points are closed points. We write $\Gm$ for the multiplicative group.
+A \emph{cubic surface} is the scheme $\{f=0\}\subset\PP^3$ for a nonzero $f\in V$. It may be
+reducible or non-reduced.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Stability and quotients}
+The group $G=\SL_4$ acts on $V$, and hence on $\PP V\cong\PP^{19}$, by linear changes of
+coordinates.
+
+\begin{definition}
+Let $0\ne f\in V$. The point $[f]\in\PP V$ is \emph{semistable} if some homogeneous $G$-invariant
+polynomial of positive degree on $V$ does not vanish at $f$, and \emph{unstable} otherwise. Let
+$\PP V^{\sst}$ be the open set of semistable points. A semistable point is \emph{polystable} if its
+orbit is closed in $\PP V^{\sst}$. It is \emph{stable} if it is polystable with finite stabilizer
+in $G$. A semistable (polystable) point that is not stable is called \emph{strictly} semistable
+(polystable).
+\end{definition}
+
+We use the same words for $f$ and for the surface $\{f=0\}$. Stable points in this sense are called
+\emph{properly stable} in \cite{MFK94}. Since $\GL_4$ is generated by $\SL_4$ and the scalars, the
+groups $\GL_4$, $\SL_4$ and $\PGL_4$ have the same orbits on $\PP V$. We therefore allow arbitrary
+invertible linear changes of coordinates and rescaling of $f$.
+
+\begin{theorem}[Mumford; see {\cite[Thm.~1.10]{MFK94}}]\label{quotient}
+There is a projective variety $\Mbar=\PP V^{\sst}\git G$ and a surjective affine $G$-invariant
+morphism $\pi\colon\PP V^{\sst}\to\Mbar$ with the following properties.
+\begin{enumerate}
+\item If $U\subset\Mbar$ is open and affine, then $\pi^{-1}(U)$ is affine and
+$\mathcal{O}(U)=\mathcal{O}(\pi^{-1}(U))^G$.
+\item The image under $\pi$ of a closed $G$-stable subset is closed.
+\item Two points have the same image if and only if the closures of their orbits in $\PP V^{\sst}$
+meet. Every fibre of $\pi$ contains exactly one closed orbit.
+\item The stable points form an open set $\PP V^{\st}$, saturated for $\pi$, and $\pi$ restricts to
+a geometric quotient $\PP V^{\st}\to\PP V^{\st}/G$ onto an open subset of $\Mbar$.
+\end{enumerate}
+\end{theorem}
+
+A subset of the source of a quotient map is \emph{saturated} if it is a union of fibres.
+
+\subsection{One-parameter subgroups}
+
+\begin{definition}
+A \emph{normalized one-parameter subgroup} (1-PS) is a nonzero integer vector
+$\lambda=(r_0,r_1,r_2,r_3)$ such that $r_0\ge r_1\ge r_2\ge r_3$ and $\sum r_i=0$. It acts on $V$ by
+\[
+(\lambda(t)\cdot f)(x,y,z,w)=f(t^{r_0}x,t^{r_1}y,t^{r_2}z,t^{r_3}w),\qquad t\in\Gm .
+\]
+The \emph{weight} of a monomial $m=x^ay^bz^cw^d$ is $\wt m\lambda=ar_0+br_1+cr_2+dr_3$, so that
+$\lambda(t)\cdot m=t^{\wt m\lambda}m$. We put
+\[
+M_{\ge0}(\lambda)=\{m:\wt m\lambda\ge0\},\qquad
+M_{>0}(\lambda)=\{m:\wt m\lambda>0\},
+\]
+where $m$ runs over the $20$ monomials of degree $3$. The \emph{support} $\supp f$ is the set of
+monomials with nonzero coefficient in $f$.
+\end{definition}
+
+\begin{theorem}[Hilbert--Mumford criterion {\cite[Thm.~2.1]{MFK94}}]\label{hm}
+Let $0\ne f\in V$.
+\begin{enumerate}
+\item $f$ is unstable if and only if there is a 1-PS $\rho\colon\Gm\to G$ with
+$\lim_{t\to0}\rho(t)\cdot f=0$.
+\item $f$ is not stable if and only if there is a nontrivial 1-PS $\rho\colon\Gm\to G$ such that
+$\lim_{t\to0}\rho(t)\cdot f$ exists in $V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{hmsupp}
+Let $0\ne f\in V$. Then $f$ is not stable (respectively, unstable) if and only if there are $g\in G$
+and a normalized 1-PS $\lambda$ with $\supp(g\cdot f)\subseteq M_{\ge0}(\lambda)$ (respectively,
+$\supp(g\cdot f)\subseteq M_{>0}(\lambda)$).
+\end{corollary}
+\begin{proof}
+Every 1-PS $\rho$ of $G$ is diagonalizable with integer weights of sum $0$. After permuting the
+basis vectors (with a sign, to stay in $\SL_4$) the weights are decreasing. So
+$\rho=g^{-1}\lambda g$ for some $g\in G$, where $\lambda$ is normalized if $\rho$ is nontrivial.
+Since $\rho(t)\cdot f=g^{-1}\cdot(\lambda(t)\cdot(g\cdot f))$, the limit of $\rho(t)\cdot f$
+exists (is $0$) if and only if the same holds for $\lambda(t)\cdot(g\cdot f)$. If
+$g\cdot f=\sum c_mm$, then $\lambda(t)\cdot(g\cdot f)=\sum c_mt^{\wt m\lambda}m$. This has a limit
+as $t\to0$ if and only if all $m$ with $c_m\neq0$ have $\wt m\lambda\ge0$, and the limit is $0$ if
+and only if all these weights are positive.
+\end{proof}
+
+\subsection{Singularities of type \texorpdfstring{$A_n$}{A\_n}}
+An isolated surface singularity is of \emph{type $A_n$} ($n\ge1$) if its complete local ring is
+isomorphic to $k[[X,Y,Z]]/(XY+Z^{n+1})$. The quadratic part of $XY+Z^{n+1}$ has rank $3$ if $n=1$
+and rank $2$ if $n\ge2$. The rank of the quadratic part of a local equation does not depend on the
+choice of the equation or the coordinates.
+
+We need the following form of the splitting lemma; compare \cite[Thm.~I.2.47]{GLS07}. We include
+a proof because the description of the residual function $\rho$ is used below.
+
+\begin{lemma}[Splitting lemma]\label{splitting}
+Let $g\in(X,Y,Z)^2\subset k[[X,Y,Z]]$, and suppose that the Hessian matrix of $g$ with respect to
+$X,Y$ is invertible at the origin. Then there are unique $\xi,\eta\in Zk[[Z]]$ with
+\[
+\partial_Xg(\xi,\eta,Z)=\partial_Yg(\xi,\eta,Z)=0 .
+\]
+Put $\rho(Z)=g(\xi(Z),\eta(Z),Z)$. Then $g$ becomes $XY+\rho(Z)$ after an automorphism of
+$k[[X,Y,Z]]$. The singularity $\{g=0\}$ is of type $A_n$ if and only if $\ord\rho=n+1$.
+\end{lemma}
+\begin{proof}
+The existence and uniqueness of $\xi,\eta$ is the implicit function theorem for formal power
+series. After the substitution $X\mapsto X+\xi$, $Y\mapsto Y+\eta$ the derivatives
+$\partial_Xg,\partial_Yg$ vanish on $X=Y=0$. Hence
+\[
+g=\rho(Z)+aX^2+2bXY+cY^2,\qquad a,b,c\in k[[X,Y,Z]],
+\]
+and $ac-b^2$ is a unit. A constant linear change of $X,Y$ makes $a$ a unit. Then
+\[
+aX^2+2bXY+cY^2=a\Bigl(X+\tfrac baY\Bigr)^2+\tfrac{ac-b^2}{a}Y^2 .
+\]
+Units in $k[[X,Y,Z]]$ have square roots, so in new coordinates the right-hand side is
+$X'^2+Y'^2$, which is a product $X''Y''$ of two coordinates.
+
+If $\ord\rho=n+1$, then $\rho=\varepsilon Z^{n+1}$ with a unit $\varepsilon\in k[[Z]]$. Replacing $Z$ by
+$\varepsilon^{1/(n+1)}Z$ gives type $A_n$. Conversely, the dimension of
+$k[[X,Y,Z]]/(g,\partial_Xg,\partial_Yg,\partial_Zg)$ depends only on the complete local ring of
+the singularity. For $g=XY+\rho(Z)$ it is $\dim k[[Z]]/(\rho,\rho')=\ord\rho-1$, which is infinite
+if $\rho=0$. For $XY+Z^{n+1}$ it is $n$. So type $A_n$ implies $\ord\rho=n+1$.
+\end{proof}
+
+\begin{corollary}\label{A2}
+Let $g=XY+h(X,Y,Z)$ with $h\in(X,Y,Z)^3$, and let $e$ be the coefficient of $Z^3$ in $h$. Then
+$\{g=0\}$ has a singularity of type $A_2$ at the origin if and only if $e\ne0$.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{splitting}, the equations for $\xi,\eta$ are $\eta=-\partial_Xh(\xi,\eta,Z)$ and
+$\xi=-\partial_Yh(\xi,\eta,Z)$. Since $\partial_Xh,\partial_Yh\in(X,Y,Z)^2$ and
+$\xi,\eta\in(Z)$, both $\xi$ and $\eta$ have order at least $2$. So
+$\rho=\xi\eta+h(\xi,\eta,Z)=eZ^3+O(Z^4)$, and $\ord\rho=3$ if and only if $e\ne0$.
+\end{proof}
+
+\section{The maximal families}\label{sec:families}
+
+Throughout this section $\ell,q,c$ denote arbitrary (possibly zero) forms of degree $1,2,3$ in the
+indicated variables, and $a\in k$. Consider the six sets of monomials in Table~\ref{table}. A form
+is said to \emph{lie in} one of these sets if its support is contained in it. The third column gives
+the general form that lies in the set.
+
+\begin{table}[!ht]
+\begin{tabular}{@{}lll@{}}
+\toprule
+Set & $\lambda$ & Forms with support in the set\\
+\midrule
+$N_1=M_{\ge0}(\lambda)$ & $(1,0,0,-1)$ & $wx\,\ell(x,y,z)+c(x,y,z)$\\
+$N_2=M_{\ge0}(\lambda)$ & $(1,1,0,-2)$ & $w\,q(x,y)+c(x,y,z)$\\
+$N_3=M_{\ge0}(\lambda)$ & $(2,0,-1,-1)$ & $x\,q(x,y,z,w)+a\,y^3$\\
+\midrule
+$U_1=M_{>0}(\lambda)$ & $(3,-1,-1,-1)$ & $x\,q(x,y,z,w)$\\
+$U_2=M_{>0}(\lambda)$ & $(3,1,1,-5)$ & $a\,wx^2+c(x,y,z)$\\
+$U_3=M_{>0}(\lambda)$ & $(3,3,-1,-5)$ & $w\,q(x,y)+c(x,y,z)$, no $z^3$ term in $c$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The maximal families.}\label{table}
+\end{table}
+
+The third column follows from the weights. For $x^ay^bz^cw^d$ with $a+b+c+d=3$, the six
+conditions in the table are, in order:
+\[
+a\ge d,\quad a+b\ge2d,\quad 2a\ge c+d,\quad 3a>b+c+d,\quad 3a+b+c>5d,\quad 3a+3b>c+5d .
+\]
+For example, $a\ge d$ means $d=0$, or $d=1$ and $a\ge1$, which gives $N_1$. The condition
+$3a>b+c+d=3-a$ means $a\ge1$, which gives $U_1$. For $U_3$, if $d=0$ the condition is $3(3-c)>c$,
+that is $c\neq3$. If $d=1$ it is $3(2-c)>c+5$, that is $c=0$. It fails if $d\ge2$. The other cases
+are similar.
+
+If $\lambda$ is normalized, then replacing a variable in a monomial by a later one in the order
+$x,y,z,w$ does not increase the weight. We call this \emph{monotonicity}.
+
+\begin{proposition}\label{maxN}
+For every normalized $\lambda$, the set $M_{\ge0}(\lambda)$ is contained in $N_1$, $N_2$ or $N_3$.
+None of $N_1,N_2,N_3$ is contained in another.
+\end{proposition}
+\begin{proof}
+We distinguish three cases.
+
+\emph{Case 1: $r_1>0$.} The monomials outside $N_2$ are $xzw$, $yzw$, $z^2w$ and those divisible by
+$w^2$. By monotonicity each has weight at most $\wt{xzw}\lambda=r_0+r_2+r_3=-r_1<0$. Hence
+$M_{\ge0}(\lambda)\subseteq N_2$.
+
+\emph{Case 2: $r_1=r_2=0$.} Then $\lambda$ is a positive multiple of $(1,0,0,-1)$, so
+$M_{\ge0}(\lambda)=N_1$.
+
+\emph{Case 3: $r_1\le0$ and $(r_1,r_2)\neq(0,0)$.} Then $r_2\le r_1\le0$, and $r_2<0$. A monomial
+outside $N_3$ involves only $y,z,w$ and is not $y^3$. By monotonicity its weight is at most
+$\wt{y^2z}\lambda=2r_1+r_2<0$. Hence $M_{\ge0}(\lambda)\subseteq N_3$.
+
+For the last claim, $xzw\in N_1\setminus N_2$, $y^2w\in N_2\setminus N_1$,
+$xw^2\in N_3\setminus(N_1\cup N_2)$ and $z^3\in(N_1\cap N_2)\setminus N_3$.
+\end{proof}
+
+\begin{proposition}\label{maxU}
+For every normalized $\lambda$, the set $M_{>0}(\lambda)$ is contained in $U_1$, $U_2$ or $U_3$.
+None of $U_1,U_2,U_3$ is contained in another.
+\end{proposition}
+\begin{proof}
+\emph{Case 1: $r_1\le0$.} A monomial not divisible by $x$ has weight at most $3r_1\le0$. Hence
+$M_{>0}(\lambda)\subseteq U_1$.
+
+\emph{Case 2: $r_1>0$ and $r_2\ge0$.} The monomials outside $U_2$ are those divisible by $w$, other
+than $x^2w$. Each has weight at most $\wt{xyw}\lambda=r_0+r_1+r_3=-r_2\le0$. Hence
+$M_{>0}(\lambda)\subseteq U_2$.
+
+\emph{Case 3: $r_1>0$ and $r_2<0$.} The monomials outside $U_3$ are $z^3$, of weight $3r_2<0$, and
+$xzw$, $yzw$, $z^2w$ and those divisible by $w^2$, of weight at most $\wt{xzw}\lambda=-r_1<0$. Hence
+$M_{>0}(\lambda)\subseteq U_3$.
+
+For the last claim, $xw^2\in U_1\setminus(U_2\cup U_3)$, $z^3\in U_2\setminus(U_1\cup U_3)$ and
+$y^2w\in U_3\setminus(U_1\cup U_2)$.
+\end{proof}
+
+We say that $f$ lies in one of the families \emph{up to coordinates} if $g\cdot f$ lies in it for
+some $g\in\GL_4$.
+
+\begin{theorem}\label{combinatorial}
+Let $0\neq f\in V$. Then $f$ is stable if and only if, up to coordinates, it lies in none of
+$N_1,N_2,N_3$. It is semistable if and only if, up to coordinates, it lies in none of
+$U_1,U_2,U_3$.
+\end{theorem}
+\begin{proof}
+If $f$ is not stable, then by Corollary~\ref{hmsupp} and Proposition~\ref{maxN} some $g\cdot f$
+lies in some $N_i$. Conversely, suppose that $g\cdot f$ lies in $N_i$ with $g\in\GL_4$. Multiplying
+$g$ by a scalar does not change the support of $g\cdot f$, so we may assume $g\in\SL_4$. Since
+$N_i=M_{\ge0}(\lambda)$ for a normalized $\lambda$, Corollary~\ref{hmsupp} shows that $f$ is not
+stable. The second statement follows in the same way from Proposition~\ref{maxU}.
+\end{proof}
+
+Since $k$ is algebraically closed, one family of each kind is enough.
+
+\begin{lemma}\label{reduce}
+Up to coordinates, every form in $N_2$ or $N_3$ lies in $N_1$, and every form in $U_1$ or $U_2$
+lies in $U_3$.
+\end{lemma}
+\begin{proof}
+We use that a binary form of positive degree is a product of linear forms, and that a form of
+positive degree in at least two variables has a nontrivial zero.
+
+\emph{$N_2$.} Let $f=w\,q(x,y)+c(x,y,z)$. After a linear change of $x,y$ we have
+$q=x\,\ell(x,y)$, and $f$ lies in $N_1$.
+
+\emph{$N_3$.} Let $f=x\,q(x,y,z,w)+a\,y^3$. The binary form $q(0,0,z,w)$ has a nontrivial zero. After
+a linear change of $z,w$ this zero is $(0,1)$. Then $q$ has no $w^2$ term, so
+$q=w\,\ell(x,y,z)+q'(x,y,z)$ and $f=wx\,\ell+(xq'+ay^3)$ lies in $N_1$.
+
+\emph{$U_1$.} Let $f=x\,q(x,y,z,w)$. The form $q(0,y,z,w)$ has a nontrivial zero. After a linear
+change of $y,z,w$ this zero is $(0,0,1)$, so $q=w\,\ell(x,y,z)+q'(x,y,z)$. Write
+$\ell=\alpha x+\ell'(y,z)$. After a linear change of $y,z$ we may assume that $\ell'$ is a multiple
+of $y$, so $\ell=\ell(x,y)$. Then $f=w\cdot x\,\ell(x,y)+x\,q'(x,y,z)$, and $xq'$ has no $z^3$ term.
+So $f$ lies in $U_3$.
+
+\emph{$U_2$.} Let $f=a\,wx^2+c(x,y,z)$. The binary form $c(0,y,z)$ has a nontrivial zero. After a
+linear change of $y,z$ this zero is $(0,1)$. Then $c$ has no $z^3$ term, and $f$ lies in $U_3$.
+\end{proof}
+
+\section{Stable and semistable cubic surfaces}\label{sec:stability}
+
+Let $S=\{f=0\}$ be a cubic surface and let $p\in S$ be a singular point. Choose coordinates with
+$p=[0:0:0:1]$. Then $f$ has no terms $w^3,xw^2,yw^2,zw^2$, so
+\begin{equation}\label{singpoint}
+f=w\,Q(x,y,z)+c(x,y,z)
+\end{equation}
+with a quadratic form $Q$ and a cubic form $c$. A local equation of $S$ at $p$ is $Q+c=0$. In
+particular $p$ is of type $A_1$ if and only if $Q$ has rank $3$: if $\operatorname{rank}Q=3$ this
+is Lemma~\ref{splitting}, and the converse is the invariance of the rank.
+
+\begin{theorem}\label{geometric}
+Let $S$ be a cubic surface.
+\begin{enumerate}
+\item $S$ is stable if and only if every singular point of $S$ is of type $A_1$.
+\item $S$ is semistable if and only if every singular point of $S$ is of type $A_1$ or $A_2$.
+\end{enumerate}
+In particular smooth cubic surfaces are stable.
+\end{theorem}
+\begin{proof}
+(a) By Theorem~\ref{combinatorial} and Lemma~\ref{reduce}, $f$ is not stable if and only if, up to
+coordinates, $f=wx\,\ell(x,y,z)+c(x,y,z)$. If $f$ has this form, then $p=[0:0:0:1]$ is a singular
+point with $Q=x\ell$ of rank at most $2$, so $p$ is not of type $A_1$. Conversely, let $p$ be a
+singular point that is not of type $A_1$, and choose coordinates as in~\eqref{singpoint}. Then $Q$
+has rank at most $2$, so it is a product of two linear forms. After a linear change of $x,y,z$ we
+have $Q=x\,\ell(x,y,z)$, and $f$ lies in $N_1$.
+
+(b) By Theorem~\ref{combinatorial} and Lemma~\ref{reduce}, $f$ is unstable if and only if, up to
+coordinates, $f=w\,q(x,y)+c(x,y,z)$ where $c$ has no $z^3$ term.
+
+Suppose that $f$ has this form. We show that $p=[0:0:0:1]$ is not of type $A_1$ or $A_2$. If $q$ has
+rank $2$, a linear change of $x,y$ gives $q=xy$, and $c$ still has no $z^3$ term. By
+Corollary~\ref{A2} the point $p$ is not of type $A_2$, and it is not of type $A_1$ because $Q=xy$ has
+rank $2$. If $q$ has rank at most $1$, then $p$ is not of type $A_n$ for any $n$, because the
+quadratic part has rank at least $2$ for type $A_n$.
+
+Conversely, let $p$ be a singular point that is not of type $A_1$ or $A_2$, and choose coordinates
+as in~\eqref{singpoint}. Then $Q$ has rank at most $2$. If the rank is $2$, we may take $Q=xy$. By
+Corollary~\ref{A2} the form $c$ has no $z^3$ term, so $f$ lies in $U_3$. If the rank is at most $1$,
+we may take $Q=ax^2$ with $a\in k$, and $f$ lies in $U_2$. In both cases $f$ is unstable.
+\end{proof}
+
+\begin{corollary}\label{dimension}
+The quotient $\Mbar$ is an irreducible normal projective variety of dimension $4$.
+\end{corollary}
+\begin{proof}
+$\Mbar$ is irreducible because $\PP V^{\sst}$ is. It is normal because, by
+Theorem~\ref{quotient}(a), it is covered by spectra of rings of invariants of normal domains. The set
+$\PP V^{\st}$ is open and is nonempty by Theorem~\ref{geometric}. The fibres of
+$\PP V^{\st}\to\PP V^{\st}/G$ are orbits of dimension $\dim G=15$. So $\dim\Mbar=19-15=4$.
+\end{proof}
+
+\begin{example}
+Cayley's cubic $xyz+xyw+xzw+yzw=0$ is singular exactly at the four coordinate points. At
+$[0:0:0:1]$ we have $Q=xy+xz+yz$, which has rank $3$. By symmetry all four points are of type $A_1$,
+so the surface is stable. The surface $wxy+z^3+x^3=0$ has an $A_2$ point at $[0:0:0:1]$. Its only
+other singular point is $[0:1:0:0]$, also of type $A_2$ by Corollary~\ref{A2}. So the surface is
+strictly semistable.
+\end{example}
+
+\section{Strictly polystable points and the GIT boundary}\label{sec:boundary}
+
+Let $f_0=xyw+z^3$. The partial derivatives of $f_0$ are $yw,xw,3z^2,xy$, so the singular points of
+$\{f_0=0\}$ are $[1:0:0:0]$, $[0:1:0:0]$ and $[0:0:0:1]$. By Corollary~\ref{A2} each of them is of
+type $A_2$. Hence $f_0$ is strictly semistable by Theorem~\ref{geometric}.
+
+\begin{proposition}\label{degenerate}
+Let $f$ be strictly semistable. Then, up to coordinates and scaling, $f=wxy+z^3+c'(x,y,z)$, where
+$c'$ has no $z^3$ term. The closure of $G\cdot[f]$ contains $[f_0]$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{combinatorial} and Lemma~\ref{reduce} we may assume that
+$f=wx\,\ell(x,y,z)+c(x,y,z)$. If $\ell$ were a multiple of $x$ (possibly zero), then $f$ would lie in
+$U_2$ and be unstable. So $x$ and $\ell$ are linearly independent. We complete them to a basis of the
+linear forms in $x,y,z$ and use this basis as new coordinates, with $\ell$ as the new $y$. Then
+\[
+f=wxy+c(x,y,z).
+\]
+Let $e$ be the coefficient of $z^3$ in $c$. If $e=0$, then $f$ lies in $U_3$, a contradiction. So
+$e\neq0$, and rescaling $z$ gives $e=1$.
+
+Let $\lambda=(1,1,0,-2)$. The monomials $xyw$ and $z^3$ have weight $0$. Every other cubic monomial
+in $x,y,z$ is divisible by $x$ or $y$ and has positive weight. Therefore
+$\lim_{t\to0}\lambda(t)\cdot f=xyw+z^3=f_0$. So $[f_0]$ is in the closure of the orbit of $[f]$.
+\end{proof}
+
+\begin{theorem}\label{polystable}
+The orbit $G\cdot[f_0]$ is closed in $\PP V^{\sst}$. It is the only strictly polystable orbit.
+\end{theorem}
+\begin{proof}
+Suppose that $O=G\cdot[f_0]$ is not closed in $\PP V^{\sst}$. The set $\overline O\setminus O$, with
+closure taken in $\PP V^{\sst}$, is closed, nonempty and $G$-stable, and its orbits have dimension
+less than $\dim O$ \cite[Prop.~I.1.8]{Bor91}. An orbit $O'$ of minimal dimension in it is closed. Since
+$\dim O'<\dim O\le\dim G$, points of $O'$ have positive-dimensional stabilizers, so they are strictly
+semistable. By Proposition~\ref{degenerate} we get $[f_0]\in\overline{O'}=O'$. This contradicts
+$O'\cap O=\emptyset$. So $O$ is closed, and $f_0$ is polystable but not stable.
+
+Now let $[f]$ be any strictly polystable point. By Proposition~\ref{degenerate} and since the orbit
+of $[f]$ is closed in $\PP V^{\sst}$, we get $[f_0]\in G\cdot[f]$.
+\end{proof}
+
+\begin{corollary}[The GIT boundary]\label{boundary}
+Let $o=\pi([f_0])$. Then $\Mbar=(\PP V^{\st}/G)\sqcup\{o\}$. The fibre $\pi^{-1}(o)$ is the set of
+strictly semistable points. It consists of the cubic surfaces whose singular points are all of type
+$A_1$ or $A_2$, with at least one of type $A_2$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{degenerate} and Theorem~\ref{quotient}(c), $\pi$ maps every strictly semistable
+point to $o$. The set $\PP V^{\st}$ is saturated by Theorem~\ref{quotient}(d) and does not contain
+$[f_0]$, so no stable point is mapped to $o$. The last statement is Theorem~\ref{geometric}.
+\end{proof}
+
+\begin{remark}
+In terms of the maximal families, $f_0$ arises from weight-zero parts. The part of weight $0$ of a
+form in $N_2$ is $w\,q(x,y)+az^3$, and for $N_3$ it is $x\,q(z,w)+ay^3$. If $q$ has rank $2$ and
+$a\neq0$, both are projectively equivalent to $f_0$.
+\end{remark}
+
+\section{Luna's slice theorem at the boundary point}\label{sec:luna}
+
+\subsection{The slice theorem}
+Let $\Gamma$ be a reductive group acting on affine varieties $X$ and $Y$. A $\Gamma$-equivariant
+morphism $\varphi\colon Y\to X$ is called \emph{strongly \'etale} if the induced morphism
+$\varphi\git\Gamma\colon Y\git\Gamma\to X\git\Gamma$ is \'etale and the natural map
+$Y\to X\times_{X\git\Gamma}(Y\git\Gamma)$ is an isomorphism. If $H\subset\Gamma$ is a reductive
+subgroup acting on an affine variety $Z$, then $\Gamma\times^HZ$ denotes the quotient of
+$\Gamma\times Z$ by the free action $h\cdot(\gamma,s)=(\gamma h^{-1},hs)$. It is an affine
+$\Gamma$-variety, and $(\Gamma\times^HZ)\git\Gamma=Z\git H$.
+
+\begin{theorem}[Luna's fundamental lemma {\cite[Ch.~II, \S2]{Lun73}}; see also {\cite{Dre04}}]
+\label{luna}
+Let $\varphi\colon Y\to X$ be a $\Gamma$-equivariant morphism of smooth affine
+$\Gamma$-varieties, and let $y\in Y$. Suppose that $\varphi$ is \'etale at $y$, that the orbits
+$\Gamma y$ and $\Gamma\varphi(y)$ are closed, and that $\varphi$ is injective on $\Gamma y$. Then
+$y$ has a saturated affine open neighbourhood $Y'\subset Y$ such that $\varphi(Y')$ is a saturated
+affine open subset of $X$ and $\varphi\colon Y'\to\varphi(Y')$ is strongly \'etale.
+\end{theorem}
+
+Luna's slice theorem \cite[Ch.~III, \S1]{Lun73} is deduced from this lemma. We apply the lemma
+directly, because in our case there is an explicit linear slice.
+
+\subsection{The stabilizer and the normal space}
+From now on we rename the variables so that
+\[
+f_0=xyz+w^3 .
+\]
+The three $A_2$ points of $\{f_0=0\}$ are $e_1=[1:0:0:0]$, $e_2=[0:1:0:0]$ and $e_3=[0:0:1:0]$. We
+put $\Gamma=\PGL_4$. Since the centre of $\SL_4$ acts trivially on $\PP V$, replacing $\SL_4$ by
+$\Gamma$ changes neither the orbits nor the quotients.
+
+\begin{lemma}\label{stab}
+The stabilizer of $[f_0]$ in $\Gamma$ is $H=T\rtimes S_3$, where
+$T=\{\diag(a_1,a_2,a_3,1):a_1a_2a_3=1\}\cong\Gm^2$ and $S_3$ permutes $x,y,z$. The group $H$,
+represented by these matrices in $\GL_4$, fixes the form $f_0$ itself.
+\end{lemma}
+\begin{proof}
+The last statement is clear. Let $g\in\GL_4$ represent an element of the stabilizer. It permutes
+the singular points $e_1,e_2,e_3$. After multiplying by an element of $S_3$ we may assume that it
+fixes each $e_i$. Then it preserves the plane $\{w=0\}$ spanned by them. So $g$ acts by a
+substitution
+\[
+x\mapsto a_1x+\alpha w,\quad y\mapsto a_2y+\beta w,\quad z\mapsto a_3z+\gamma w,\quad
+w\mapsto dw,\qquad a_1a_2a_3d\neq0 .
+\]
+The coefficients of $xyw$, $xzw$, $yzw$ in $g\cdot f_0$ are $a_1a_2\gamma$, $a_1a_3\beta$,
+$a_2a_3\alpha$. Since $g\cdot f_0$ is a multiple of $f_0$, they vanish, so
+$\alpha=\beta=\gamma=0$. Then $g\cdot f_0=a_1a_2a_3\,xyz+d^3w^3$, which gives $a_1a_2a_3=d^3$. We
+scale $g$ so that $d=1$, and then $g\in T$.
+\end{proof}
+
+Let
+\[
+W=\langle x^3,\,y^3,\,z^3,\,x^2w,\,y^2w,\,z^2w\rangle\subset V .
+\]
+
+\begin{lemma}\label{normal}
+We have $V=\gl_4\cdot f_0\oplus W$ as $H$-representations. In particular $W$ is isomorphic to the
+normal space to the orbit $\Gamma\cdot[f_0]$ at $[f_0]$.
+\end{lemma}
+\begin{proof}
+The space $\gl_4\cdot f_0$ is spanned by the products of a variable with a partial derivative of
+$f_0$. The derivatives are $yz$, $xz$, $xy$, $3w^2$. So $\gl_4\cdot f_0$ is spanned by the
+monomials divisible by $yz$, $xz$, $xy$ or $w^2$. A cubic monomial divisible by none of these
+involves at most one of $x,y,z$ and has degree at most $1$ in $w$. These are the six monomials
+spanning $W$. Both spaces are $H$-stable.
+
+The tangent space of $\PP V$ at $[f_0]$ is $V/kf_0$. This is an isomorphism of
+$H$-representations because $H$ fixes $f_0$. The tangent space to the orbit is
+$(\gl_4\cdot f_0)/kf_0$, where $f_0\in\gl_4\cdot f_0$ by Euler's formula. The quotient is
+$V/(\gl_4\cdot f_0)\cong W$.
+\end{proof}
+
+For $(u,v)=(u_1,u_2,u_3,v_1,v_2,v_3)\in k^6\cong W$ let
+\[
+F_{u,v}=xyz+w^3+u_1x^3+u_2y^3+u_3z^3+v_1x^2w+v_2y^2w+v_3z^2w .
+\]
+The element $\diag(a_1,a_2,a_3,1)$ of $T$ acts on $W$ by $u_i\mapsto a_i^3u_i$,
+$v_i\mapsto a_i^2v_i$, and $S_3$ permutes the indices. The map $s\colon W\to\PP V$,
+$(u,v)\mapsto[F_{u,v}]$, is $H$-equivariant.
+
+\begin{theorem}[An explicit \'etale slice]\label{explicitslice}
+Every $H$-stable open neighbourhood of $0$ in $W$ contains an $H$-saturated affine open
+neighbourhood $W^\circ$ of $0$ with the following properties.
+\begin{enumerate}
+\item $F_{u,v}$ is semistable for $(u,v)\in W^\circ$, and $s$ induces an \'etale morphism
+$\bar s\colon W^\circ\git H\to\Mbar$ with $\bar s(0)=o$.
+\item There is an affine open neighbourhood $U$ of $o$ such that the map
+$\Gamma\times^HW^\circ\to\pi^{-1}(U)$, $[\gamma,(u,v)]\mapsto\gamma\cdot[F_{u,v}]$, is strongly
+\'etale and surjective.
+\item For $(u,v)\in W^\circ$, the stabilizer of $[F_{u,v}]$ in $\Gamma$ equals the stabilizer of
+$(u,v)$ in $H$. The orbit $\Gamma\cdot[F_{u,v}]$ is closed in $\PP V^{\sst}$ if and only if
+$H\cdot(u,v)$ is closed in $W$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We first note a fact that we use twice.
+
+$(*)$ \emph{Every $H$-stable open neighbourhood $D$ of $0$ in $W$ contains an $H$-saturated affine
+open neighbourhood of $0$.} Indeed $\{0\}$ and $W\setminus D$ are disjoint closed $H$-stable
+subsets. Since $H$ is reductive, there is $\theta\in k[W]^H$ with $\theta(0)=1$ and $\theta=0$ on
+$W\setminus D$ \cite[Cor.~1.2]{MFK94}. Take the set $\{\theta\neq0\}$.
+
+Let $D$ be the given neighbourhood. Let $U_0\subset\Mbar$ be an affine open neighbourhood of $o$, and
+let $X=\pi^{-1}(U_0)$. This is a smooth affine $\Gamma$-variety, open and saturated in $\PP V^{\sst}$.
+By $(*)$ there is an $H$-saturated affine open neighbourhood $W_1\subset D\cap s^{-1}(X)$ of $0$.
+Let $Y=\Gamma\times^HW_1$. It is a smooth affine $\Gamma$-variety. We apply Theorem~\ref{luna} to
+\[
+\varphi\colon Y\to X,\qquad [\gamma,(u,v)]\mapsto\gamma\cdot[F_{u,v}],
+\]
+at the point $y_0=[1,0]$, and check the hypotheses.
+\begin{itemize}
+\item The image of the differential of $\varphi$ at $y_0$ is
+$(\gl_4\cdot f_0+W)/kf_0=V/kf_0$ by Lemma~\ref{normal}. So the differential is surjective. Since
+$\dim Y=15+6-2=19=\dim X$, it is an isomorphism, and $\varphi$ is \'etale at $y_0$.
+\item The orbit $\Gamma y_0$ is $\Gamma\times^H\{0\}$, which is closed in $Y$ because $\{0\}$ is
+closed in $W_1$. The orbit $\Gamma\cdot[f_0]$ is closed in $X$
+by Theorem~\ref{polystable}.
+\item $\varphi$ is injective on $\Gamma y_0$, because $H$ is the full stabilizer of $[f_0]$.
+\end{itemize}
+Theorem~\ref{luna} gives a saturated affine open neighbourhood $Y'$ of $y_0$. Its preimage in
+$W_1$ under $(u,v)\mapsto[1,(u,v)]$ is an $H$-saturated affine open neighbourhood $W^\circ$ of $0$,
+and $Y'=\Gamma\times^HW^\circ$. The image $\varphi(Y')$ is a saturated affine open subset of $X$, so
+it is $\pi^{-1}(U)$ for an affine open neighbourhood $U$ of $o$. This proves (b). Since
+$Y'\git\Gamma=W^\circ\git H$, it also proves (a).
+
+(c) Let $(u,v)\in W^\circ$, let $\zeta$ be its image in $W^\circ\git H$, and let $E\subset W^\circ$
+be the fibre over $\zeta$. The isomorphism $Y'\cong\pi^{-1}(U)\times_U(W^\circ\git H)$ restricts to a
+$\Gamma$-equivariant isomorphism
+\[
+\Gamma\times^HE\;\cong\;\pi^{-1}(\bar s(\zeta)).
+\]
+It maps $[1,(u,v)]$ to $[F_{u,v}]$, so these points have the same stabilizer in $\Gamma$. The
+stabilizer of $[1,(u,v)]$ is $\Stab_H(u,v)$. The orbit of $[1,(u,v)]$ is $\Gamma\times^HH(u,v)$, which
+is closed in $\Gamma\times^HE$ if and only if $H(u,v)$ is closed in $E$. Finally, $E$ is closed in $W$
+because $W^\circ$ is saturated, and fibres of $\pi$ are closed in $\PP V^{\sst}$.
+\end{proof}
+
+\subsection{Stability on the slice}
+
+\begin{proposition}\label{slicestab}
+Let $(u,v)\in W$.
+\begin{enumerate}
+\item If $(u_i,v_i)\neq(0,0)$ for $i=1,2,3$, then the orbit $H\cdot(u,v)$ is closed in $W$ and the
+stabilizer of $(u,v)$ in $H$ is finite.
+\item If $(u_i,v_i)=(0,0)$ for some $i$, then $0$ is in the closure of $H\cdot(u,v)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $T$ has finite index in $H$, in (a) we may replace $H$ by $T$.
+
+(a) If $\diag(a_1,a_2,a_3,1)$ fixes $(u,v)$, then $a_i^3=1$ or $a_i^2=1$ for each $i$. So the
+stabilizer is finite, and the orbit has dimension $2$. For each $i$ choose
+$m_i\in\{u_i^2,v_i^3\}$ with $m_i(u,v)\neq0$. The torus acts on $m_i$ by $a_i^6$, so $m_1m_2m_3$ is
+$T$-invariant. Let $C\subset W$ be the closed $T$-stable set where $m_1m_2m_3$ takes its value at
+$(u,v)$. This value is nonzero, so every point of $C$ satisfies the hypothesis of (a), and all
+orbits in $C$ have dimension $2$. The closure of $T\cdot(u,v)$ is contained in $C$, and its boundary
+consists of orbits of smaller dimension. So the boundary is empty.
+
+(b) By symmetry let $i=1$. Consider $\mu(t)=\diag(t^{-2},t,t,1)\in T$. It acts on $u_2,u_3$ with
+weight $3$ and on $v_2,v_3$ with weight $2$. Since $u_1=v_1=0$, we get
+$\lim_{t\to0}\mu(t)\cdot(u,v)=0$.
+\end{proof}
+
+\begin{corollary}\label{slicestable}
+Let $(u,v)\in W^\circ$, with $W^\circ$ as in Theorem~\ref{explicitslice}. Then $F_{u,v}$ is stable
+if and only if $(u_i,v_i)\neq(0,0)$ for $i=1,2,3$. Otherwise $\pi([F_{u,v}])=o$.
+\end{corollary}
+\begin{proof}
+If $(u_i,v_i)\ne(0,0)$ for all $i$, then $F_{u,v}$ is stable by Proposition~\ref{slicestab}(a) and
+Theorem~\ref{explicitslice}(c). Otherwise $(u,v)$ and $0$ have the same image in $W^\circ\git H$ by
+Proposition~\ref{slicestab}(b), so $\pi([F_{u,v}])=\bar s(0)=o$.
+\end{proof}
+
+So near $f_0$ the strictly semistable locus in the slice is the union of the three subspaces
+$\{u_i=v_i=0\}$, which have codimension $2$.
+
+\subsection{Singularities on the slice}
+Put $P_i(\tau)=\tau^3+v_i\tau+u_i$ and $\Delta_i=4v_i^3+27u_i^2$, so that $-\Delta_i$ is the
+discriminant of $P_i$.
+
+\begin{proposition}\label{sing}
+There is an $H$-stable open neighbourhood $D$ of $0$ in $W$ such that for $(u,v)\in D$ the
+singular points of $\{F_{u,v}=0\}$ are exactly the points
+\[
+[1:0:0:\tau],\quad[0:1:0:\tau],\quad[0:0:1:\tau]
+\]
+where $P_i(\tau)=P_i'(\tau)=0$ for $i=1,2,3$ respectively. For each $i$ there is no such point if $\Delta_i\neq0$. There is exactly one if $\Delta_i=0$. It is of
+type $A_1$ if $(u_i,v_i)\neq(0,0)$, and of type $A_2$ if $(u_i,v_i)=(0,0)$.
+\end{proposition}
+\begin{proof}
+Let $\Sigma\subset W\times\PP^3$ be the closed set of pairs $((u,v),p)$ with $p$ a singular point of
+$\{F_{u,v}=0\}$. Put
+\[
+A_1=3u_2y+2v_2w,\qquad B_1=3u_3z+2v_3w,\qquad O_1=\{x\ne0,\ x^2\neq A_1B_1\}\subset W\times\PP^3 .
+\]
+The equations $\partial_yF_{u,v}=\partial_zF_{u,v}=0$ are
+\[
+xz+yA_1=0,\qquad xy+zB_1=0 .
+\]
+They imply $x^2y=-xzB_1=yA_1B_1$. So on $O_1$ they imply $y=0$, and then $z=0$. At a point
+$[1:0:0:\tau]$ we have $F_{u,v}=P_1(\tau)$, $\partial_wF_{u,v}=P_1'(\tau)$ and
+$\partial_yF_{u,v}=\partial_zF_{u,v}=0$. By Euler's formula, this point is singular if and only if
+$P_1(\tau)=P_1'(\tau)=0$. This determines $\Sigma\cap O_1$. Permuting $x,y,z$ defines $O_2,O_3$ with
+the analogous property.
+
+The set $O_1\cup O_2\cup O_3$ is $H$-stable. For $S_3$ this is clear. Under $\diag(a_1,a_2,a_3,1)$ the
+functions $A_1$, $B_1$, $x^2$ are multiplied by $a_2^2$, $a_3^2$, $a_1^{-2}$ respectively (here
+$u_i,v_i$ scale by $a_i^3,a_i^2$ and the coordinates $x,y,z$ of the point scale by $a_i^{-1}$).
+Since $a_2^2a_3^2=a_1^{-2}$, the function $x^2-A_1B_1$ is a semi-invariant. Let $Z$ be the image of
+the closed set $\Sigma\setminus(O_1\cup O_2\cup O_3)$ under the projection $W\times\PP^3\to W$. It is
+$H$-stable, and it is closed because $\PP^3$ is complete. The singular points of $F_{0,0}=f_0$ are
+$e_1,e_2,e_3$, and $(0,e_i)\in O_i$, so $0\notin Z$. Let $D=W\setminus Z$. For $(u,v)\in D$ all singular
+points are in $O_1\cup O_2\cup O_3$. They are therefore among the points in the statement, and
+conversely those points are singular.
+
+The polynomial $P_i$ has a multiple root if and only if $\Delta_i=0$. The multiple root is then
+unique, since $\deg P_i=3$. It is a triple root if and only if $u_i=v_i=0$, because $P_i$ has no
+$\tau^2$ term.
+
+It remains to find the type. By symmetry let $i=1$, and let $p=[1:0:0:\tau_0]$ be a singular
+point with $(u,v)\in D$. Since $(u,v)\in D$, the point $p$ lies in $O_1\cup O_2\cup O_3$. As $y=z=0$ at $p$, it is not in
+$O_2$ or $O_3$, so it is in $O_1$. In the chart $x=1$, with $w=\tau_0+\tau$, the Hessian
+matrix of $F_{u,v}$ with respect to $y,z$ at $p$ is
+\[
+\begin{pmatrix}2v_2\tau_0&1\\1&2v_3\tau_0\end{pmatrix},
+\]
+with determinant $A_1B_1-1\neq0$. Since $\partial_yF_{u,v}=\partial_zF_{u,v}=0$ along $y=z=0$, the
+residual function in Lemma~\ref{splitting} is $\rho(\tau)=F_{u,v}(1,0,0,\tau_0+\tau)=P_1(\tau_0+\tau)$.
+Its order is the multiplicity of the root $\tau_0$, so $p$ is of type $A_1$ for a double root and of
+type $A_2$ for a triple root.
+\end{proof}
+
+By Theorem~\ref{explicitslice} we may choose $W^\circ\subset D$. For $(u,v)\in W^\circ$,
+Proposition~\ref{sing} and Theorem~\ref{geometric} give a second proof of
+Corollary~\ref{slicestable}. We also see that the three $A_2$ points of $f_0$ can be deformed
+independently, and that a stable surface in $W^\circ$ has at most three singular points.
+
+\subsection{The local structure of the quotient}
+
+\begin{theorem}\label{local}
+Let $A=v_1v_2v_3$ and $B=u_1u_2u_3$, and define $E_1,E_2\in k[W]$ by
+\[
+\prod_{i=1}^3(v_i^3+\sigma u_i^2)=E_0+\sigma E_1+\sigma^2E_2+\sigma^3E_3 .
+\]
+Then $k[W]^H=k[A,B,E_1,E_2]$ is a polynomial ring. Hence $W\git H\cong\mathbb{A}^4$, and $\Mbar$ is
+smooth at $o$.
+\end{theorem}
+\begin{proof}
+Put $X_i=v_i^3$ and $Y_i=u_i^2$. Note that $E_0=A^3$ and $E_3=B^2$.
+
+\emph{Step 1: $T$-invariants.} The monomial $\prod_iu_i^{p_i}v_i^{q_i}$ has $T$-weight
+$\prod_ia_i^{3p_i+2q_i}$. It is $T$-invariant if and only if $3p_i+2q_i$ is a number $n$ independent of
+$i$. Write $p_i=\varepsilon_i+2j_i$ and $q_i=\delta_i+3l_i$ with $\varepsilon_i\in\{0,1\}$ and
+$\delta_i\in\{0,1,2\}$. Then
+\[
+n=(3\varepsilon_i+2\delta_i)+6(j_i+l_i).
+\]
+The numbers $3\varepsilon+2\delta$ are $0,2,4,3,5,7$, which are distinct modulo $6$. So $n$ determines
+$\varepsilon_i$, $\delta_i$ and $j_i+l_i$, and they do not depend on $i$. Therefore
+\[
+k[W]^T=\bigoplus_{\varepsilon\in\{0,1\},\,\delta\in\{0,1,2\}}B^\varepsilon A^\delta R,\qquad
+R=\bigoplus_{m\ge0}R_m,
+\]
+where $R_m$ is the space of polynomials in $X_1,Y_1,X_2,Y_2,X_3,Y_3$ that are homogeneous of degree $m$
+in each pair $(X_i,Y_i)$.
+
+\emph{Step 2: $S_3$-invariants of $R$.} We claim that $R^{S_3}=k[E_0,E_1,E_2,E_3]$. We have
+\[
+R_m=H^0\bigl((\PP^1)^3,\mathcal{O}(m,m,m)\bigr).
+\]
+Consider the morphism
+\[
+\psi\colon(\PP^1)^3\to\PP^3,\qquad([X_i:Y_i])_i\mapsto[E_0:E_1:E_2:E_3].
+\]
+It sends three binary linear forms $X_i+\sigma Y_i$ to their product. By unique factorization, its
+fibres are the $S_3$-orbits. So $\psi$ is finite and induces a bijective morphism
+$(\PP^1)^3/S_3\to\PP^3$. This is birational since the characteristic is $0$, and hence an isomorphism
+since $\PP^3$ is normal. Also $\psi^*\mathcal{O}(1)=\mathcal{O}(1,1,1)$, with $S_3$-invariant sections
+$\psi^*$ of the coordinates $E_j$. Hence
+$(\psi_*\mathcal{O})^{S_3}=\mathcal{O}_{\PP^3}$, and by the projection formula
+$R_m^{S_3}=H^0(\PP^3,\mathcal{O}(m))$. This is the space of forms of degree $m$ in
+$E_0,\dots,E_3$, and it also shows that $E_0,\dots,E_3$ are algebraically independent.
+
+\emph{Step 3: conclusion.} Since $A$ and $B$ are $S_3$-invariant, Steps 1 and 2 give
+\[
+k[W]^H=\bigoplus_{\varepsilon\le1,\,\delta\le2}B^\varepsilon A^\delta\,k[A^3,B^2,E_1,E_2]
+=k[A,B,E_1,E_2].
+\]
+The four elements $A^3,B^2,E_1,E_2$ are algebraically independent, so $A,B,E_1,E_2$ are too. The last
+statement follows from Theorem~\ref{explicitslice}(a), since an \'etale morphism preserves smoothness.
+\end{proof}
+
+\begin{corollary}\label{discriminant}
+Let $\mathcal{D}\subset\Mbar$ be the image of the set of semistable singular cubic surfaces. Then
+$\mathcal{D}$ is closed, and near $0$ its preimage under
+$\bar s\colon W^\circ\git H\to\Mbar$ is the hypersurface
+\[
+\Delta_1\Delta_2\Delta_3=64A^3+432E_1+2916E_2+19683B^2=0 .
+\]
+With its reduced structure, $\mathcal{D}$ is smooth of dimension $3$ at $o$.
+\end{corollary}
+\begin{proof}
+The set of semistable singular surfaces is closed in $\PP V^{\sst}$ and $G$-stable, so $\mathcal{D}$ is
+closed by Theorem~\ref{quotient}(b). Moreover $\pi^{-1}(\mathcal{D})$ is exactly this set. Indeed, a
+smooth surface is stable, so its fibre is a single orbit of smooth surfaces. Choose
+$W^\circ\subset D$. By Proposition~\ref{sing}, $F_{u,v}$ is singular if and only if some $\Delta_i$
+vanishes. Setting $\sigma=27/4$ in the definition of the $E_j$, we get
+\[
+\prod_{i=1}^3(4X_i+27Y_i)=4^3E_0+4^2\cdot27\,E_1+4\cdot27^2E_2+27^3E_3 .
+\]
+This is the stated polynomial. Its linear part $432E_1+2916E_2$ in the coordinates $A,B,E_1,E_2$ is
+nonzero, so the hypersurface is reduced and smooth at $0$. Since $\bar s$ is \'etale, the claim
+follows.
+\end{proof}
+
+\subsection{Stable points}
+
+\begin{proposition}
+Let $[f]\in\PP V$ be stable, with stabilizer $\Gamma_f\subset\Gamma$, and let
+$N_f=T_{[f]}\PP V/T_{[f]}(\Gamma\cdot[f])$. Then $\Gamma_f$ is finite, $\dim N_f=4$, and $\Mbar$ at
+$\pi([f])$ is \'etale locally isomorphic to $N_f/\Gamma_f$ at $0$. In particular $\Mbar$ is smooth at
+$\pi([f])$ if $\Gamma_f$ is trivial.
+\end{proposition}
+\begin{proof}
+The group $\Gamma_f$ is finite by the definition of stability, so
+$\dim N_f=19-15=4$. Luna's slice theorem at a smooth point with closed orbit
+\cite[Ch.~III, \S1]{Lun73} gives a $\Gamma_f$-stable affine slice $Z\ni[f]$ with \'etale maps
+$Z/\Gamma_f\to\Mbar$ and $Z/\Gamma_f\to N_f/\Gamma_f$.
+\end{proof}
+
+Together with Theorem~\ref{local}, this describes $\Mbar$ \'etale locally at every point. The
+singularities of $\Mbar$ are finite quotient singularities, and they lie in the stable locus.
+
+\begin{thebibliography}{GMG18}
+
+\bibitem[Bea09]{Bea09}
+A.~Beauville, \emph{Moduli of cubic surfaces and Hodge theory (after Allcock, Carlson, Toledo)},
+in: G\'eom\'etries \`a courbure n\'egative ou nulle, groupes discrets et rigidit\'es,
+S\'emin. Congr. \textbf{18}, Soc. Math. France, Paris, 2009, pp.~445--466.
+
+\bibitem[Bor91]{Bor91}
+A.~Borel, \emph{Linear Algebraic Groups}, 2nd ed., Graduate Texts in Mathematics \textbf{126},
+Springer, New York, 1991.
+
+\bibitem[Dr\'e04]{Dre04}
+J.-M.~Dr\'ezet, \emph{Luna's slice theorem and applications}, in: J.~Wi\'sniewski (ed.),
+Algebraic Group Actions and Quotients, Hindawi, 2004, pp.~39--90.
+
+\bibitem[GMG18]{GMG18}
+P.~Gallardo and J.~Martinez-Garcia, \emph{Variations of geometric invariant quotients for pairs, a
+computational approach}, Proc. Amer. Math. Soc. \textbf{146} (2018), 2395--2408.
+
+\bibitem[GLS07]{GLS07}
+G.-M.~Greuel, C.~Lossen and E.~Shustin, \emph{Introduction to Singularities and Deformations},
+Springer Monographs in Mathematics, Springer, Berlin, 2007.
+
+\bibitem[Hil93]{Hil93}
+D.~Hilbert, \emph{\"Uber die vollen Invariantensysteme}, Math. Ann. \textbf{42} (1893), 313--373.
+
+\bibitem[Laz09]{Laz09}
+R.~Laza, \emph{The moduli space of cubic fourfolds}, J. Algebraic Geom. \textbf{18} (2009),
+511--545.
+
+\bibitem[Lun73]{Lun73}
+D.~Luna, \emph{Slices \'etales}, in: Sur les groupes alg\'ebriques, Bull. Soc. Math. France,
+M\'emoire \textbf{33} (1973), 81--105.
+
+\bibitem[MFK94]{MFK94}
+D.~Mumford, J.~Fogarty and F.~Kirwan, \emph{Geometric Invariant Theory}, 3rd ed., Ergebnisse der
+Mathematik und ihrer Grenzgebiete (2) \textbf{34}, Springer, Berlin, 1994.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+/.lake
+/.venv
+/blueprint/web
+/blueprint/print
+/blueprint/lean_decls
+/blueprint/tools/.*.json
+/blueprint/src/__pycache__
+/blueprint/src/web.paux
+.DS_Store
+__pycache__/
+# Lean skills: a separate repository (github.com/scottnarmstrong/LeanAutoformalizationSkills), linked with local paths
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/lean-tau-ceti/

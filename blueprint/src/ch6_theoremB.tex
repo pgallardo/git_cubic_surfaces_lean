@@ -1,0 +1,89 @@
+\chapter{The boundary and Theorem B}\label{chap:theorem_B}
+
+\begin{proposition}[Degeneration to $f_0$]\label{prop:degenerate}
+\lean{CubicGIT.degenerate}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0}
+If $f$ is semistable and not stable, then $[f_0]$ lies in the closure of the orbit of $[f]$.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{def:one_ps, def:families, def:type_A, lem:gl_to_sl, thm:combinatorial, lem:chart_at_point, lem:type_positive, thm:theorem_A}
+By Corollary~\ref{cor:normal_forms} we may assume $f=wx\,\ell(x,y,z)+c(x,y,z)$. If $\ell$ were a multiple of $x$, then
+$f$ would lie in $U_2$ and be unstable. So after a change of coordinates $\ell=y$. The coefficient of $z^3$ in $c$ is
+not $0$, since otherwise $f$ would lie in $U_3$. Exchange $z$ and $w$ and rescale: $f=xyz+w^3+\cdots$, where the other
+monomials involve only $x,y,w$ and are divisible by $x$ or $y$. Then $\diag(t,t,t^{-2},1)\cdot f\to f_0$ as $t\to0$.
+\end{proof}
+
+\begin{lemma}[Singular points of $f_0$]\label{lem:f0_singular}
+\lean{CubicGIT.thmB_f₀_sing}
+\leanok
+\uses{def:type_A, def:f0}
+The singular points of $\{xyz+w^3=0\}$ are $[1:0:0:0]$, $[0:1:0:0]$ and $[0:0:1:0]$. All three are of type $A_2$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:cubic_forms, lem:type_positive}
+The partial derivatives are $yz$, $xz$, $xy$ and $3w^2$. The type is given by Lemma~\ref{lem:type_positive}.
+\end{proof}
+
+\begin{lemma}[$f_0$ is strictly semistable]\label{lem:f0_strict}
+\lean{CubicGIT.f₀_semistable, CubicGIT.f₀_not_stable}
+\leanok
+\uses{def:stability, def:f0}
+$f_0$ is semistable and not stable.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:cubic_forms, def:type_A, lem:A1_not_A2, thm:theorem_A, lem:f0_singular}
+Theorem~\ref{thm:theorem_A}, with Lemmas~\ref{lem:f0_singular} and~\ref{lem:A1_not_A2}.
+\end{proof}
+
+\begin{lemma}[A criterion for a closed orbit]\label{lem:closed_orbit}
+\lean{CubicGIT.closedOrbit_of_degenerate}
+\leanok
+\uses{def:cubic_forms, def:stability}
+Let $q$ be a semistable form that is not stable and lies in the closure of the orbit of every semistable form that is
+not stable. Then the orbit of $[q]$ is closed in $\PP V^{\sst}$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:quotient_points, ax:mumford_quotient}
+By Axiom~\ref{ax:mumford_quotient}(a) there is a polystable form $h$ that is GIT equivalent to $q$. It is not stable,
+because the stable locus is saturated and $q$ is not stable. So $q$ lies in the closure of the orbit of $h$, which is
+closed. Hence $q$ lies in the orbit of $h$, and its orbit is closed. This replaces the use of Borel's theorem in the
+article.
+\end{proof}
+
+\begin{theorem}[Theorem B, the polystable orbit]\label{thm:theorem_B}
+\lean{CubicGIT.thmB_orbit, CubicGIT.f₀_closedOrbit}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0}
+$f_0=xyz+w^3$ is polystable and not stable. Every form that is polystable and not stable lies in the orbit of $[f_0]$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{prop:degenerate, lem:f0_strict, lem:closed_orbit}
+The orbit of $[f_0]$ is closed by Proposition~\ref{prop:degenerate} and Lemmas~\ref{lem:f0_strict}
+and~\ref{lem:closed_orbit}. If $f$ is polystable and not stable, then $[f_0]$ lies in the closure of its orbit, which is
+closed.
+\end{proof}
+
+\begin{corollary}[Theorem B, the boundary and its fibre]\label{cor:boundary}
+\lean{CubicGIT.thmB_boundary, CubicGIT.thmB_fibre, CubicGIT.gitEquiv_f₀_iff, CubicGIT.not_stable_iff_A2}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points, def:type_A, def:f0}
+Let $o=\pi([f_0])$.
+\begin{enumerate}
+\item $o$ is the only point of $\Mbar$ that is not the image of a stable form.
+\item A form $f\ne0$ is semistable with $\pi([f])=o$ if and only if all its singular points are of type $A_1$ or $A_2$
+and at least one is of type $A_2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leanok
+\uses{ax:mumford_quotient, lem:closure_git, lem:A1_not_A2, thm:theorem_A, prop:degenerate, lem:f0_strict}
+By Proposition~\ref{prop:degenerate} and Lemma~\ref{lem:closure_git} every semistable form that is not stable maps to
+$o$. A stable form does not, because the stable locus is saturated. The description of the fibre is
+Theorem~\ref{thm:theorem_A} with Lemma~\ref{lem:A1_not_A2}.
+\end{proof}

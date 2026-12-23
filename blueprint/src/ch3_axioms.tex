@@ -1,0 +1,50 @@
+\chapter{The three assumed inputs}\label{chap:axioms}
+
+These statements are \textbf{assumed, not proved}. In Lean they are declared as axioms. For every
+declaration linked from this blueprint, the page of Lean statements lists the axioms that its proof uses. No other
+axiom is used, apart from the three standard ones of Lean.
+
+\begin{axiom}[Hilbert--Mumford criterion]\label{ax:hilbert_mumford}
+\lean{CubicGIT.hilbert_mumford}
+\leanok
+\uses{def:cubic_forms, def:stability, def:one_ps}
+Let $f\neq0$ be a cubic form.
+\begin{enumerate}
+\item If $f$ is unstable, there is a one-parameter subgroup $\rho$ of $\SL_4$ with
+$\lim_{t\to0}\rho(t)\cdot f=0$.
+\item If $f$ is not stable, there is a nontrivial one-parameter subgroup $\rho$ of $\SL_4$ such that
+$\lim_{t\to0}\rho(t)\cdot f$ exists.
+\end{enumerate}
+\end{axiom}
+
+This is one half of Theorem 2.1 in \emph{Geometric Invariant Theory} by Mumford, Fogarty and Kirwan. Only these two
+implications are assumed. The converses are Lemma~\ref{lem:hm_easy}.
+
+\begin{axiom}[Mumford's quotient theorem]\label{ax:mumford_quotient}
+\lean{CubicGIT.mumford_quotient}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points}
+\begin{enumerate}
+\item Every semistable form is GIT equivalent to a polystable form. That is, every fibre of $\pi$ contains
+a closed orbit.
+\item If $f$ is stable, $h$ is semistable and the two are GIT equivalent, then $h$ is stable. That is, the
+stable locus is saturated.
+\end{enumerate}
+\end{axiom}
+
+This is a part of Theorem 1.10 in the same book. The existence of $\Mbar$ as a projective variety, the closedness of images and the uniqueness of the closed
+orbit in a fibre are not assumed.
+
+\begin{axiom}[Luna's fundamental lemma, for $\SL_4$]\label{ax:luna}
+\lean{CubicGIT.luna_fundamental_lemma}
+\leanok
+\uses{def:luna_terms}
+Let $X=\Spec A$ and $Y=\Spec B$ be smooth affine varieties with algebraic actions of $G=\SL_4$, let
+$\varphi\colon Y\to X$ be equivariant, and let $y\in Y$. Suppose that $\varphi$ is \'etale at $y$, that the
+orbits of $y$ and $\varphi(y)$ are closed, and that $\varphi$ is injective on the orbit of $y$. Then there is
+$\theta\in B^G$ with $\theta(y)\ne0$ such that $Y_\theta\git G\to X\git G$ is \'etale and
+$Y_\theta\cong X\times_{X\git G}(Y_\theta\git G)$.
+\end{axiom}
+
+This is weaker than Luna's lemma: it treats one group, and it does not say that the image of $Y_\theta$ is
+affine.

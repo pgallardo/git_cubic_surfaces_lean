@@ -1,0 +1,69 @@
+\chapter{Introduction}\label{chap:introduction}
+
+This is the blueprint of the Lean formalization of the article \emph{The GIT quotient of cubic
+surfaces via maximal destabilized families}. Let $k$ be an algebraically closed field of
+characteristic $0$, let $V=k[x,y,z,w]_3$, and let $\Mbar=\PP V^{\sst}\git\SL_4$ with quotient map
+$\pi$. The three main results are the following.
+
+\begin{itemize}
+\item \textbf{Theorem A} (Theorem~\ref{thm:theorem_A}). A cubic surface is stable if and only if all
+its singular points are of type $A_1$, and semistable if and only if they are all of type $A_1$ or
+$A_2$.
+\item \textbf{Theorem B} (Theorem~\ref{thm:theorem_B} and Corollary~\ref{cor:boundary}). The surface
+$xyz+w^3=0$ is up to projective equivalence the only strictly polystable one, so the GIT boundary is
+one point $o$. The fibre over $o$ consists of the semistable surfaces with an $A_2$ point.
+\item \textbf{Theorem C} (Theorems~\ref{thm:etale_slice}, \ref{thm:invariants}
+and~\ref{thm:smooth}, Corollary~\ref{cor:discriminant}). There is an explicit \'etale slice at $o$,
+the quotient is smooth of dimension $4$ at $o$, and the locus of singular surfaces is smooth of
+dimension $3$ at $o$.
+\end{itemize}
+
+\section{What is assumed}
+
+All three theorems are proved in Lean without gaps, from three general theorems of geometric invariant
+theory that are assumed as axioms. They are stated in Chapter~\ref{chap:axioms}:
+Axiom~\ref{ax:hilbert_mumford} (Hilbert--Mumford), Axiom~\ref{ax:mumford_quotient} (Mumford's quotient
+theorem) and Axiom~\ref{ax:luna} (Luna's fundamental lemma).
+
+\begin{itemize}
+\item Theorem A uses only Hilbert--Mumford.
+\item Theorem B uses Hilbert--Mumford and the quotient theorem.
+\item The \'etale slice and the two smoothness statements of Theorem C use all three. The ring of
+invariants (Theorem~\ref{thm:invariants}) uses none.
+\end{itemize}
+
+\section{How the Lean statements differ from the article}
+
+\begin{itemize}
+\item The points of $\Mbar$ are classes of semistable forms on which the same invariants vanish. The
+structure of $\Mbar$ as a projective variety is not constructed, so Theorem B is a statement about
+points.
+\item In Theorem C the quotient appears near $o$ through an affine chart: the ring of
+degree-zero fractions of invariants whose denominator is a power of one invariant $I$ with $I(f_0)\ne0$.
+\item The locus of singular surfaces is proved to be closed in a neighbourhood of $o$, not in all of
+$\Mbar$.
+\end{itemize}
+
+Chapter~\ref{chap:leftout} lists the parts of the article that are not formalized.
+
+\section{How to read this blueprint}
+
+Each formalized statement carries a check mark and a link to its Lean declarations. The dependency
+graph is computed from the Lean proofs: an arrow from one item to another means that the Lean proof
+or statement of the second uses the first. Arrows that follow from others are not drawn. In the graph:
+
+\begin{itemize}
+\item \textbf{red hexagons} are the three axioms;
+\item \textbf{dark green} results are proved from Lean's standard axioms alone;
+\item \textbf{light green} results are proved, but depend on at least one of the three axioms;
+\item \textbf{grey} results are in the article and are not formalized;
+\item boxes are definitions.
+\end{itemize}
+
+The proofs below follow the Lean proofs. They differ from the article in five places. The closedness
+of the orbit of $f_0$ is deduced from the quotient theorem and not from Borel's theorem on orbit
+boundaries. The splitting lemma is replaced by Lemmas~\ref{lem:factor} and~\ref{lem:comparison}. The
+singular points on the slice are controlled by a determinant and not by the completeness of $\PP^3$.
+The $S_3$-invariants are computed by elementary algebra and not from the geometry of
+$(\PP^1)^3\to\PP^3$. The closed orbits on the slice are found with invariant monomials, without
+dimension theory.

@@ -1,0 +1,146 @@
+\chapter{The slice}\label{chap:slice}
+
+This chapter contains the part of Theorem C that does not use Luna's lemma.
+
+\section{The stabilizer and the normal space}
+
+\begin{lemma}[The slice is equivariant]\label{lem:equivariant}
+\lean{CubicGIT.slice_equivariant}
+\leanok
+\uses{def:cubic_forms, def:slice}
+For $h\in H$ and $s\in W$, the substitution $h$ sends $F_s$ to $F_{h\cdot s}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Direct computation. The product $xyz$ is preserved because $a_1a_2a_3=1$.
+\end{proof}
+
+\begin{lemma}[The stabilizer of $f_0$]\label{lem:stabilizer}
+\lean{CubicGIT.thmC_stab}
+\leanok
+\uses{def:cubic_forms, def:f0, def:slice}
+An invertible matrix $g$ sends $f_0$ to a multiple of itself if and only if $g=d\cdot h$ with $d\in k^\times$ and
+$h\in H$. That is, the stabilizer of $[f_0]$ in $\PGL_4$ is $H=T\rtimes S_3$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:type_A, lem:equivariant}
+$g$ permutes the three singular points of Lemma~\ref{lem:f0_singular}. After a permutation it acts by
+$x_j\mapsto a_jx_j+\alpha_jw$, $w\mapsto dw$. The coefficients of $xyw$, $xzw$ and $yzw$ force $\alpha_j=0$, and then
+$a_1a_2a_3=d^3$.
+\end{proof}
+
+\begin{lemma}[The normal space]\label{lem:normal_space}
+\lean{CubicGIT.thmC_normal}
+\leanok
+\uses{def:cubic_forms, def:f0}
+$V=\gl_4\cdot f_0\oplus\langle x^3,y^3,z^3,x^2w,y^2w,z^2w\rangle$.
+\end{lemma}
+\begin{proof}
+\leanok
+$\gl_4\cdot f_0$ is spanned by the products of a variable with a partial derivative of $f_0$, that is by the monomials
+divisible by $yz$, $xz$, $xy$ or $w^2$. The six remaining cubic monomials are those in the statement.
+\end{proof}
+
+\section{Stability on the slice}
+
+\begin{proposition}[Orbits of $H$ on $W$]\label{prop:slice_orbits}
+\lean{CubicGIT.thmC_slicestab}
+\leanok
+\uses{def:slice}
+Let $s=(u,v)\in W$.
+\begin{enumerate}
+\item If $(u_i,v_i)\ne(0,0)$ for $i=1,2,3$, then the orbit $H\cdot s$ is closed in $W$ and the stabilizer of $s$ in $H$
+is finite.
+\item If $(u_i,v_i)=(0,0)$ for some $i$, then $0$ lies in the closure of $H\cdot s$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leanok
+(a) Let $s'$ be in the closure of $T\cdot s$. The monomials $m_1m_2m_3$ with $m_i\in\{u_i^2,v_i^3\}$ are invariant, and
+so are $u_1u_2u_3$ and $v_1v_2v_3$. Comparing their values at $s$ and $s'$ gives $a_i$ with $u_i'=a_i^3u_i$,
+$v_i'=a_i^2v_i$ and $(a_1a_2a_3)^6=1$. The $a_i$ can be corrected by roots of unity so that $a_1a_2a_3=1$. For
+finiteness, each $a_i$ solves an equation $a^3=\ast$ or $a^2=\ast$.
+
+(b) If $i=1$, then $\diag(t^{-2},t,t,1)\cdot s\to0$ as $t\to0$.
+\end{proof}
+
+\begin{lemma}[An invariant neighbourhood]\label{lem:theta}
+\lean{CubicGIT.exists_theta₀, CubicGIT.exists_theta}
+\leanok
+\uses{def:type_A, def:slice}
+There is $\theta\in k[W]^H$ with $\theta(0)\ne0$ such that, if $\theta(u,v)\ne0$, every singular point $p$ of $F_{u,v}$
+satisfies $p_i\ne0$ and $p_i^2\neq C_j(p)C_l(p)$ for some $i$, where $\{i,j,l\}=\{1,2,3\}$ and $C_j=3u_jx_j+2v_jw$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:cubic_forms, def:f0}
+A singular point that violates this is a common zero of seven forms: the four partial derivatives and the cubics
+$x_i(x_i^2-C_jC_l)$. At $(u,v)=0$ the multiples of these forms contain all $35$ monomials of degree $4$. So there is a
+$35\times35$ determinant $\theta_0(u,v)$ with $\theta_0(0)\neq0$ whose nonvanishing excludes common zeros. It is
+$T$-invariant, and $\theta$ is the product of its translates under $S_3$. In the article this step uses that $\PP^3$ is
+complete.
+\end{proof}
+
+\begin{proposition}[Singularities on the slice]\label{prop:slice_singularities}
+\lean{CubicGIT.thmC_sing}
+\leanok
+\uses{def:stability, def:type_A, def:slice}
+There is $\theta\in k[W]^H$ with $\theta(0)\ne0$ such that the following holds if $\theta(u,v)\ne0$. Put
+$P_i(\tau)=\tau^3+v_i\tau+u_i$ and $\Delta_i=4v_i^3+27u_i^2$.
+\begin{enumerate}
+\item The singular points of $F_{u,v}$ are the points $e_i+\tau e_4$ with $P_i(\tau)=P_i'(\tau)=0$.
+\item For each $i$ there is no such $\tau$ if $\Delta_i\neq0$, and exactly one if $\Delta_i=0$.
+\item The point is of type $A_1$ if $(u_i,v_i)\ne(0,0)$ and of type $A_2$ if $(u_i,v_i)=(0,0)$.
+\item $F_{u,v}$ is semistable, and it is stable if and only if $(u_i,v_i)\ne(0,0)$ for $i=1,2,3$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{def:cubic_forms, def:f0, lem:quadratic, lem:type_positive, lem:A1_not_A2, thm:theorem_A, lem:theta}
+Let $p$ be singular with $p_1\neq0$ and $p_1^2\ne C_2C_3$. The equations $xz+yC_2=0$ and $xy+zC_3=0$ give $y=z=0$. At
+$[1:0:0:\tau]$ we have $F=P_1(\tau)$ and $\partial_wF=P_1'(\tau)$. The quadratic part of the local equation has rank $3$
+if $\tau\ne0$. If $\tau=0$, it is $yz$ and the cubic part contains the cube of the third coordinate.
+Lemma~\ref{lem:type_positive} gives the type, and Theorem~\ref{thm:theorem_A} gives the last claim.
+\end{proof}
+
+\begin{corollary}[Which $F_{u,v}$ lie over $o$]\label{cor:slice_over_o}
+\lean{CubicGIT.thmC_over_o}
+\leanok
+\uses{def:quotient_points, def:f0, def:slice}
+There is $\theta\in k[W]^H$ with $\theta(0)\neq0$ such that, if $\theta(u,v)\neq0$, then $\pi([F_{u,v}])=o$ if and only
+if $(u_i,v_i)=(0,0)$ for some $i$.
+\end{corollary}
+\begin{proof}
+\leanok
+\uses{def:stability, def:type_A, cor:boundary, prop:slice_singularities}
+By Proposition~\ref{prop:slice_singularities} this condition says that $F_{u,v}$ is semistable and not stable. Such forms
+lie over $o$ by Proposition~\ref{prop:degenerate}, and stable ones do not.
+\end{proof}
+
+\section{The ring of invariants}
+
+\begin{theorem}[Theorem C, the invariants]\label{thm:invariants}
+\lean{CubicGIT.thmC_invariants}
+\leanok
+\uses{def:slice, def:inv_gen}
+$k[W]^H=k[A,B,E_1,E_2]$, and $A,B,E_1,E_2$ are algebraically independent. So $W\git H\cong\mathbb A^4$.
+\end{theorem}
+\begin{proof}
+\leanok
+A monomial $\prod u_i^{p_i}v_i^{q_i}$ is $T$-invariant if and only if $3p_i+2q_i$ does not depend on $i$. Let $P$ be an
+$H$-invariant polynomial. On $v_2=v_3=0$, and then on $v_3=0$, it agrees with a polynomial $Q$ in $A,B,E_1,E_2$. By
+symmetry $P-Q$ is divisible by $v_1v_2v_3=A$, and one concludes by induction on the common value of $3p_i+2q_i$. For
+independence, $A,B,E_1,E_2$ take all values with $B\neq0$, as one sees by solving a cubic equation.
+\end{proof}
+
+\begin{corollary}[The discriminant]\label{cor:disc_identity}
+\lean{CubicGIT.thmC_disc}
+\leanok
+\uses{def:inv_gen}
+$\Delta_1\Delta_2\Delta_3=64A^3+432E_1+2916E_2+19683B^2$.
+\end{corollary}
+\begin{proof}
+\leanok
+Expand.
+\end{proof}

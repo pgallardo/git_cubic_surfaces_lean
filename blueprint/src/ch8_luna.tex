@@ -1,0 +1,168 @@
+\chapter{The \'etale slice and Theorem C}\label{chap:luna}
+
+Fix a chart of $\Mbar$ at $o$ as in Definition~\ref{def:chart}, and let $X$ be its preimage in $\PP V^{\sst}$.
+
+\section{The hypotheses of Luna's lemma}
+
+\begin{lemma}[Invariant neighbourhoods]\label{lem:inv_nbhd}
+\lean{CubicGIT.exists_inv_nbhd}
+\leanok
+\uses{def:slice}
+Every $H$-stable open neighbourhood of $0$ in $W$ contains $\{\theta\ne0\}$ for some $\theta\in k[W]^H$ with
+$\theta(0)\neq0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Take a polynomial that is nonzero at $0$ and vanishes outside the neighbourhood. Keep its part of weight zero for $T$,
+and take the product of the translates under $S_3$.
+\end{proof}
+
+\begin{lemma}[The chart upstairs is smooth]\label{lem:X_smooth}
+\lean{CubicGIT.ChartData.ringA_smooth}
+\leanok
+\uses{def:cubic_forms, def:stability, def:chart}
+$X$ is smooth over $k$.
+\end{lemma}
+\begin{proof}
+\leanok
+Where a given coefficient of $f$ is not $0$, the ring of functions of $X$ is a retract of a localized polynomial ring.
+\end{proof}
+
+\begin{lemma}[The chart is the quotient of $X$]\label{lem:chart_invariants}
+\lean{CubicGIT.κ_bijective}
+\leanok
+\uses{def:cubic_forms, def:stability, def:chart}
+The chart ring is the ring of $\SL_4$-invariant functions on $X$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:f0}
+If $P/I^n$ is invariant, then so is $P$.
+\end{proof}
+
+\begin{lemma}[$\Gamma\times^HW_\theta$ is smooth]\label{lem:Y_smooth}
+\lean{CubicGIT.ringB_smooth}
+\leanok
+\uses{def:slice, def:model}
+The model of $\Gamma\times^HW_\theta$ is smooth over $k$.
+\end{lemma}
+\begin{proof}
+\leanok
+Its ring $B$ is finitely generated: this is done by hand for the torus, and by Noether's theorem for $S_3$. For
+$\theta=1$ the ring is a domain, so it is smooth at some point. Automorphisms act transitively on the points, so it is
+smooth everywhere. The general case is a localization.
+\end{proof}
+
+\begin{lemma}[\'Etaleness from tangent vectors]\label{lem:etale_criterion}
+\lean{CubicGIT.isEtaleAt_of_tangent}
+\leanok
+A morphism of smooth affine $k$-schemes is \'etale at a $k$-point if it induces a bijection on tangent spaces there.
+\end{lemma}
+\begin{proof}
+\leanok
+The map of cotangent spaces is bijective at the point, hence the map of modules of differentials is an isomorphism near
+it.
+\end{proof}
+
+\begin{lemma}[$\varphi$ is \'etale at the base point]\label{lem:phi_etale}
+\lean{CubicGIT.phi_etaleAt}
+\leanok
+\uses{def:cubic_forms, def:stability, def:chart, def:model}
+The map $\varphi\colon\Gamma\times^HW_\theta\to X$ is \'etale at $[1,0]$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:f0, def:slice, lem:normal_space, lem:X_smooth, lem:Y_smooth, lem:etale_criterion}
+The tangent map is induced by $\gl_4\oplus W\to V/kf_0$, $(M,s)\mapsto M\cdot f_0+(F_s-f_0)$. It is surjective by
+Lemma~\ref{lem:normal_space}. Its kernel is the Lie algebra of $k^\times\times H$, which acts by zero on the model.
+\end{proof}
+
+\begin{lemma}[Luna's lemma applies]\label{lem:luna_applies}
+\lean{CubicGIT.etale_slice}
+\leanok
+\uses{def:cubic_forms, def:stability, def:slice, def:luna_terms, def:chart, def:model}
+The conclusion of Axiom~\ref{ax:luna} holds for $\varphi\colon\Gamma\times^HW_\theta\to X$ at $[1,0]$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:f0, ax:luna, thm:theorem_B, lem:equivariant, lem:stabilizer, lem:X_smooth, lem:Y_smooth, lem:phi_etale}
+Both sides are smooth, and $\varphi$ is \'etale at $[1,0]$ by Lemma~\ref{lem:phi_etale}. The orbit of $[1,0]$ is closed
+because $\{0\}$ is closed in $W_\theta$. The orbit of $[f_0]$ is closed by Theorem~\ref{thm:theorem_B}. The map is
+injective on the orbit of $[1,0]$ because $H$ is the whole stabilizer of $[f_0]$, by Lemma~\ref{lem:stabilizer}.
+\end{proof}
+
+\section{Theorem C}
+
+\begin{theorem}[Theorem C, the \'etale slice]\label{thm:etale_slice}
+\lean{CubicGIT.explicitslice, CubicGIT.explicitslice_base, CubicGIT.thmC_slice_ac}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0, def:slice, def:chart, def:model}
+Every $H$-stable open neighbourhood of $0$ in $W$ contains $W^\circ=\{\theta\ne0\}$, for some $\theta\in k[W]^H$ with
+$\theta(0)\neq0$, such that the following holds.
+\begin{enumerate}
+\item $F_s$ is semistable for $s\in W^\circ$, and $s\mapsto[F_s]$ induces an \'etale morphism
+$\bar s\colon W^\circ\git H\to\Mbar$ into the chart, with $\bar s(0)=o$.
+\item The map $\Gamma\times^HW^\circ\to X$, $[g,s]\mapsto g\cdot[F_s]$, is strongly \'etale: it is \'etale, and
+$\Gamma\times^HW^\circ\cong X\times_{X\git\Gamma}(W^\circ\git H)$. Its image is $\pi^{-1}(U)$ for an affine open
+neighbourhood $U$ of $o$.
+\item For $s\in W^\circ$ the stabilizer of $[F_s]$ in $\Gamma$ is the stabilizer of $s$ in $H$. The orbit of $[F_s]$ is
+closed in $\PP V^{\sst}$ if and only if $H\cdot s$ is closed in $W$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{def:type_A, def:inv_gen, def:luna_terms, prop:degenerate, lem:f0_strict, thm:theorem_B, lem:equivariant, lem:stabilizer, prop:slice_orbits, prop:slice_singularities, thm:invariants, lem:inv_nbhd, lem:chart_invariants, lem:luna_applies}
+Shrink the neighbourhood with Lemma~\ref{lem:inv_nbhd} and apply Lemma~\ref{lem:luna_applies}. The invariant functions on
+$\Gamma\times^HW_\theta$ are $k[W]^H_\theta$, so Luna's lemma gives (a) and the fibre product in (b). The image of an
+\'etale map is open, which gives $U$.
+
+For (c), a point of $\Gamma\times^HW^\circ$ is determined by its images in $X$ and in $W^\circ\git H$. If $g$ fixes
+$[F_s]$, then $[g,s]$ and $[1,s]$ have the same images, so they are equal, and $g$ comes from an element of $H$ that fixes
+$s$. The statement on closed orbits follows from this and Propositions~\ref{prop:slice_orbits}
+and~\ref{prop:slice_singularities}.
+\end{proof}
+
+\begin{theorem}[Theorem C, smoothness]\label{thm:smooth}
+\lean{CubicGIT.thmC_smooth}
+\leanok
+\uses{def:cubic_forms, def:stability, def:f0, def:chart}
+The local ring of $\Mbar$ at $o$ is regular of dimension $4$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{def:slice, def:inv_gen, def:luna_terms, def:model, lem:equivariant, thm:invariants, lem:chart_invariants, lem:luna_applies}
+By Theorem~\ref{thm:invariants} the local ring of $W\git H$ at $0$ is regular of dimension $4$. The local ring of $\Mbar$
+at $o$ maps to it by an \'etale local homomorphism, and regularity and dimension descend along such maps.
+\end{proof}
+
+\begin{lemma}[The two models of the quotient agree]\label{lem:models_agree}
+\lean{CubicGIT.chart_iff_git}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points, def:chart}
+Two forms in the chart have the same values on the chart ring if and only if they are GIT equivalent.
+\end{lemma}
+\begin{proof}
+\leanok
+If $P$ is an invariant of degree $e$, then $P^d/I^e$ lies in the chart ring, where $d$ is the degree of $I$. Conversely,
+if $P/I^n$ takes the value $c$ at $f$, apply the equivalence to the invariant $P-cI^n$.
+\end{proof}
+
+\begin{corollary}[Theorem C, the locus of singular surfaces]\label{cor:discriminant}
+\lean{CubicGIT.thmC_disc_preimage, CubicGIT.thmC_disc_image, CubicGIT.thmC_disc_smooth}
+\leanok
+\uses{def:cubic_forms, def:stability, def:quotient_points, def:type_A, def:f0, def:slice, def:chart, def:sing_locus}
+Let $\mathcal D\subset\Mbar$ be the image of the set of semistable singular surfaces.
+\begin{enumerate}
+\item Near $0$, the preimage of $\mathcal D$ under $\bar s$ is the hypersurface $\Delta_1\Delta_2\Delta_3=0$.
+\item $\mathcal D$ is closed in a neighbourhood of $o$.
+\item With its reduced structure, $\mathcal D$ is smooth of dimension $3$ at $o$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leanok
+\uses{def:inv_gen, def:luna_terms, def:model, lem:equivariant, prop:slice_singularities, thm:invariants, cor:disc_identity, lem:chart_invariants, lem:luna_applies, lem:models_agree}
+By Proposition~\ref{prop:slice_singularities}, $F_s$ is singular if and only if some $\Delta_i$ vanishes. By
+Corollary~\ref{cor:disc_identity} the linear part of the equation in the coordinates $A,B,E_1,E_2$ is $432E_1+2916E_2$,
+which is not $0$. So the hypersurface is reduced and smooth at $0$. Both properties descend along the \'etale map
+$\bar s$.
+\end{proof}
