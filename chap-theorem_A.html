@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Singularities and Theorem A</title>
+<link rel="next" href="chap-theorem_B.html" title="The boundary and Theorem B" />
+<link rel="prev" href="chap-families.html" title="One-parameter subgroups and maximal families" />
+<link rel="up" href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The GIT quotient of cubic surfaces: Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-introduction.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-introduction.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">What is assumed</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000003"><span class="toc_ref">1.2</span> <span class="toc_entry">How the Lean statements differ from the article</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000004"><span class="toc_ref">1.3</span> <span class="toc_entry">How to read this blueprint</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-definitions.html"><span class="toc_ref">2</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="chap-axioms.html"><span class="toc_ref">3</span> <span class="toc_entry">The three assumed inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html"><span class="toc_ref">4</span> <span class="toc_entry">One-parameter subgroups and maximal families</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-families.html#a0000000005"><span class="toc_ref">4.1</span> <span class="toc_entry">Orbits and limits</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html#a0000000006"><span class="toc_ref">4.2</span> <span class="toc_entry">The maximal families</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-theorem_A.html"><span class="toc_ref">5</span> <span class="toc_entry">Singularities and Theorem A</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-theorem_A.html#a0000000007"><span class="toc_ref">5.1</span> <span class="toc_entry">Coordinates at a singular point</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000008"><span class="toc_ref">5.2</span> <span class="toc_entry">Power series</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000009"><span class="toc_ref">5.3</span> <span class="toc_entry">Recognizing and excluding \(A_1\) and \(A_2\)</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000010"><span class="toc_ref">5.4</span> <span class="toc_entry">Theorem A</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-theorem_B.html"><span class="toc_ref">6</span> <span class="toc_entry">The boundary and Theorem B</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html"><span class="toc_ref">7</span> <span class="toc_entry">The slice</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-slice.html#a0000000011"><span class="toc_ref">7.1</span> <span class="toc_entry">The stabilizer and the normal space</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000012"><span class="toc_ref">7.2</span> <span class="toc_entry">Stability on the slice</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000013"><span class="toc_ref">7.3</span> <span class="toc_entry">The ring of invariants</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-luna.html"><span class="toc_ref">8</span> <span class="toc_entry">The étale slice and Theorem C</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-luna.html#a0000000014"><span class="toc_ref">8.1</span> <span class="toc_entry">The hypotheses of Luna’s lemma</span></a>
+ </li>
+<li class="">
+  <a href="chap-luna.html#a0000000015"><span class="toc_ref">8.2</span> <span class="toc_entry">Theorem C</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-leftout.html"><span class="toc_ref">9</span> <span class="toc_entry">Parts of the article that are not formalized</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:theorem_A">5 Singularities and Theorem A</h1>
+
+<h1 id="a0000000007">5.1 Coordinates at a singular point</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:quadratic">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.1</span>
+    <span class="lemma_thmtitle">Ternary quadratic forms</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:quadratic">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.quad_normal" class="lean_decl">CubicGIT.quad_normal</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.quad_normal_two" class="lean_decl">CubicGIT.quad_normal_two</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  By an invertible linear change of \(X,Y,Z\) every quadratic form becomes \(XY+Z^2\), \(XY\) or \(aX^2\) with \(a\in k\). If the form involves only \(X,Y\), a change of \(X,Y\) is enough, and the result is \(XY\) or \(aX^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Find a zero of the form to remove a square, complete squares, and take square roots in \(k\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:chart_at_point">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.2</span>
+    <span class="lemma_thmtitle">Chart at a singular point</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:chart_at_point">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:quadratic">Lemma 5.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.SingularAt.exists_chart" class="lean_decl">CubicGIT.SingularAt.exists_chart</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(p\) be a singular point of \(\{ f=0\} \). There are coordinates in which \(p=[0:0:0:1]\) and \(f=w\, Q(x,y,z)+c(x,y,z)\), where \(c\) is cubic and \(Q\) is one of \(xy+z^2\), \(xy\), \(ax^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000032">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Move \(p\) to \([0:0:0:1]\). The terms \(w^3,xw^2,yw^2,zw^2\) vanish because \(p\) is singular. Then apply Lemma&#160;<a href="chap-theorem_A.html#lem:quadratic">5.1</a> to \(Q\). </p>
+
+  </div>
+</div>
+<h1 id="a0000000008">5.2 Power series</h1>
+<p>Let \(S=k[[X,Y,Z]]\) with maximal ideal \(\mathfrak {m}\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:factor">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.3</span>
+    <span class="lemma_thmtitle">Fixed-point factorization</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:factor">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_factor" class="lean_decl">CubicGIT.exists_factor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \(d\le 3\), \(u_0\in S\) and \(c\in \mathfrak {m}^3\). There are \(a,b\in \mathfrak {m}^2\) and \(u\in S\) with </p>
+<div class="displaymath" id="a0000000034">
+  \[  XY+Z^du_0+c=(X+a)(Y+b)+Z^du .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000033">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Construct \(a\), \(b\), \(u\) by successive approximation. If the two sides agree modulo \(\mathfrak {m}^{n+3}\), the error is a combination of \(X\), \(Y\) and \(Z^d\) and can be absorbed, so that they agree modulo \(\mathfrak {m}^{n+4}\). The sequence converges because \(S\) is complete. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:coordinates">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.4</span>
+    <span class="lemma_thmtitle">Formal changes of coordinates</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:coordinates">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_autom" class="lean_decl">CubicGIT.exists_autom</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.quotient_equiv" class="lean_decl">CubicGIT.quotient_equiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  If \(x_i\equiv w_iX_i\) modulo \(\mathfrak {m}^2\) with \(w_i\ne 0\) for \(i=1,2,3\), then \(X_i\mapsto x_i\) defines an automorphism of the \(k\)-algebra \(S\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000035">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The substitution is surjective modulo \(\mathfrak {m}\) and maps \(\mathfrak {m}\) onto a generating set of \(\mathfrak {m}\), so it is surjective by completeness. A surjective endomorphism of a Noetherian ring is injective. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:roots">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.5</span>
+    <span class="lemma_thmtitle">Roots of units</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:roots">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_root_of_unit" class="lean_decl">CubicGIT.exists_root_of_unit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  A power series with nonzero constant term has an \(n\)-th root for every \(n\ge 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Hensel’s lemma, starting from a root of the constant term. </p>
+
+  </div>
+</div>
+<h1 id="a0000000009">5.3 Recognizing and excluding \(A_1\) and \(A_2\)</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:type_positive">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.6</span>
+    <span class="lemma_thmtitle">Positive criteria</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:type_positive">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:factor">Lemma 5.3</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:coordinates">Lemma 5.4</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:roots">Lemma 5.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.isTypeA_one" class="lean_decl">CubicGIT.isTypeA_one</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.isTypeA_two" class="lean_decl">CubicGIT.isTypeA_two</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(f=w\, Q+c\) as in Lemma&#160;<a href="chap-theorem_A.html#lem:chart_at_point">5.2</a> and \(p=[0:0:0:1]\). </p>
+<ol class="enumerate">
+  <li><p>If \(Q=xy+z^2\), then \(p\) is of type \(A_1\). </p>
+</li>
+  <li><p>If \(Q=xy\) and the coefficient of \(z^3\) in \(c\) is not \(0\), then \(p\) is of type \(A_2\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Lemma&#160;<a href="chap-theorem_A.html#lem:factor">5.3</a> the local equation is \((X+a)(Y+b)+Z^du\) with \(d=2\) or \(3\), where \(u\) is a unit. Take a \(d\)-th root of \(u\) and use \(X+a\), \(Y+b\), \(\sqrt[d]{u}\, Z\) as new coordinates. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:comparison">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.7</span>
+    <span class="lemma_thmtitle">Comparison of quadratic parts</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:comparison">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_comparison" class="lean_decl">CubicGIT.exists_comparison</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(f=w\, Q+c\) and suppose that \(p=[0:0:0:1]\) is of type \(A_n\) with \(n\ge 1\). Then the quadratic part of \(XY+Z^{n+1}\) is a multiple of \(Q\) up to invertible linear changes on both sides. If \(n=2\), then \(c\) has no zero on the vertex line of \(Q\) other than \(0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The isomorphism of quotients sends \(X,Y,Z\) to elements of \(\mathfrak {m}\) whose linear parts are independent. It gives an identity \(x_1x_2+x_3^{n+1}=u\, g\) in \(S\), where \(g\) is the local equation. Restrict it to lines through the origin, and compare the terms of degree \(2\), and of degree \(3\) for the last claim. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:type_negative">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.8</span>
+    <span class="lemma_thmtitle">Negative criteria</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:type_negative">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:comparison">Lemma 5.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_one" class="lean_decl">CubicGIT.not_isTypeA_one</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_of_rank_one" class="lean_decl">CubicGIT.not_isTypeA_of_rank_one</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_two" class="lean_decl">CubicGIT.not_isTypeA_two</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_of_rank_three" class="lean_decl">CubicGIT.not_isTypeA_of_rank_three</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(f=w\, Q+c\) and \(p=[0:0:0:1]\). </p>
+<ol class="enumerate">
+  <li><p>If \(Q\) is degenerate, then \(p\) is not of type \(A_1\). </p>
+</li>
+  <li><p>If \(Q=ax^2\), then \(p\) is not of type \(A_n\) for any \(n\ge 1\). </p>
+</li>
+  <li><p>If \(Q=xy\) and \(c\) has no \(z^3\) term, then \(p\) is not of type \(A_2\). </p>
+</li>
+  <li><p>If \(Q=xy+z^2\), then \(p\) is not of type \(A_n\) for any \(n\ge 2\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000039">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Each case contradicts Lemma&#160;<a href="chap-theorem_A.html#lem:comparison">5.7</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:A1_not_A2">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.9</span>
+    <span class="lemma_thmtitle">\(A_1\) and \(A_2\) exclude each other</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#lem:A1_not_A2">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:chart_at_point">Lemma 5.2</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_negative">Lemma 5.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_two_of_one" class="lean_decl">CubicGIT.not_isTypeA_two_of_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   A singular point of type \(A_1\) is not of type \(A_2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> In the chart of Lemma&#160;<a href="chap-theorem_A.html#lem:chart_at_point">5.2</a>, type \(A_1\) forces \(Q=xy+z^2\), and then the point is not of type \(A_2\). </p>
+
+  </div>
+</div>
+<h1 id="a0000000010">5.4 Theorem A</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:theorem_A">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5.10</span>
+    <span class="theorem_thmtitle">Theorem A</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_A.html#thm:theorem_A">#</a>
+    
+    <a class="icon proof" href="chap-theorem_A.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-definitions.html#def:families">Definition 2.5</a></li>
+          
+          <li><a href="chap-families.html#thm:combinatorial">Theorem 4.10</a></li>
+          
+          <li><a href="chap-families.html#cor:normal_forms">Corollary 4.12</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:quadratic">Lemma 5.1</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:chart_at_point">Lemma 5.2</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_positive">Lemma 5.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_negative">Lemma 5.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmA" class="lean_decl">CubicGIT.thmA</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.stable_iff_singular" class="lean_decl">CubicGIT.stable_iff_singular</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.semistable_iff_singular" class="lean_decl">CubicGIT.semistable_iff_singular</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(f\ne 0\) be a cubic form and \(S=\{ f=0\} \). </p>
+<ol class="enumerate">
+  <li><p>\(S\) is stable if and only if every singular point of \(S\) is of type \(A_1\). </p>
+</li>
+  <li><p>\(S\) is semistable if and only if every singular point of \(S\) is of type \(A_1\) or \(A_2\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000041">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> (a) If \(f\) is not stable, then by Corollary&#160;<a href="chap-families.html#cor:normal_forms">4.12</a> we may assume \(f=wx\, \ell +c\). The point \([0:0:0:1]\) is singular with \(Q=x\ell \) degenerate, so it is not of type \(A_1\). Conversely let \(p\) be a singular point that is not of type \(A_1\). In the chart of Lemma&#160;<a href="chap-theorem_A.html#lem:chart_at_point">5.2</a>, \(Q\) is \(xy\) or \(ax^2\) by Lemma&#160;<a href="chap-theorem_A.html#lem:type_positive">5.6</a>, so \(f\) lies in \(N_1\). </p>
+<p>(b) If \(f\) is unstable, we may assume \(f=w\, q(x,y)+c\) with no \(z^3\) term in \(c\). After a change of \(x,y\), \(q\) is \(xy\) or \(ax^2\), and \([0:0:0:1]\) is of neither type by Lemma&#160;<a href="chap-theorem_A.html#lem:type_negative">5.8</a>. Conversely let \(p\) be a singular point of neither type. Then \(Q=xy\) and \(c\) has no \(z^3\) term, so \(f\) lies in \(U_3\), or \(Q=ax^2\) and \(f\) lies in \(U_2\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-families.html" title="One-parameter subgroups and maximal families"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-theorem_B.html" title="The boundary and Theorem B"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

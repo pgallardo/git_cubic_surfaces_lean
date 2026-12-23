@@ -1,0 +1,13 @@
+/* CSS changes for this blueprint. */
+div.theorem_thmcontent, div.proposition_thmcontent { border-left: .15rem solid black; }
+div.lemma_thmcontent, div.corollary_thmcontent { border-left: .1rem solid black; }
+div.definition_thmcontent { border-left: .1rem solid #999; }
+div.axiom_thmcontent { border-left: .3rem solid #B3261E; background: #FDF1EF; }
+span.axiom_thmcaption, span.axiom_thmlabel { color: #B3261E; }
+div.proof_content { border-left: .08rem solid grey; }
+span.status { font-weight: normal; font-size: 85%; color: #666; }
+span.status.assumed { color: #B3261E; }
+/* Parts of statements are (a), (b), (c), as in the article. */
+@counter-style parts { system: extends lower-alpha; prefix: "("; suffix: ") "; }
+ol.enumerate { list-style-type: parts; }
+span.status { margin-left: .5em; }

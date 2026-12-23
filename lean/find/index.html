@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean statements</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 62rem; margin: 0 auto; padding: 1rem 1.25rem 60vh; color: #222; background: #fff; }
+h2 { font-size: 1.15rem; margin: 2.2rem 0 .4rem; } h3 { font: 600 1rem ui-monospace, monospace; margin: 0; overflow-wrap: anywhere; }
+section { border-left: .2rem solid #ccc; padding: .3rem 0 .3rem .8rem; margin: .8rem 0; }
+section:target { border-color: #1c7a54; background: #f0f8f4; }
+section p { margin: .1rem 0 .4rem; color: #555; font-size: .9rem; }
+pre { font: .85rem/1.45 ui-monospace, monospace; overflow-x: auto; background: #f6f6f6; padding: .6rem .8rem; margin: .3rem 0; }
+.ax { color: #b3261e; font-weight: 600; } summary { cursor: pointer; font-size: .9rem; }
+</style></head><body>
+<p><a href="../../index.html">Blueprint</a> · <a href="../../dep_graph_document.html">Dependency graph</a></p>
+<h1>Lean statements</h1>
+<p>The 136 Lean declarations linked from the blueprint, copied from the project's source files.
+The axioms are those that Lean reports for each declaration.</p>
+<h2><a href="../../chap-definitions.html#def:cubic_forms">Definition 2.1</a> Cubic forms</h2>
+<section id="doc/CubicGIT.CubicForm"><h3>CubicGIT.CubicForm</h3><p>definition in <code>GITCubicSurfaces/Defs/Forms.lean</code>, line 18; no assumed axiom, only Lean's standard ones</p><pre>/-- `V = k[x,y,z,w]_3`. -/
+abbrev CubicForm := homogeneousSubmodule (Fin 4) k 3</pre></section>
+<section id="doc/CubicGIT.Mon3"><h3>CubicGIT.Mon3</h3><p>definition in <code>GITCubicSurfaces/Defs/Forms.lean</code>, line 21; no assumed axiom, only Lean's standard ones</p><pre>/-- The 20 cubic monomials (exponent vectors). -/
+abbrev Mon3 := {m : Fin 4 →₀ ℕ // m.degree = 3}</pre></section>
+<section id="doc/CubicGIT.subst"><h3>CubicGIT.subst</h3><p>definition in <code>GITCubicSurfaces/Defs/Forms.lean</code>, line 25; no assumed axiom, only Lean's standard ones</p><pre>/-- Linear substitution `x_j ↦ ∑ i, g i j * x_i`. -/
+noncomputable def subst (g : Matrix (Fin 4) (Fin 4) k) :
+    MvPolynomial (Fin 4) k →ₐ[k] MvPolynomial (Fin 4) k :=
+  aeval (gᵀ.toMvPolynomial)</pre></section>
+<h2><a href="../../chap-definitions.html#def:stability">Definition 2.2</a> Stability</h2>
+<section id="doc/CubicGIT.evalAt"><h3>CubicGIT.evalAt</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 17; no assumed axiom, only Lean's standard ones</p><pre>/-- Value at `f` of a polynomial `P` in the 20 coefficients. -/
+noncomputable def evalAt (P : MvPolynomial Mon3 k) (f : CubicForm k) : k :=
+  eval (fun m : Mon3 =&gt; f.1.coeff m.1) P</pre></section>
+<section id="doc/CubicGIT.IsInvariant"><h3>CubicGIT.IsInvariant</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 21; no assumed axiom, only Lean's standard ones</p><pre>def IsInvariant (P : MvPolynomial Mon3 k) : Prop :=
+  ∀ (g : SL(4, k)) (f : CubicForm k), evalAt P (g • f) = evalAt P f</pre></section>
+<section id="doc/CubicGIT.Semistable"><h3>CubicGIT.Semistable</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 24; no assumed axiom, only Lean's standard ones</p><pre>def Semistable (f : CubicForm k) : Prop :=
+  ∃ (d : ℕ) (P : MvPolynomial Mon3 k), 0 &lt; d ∧ P.IsHomogeneous d ∧ IsInvariant P ∧ evalAt P f ≠ 0</pre></section>
+<section id="doc/CubicGIT.SameOrbit"><h3>CubicGIT.SameOrbit</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 27; no assumed axiom, only Lean's standard ones</p><pre>/-- `[h] = g • [f]` in `ℙ V` for some `g ∈ SL₄`. -/
+def SameOrbit (f h : CubicForm k) : Prop := ∃ (g : SL(4, k)) (c : kˣ), h = c • (g • f)</pre></section>
+<section id="doc/CubicGIT.InOrbitClosure"><h3>CubicGIT.InOrbitClosure</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 30; no assumed axiom, only Lean's standard ones</p><pre>/-- `[h]` lies in the Zariski closure of `SL₄ · [f]` in `ℙ V`. -/
+def InOrbitClosure (f h : CubicForm k) : Prop :=
+  ∀ (d : ℕ) (P : MvPolynomial Mon3 k), P.IsHomogeneous d →
+    (∀ g : SL(4, k), evalAt P (g • f) = 0) → evalAt P h = 0</pre></section>
+<section id="doc/CubicGIT.ClosedOrbit"><h3>CubicGIT.ClosedOrbit</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 35; no assumed axiom, only Lean's standard ones</p><pre>/-- The orbit of `[f]` is closed in `ℙ V^ss`. -/
+def ClosedOrbit (f : CubicForm k) : Prop := ∀ h, Semistable h → InOrbitClosure f h → SameOrbit f h</pre></section>
+<section id="doc/CubicGIT.projStab"><h3>CubicGIT.projStab</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 38; no assumed axiom, only Lean's standard ones</p><pre>/-- Stabilizer in `SL₄` of the point `[f] ∈ ℙ V`. -/
+def projStab (f : CubicForm k) : Set SL(4, k) := {g | ∃ c : kˣ, g • f = c • f}</pre></section>
+<section id="doc/CubicGIT.Polystable"><h3>CubicGIT.Polystable</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 41; no assumed axiom, only Lean's standard ones</p><pre>def Polystable (f : CubicForm k) : Prop := Semistable f ∧ ClosedOrbit f</pre></section>
+<section id="doc/CubicGIT.Stable"><h3>CubicGIT.Stable</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 42; no assumed axiom, only Lean's standard ones</p><pre>def Stable (f : CubicForm k) : Prop := Polystable f ∧ (projStab f).Finite</pre></section>
+<h2><a href="../../chap-definitions.html#def:quotient_points">Definition 2.3</a> Points of the quotient</h2>
+<section id="doc/CubicGIT.GITEquiv"><h3>CubicGIT.GITEquiv</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 57; no assumed axiom, only Lean's standard ones</p><pre>/-- Same image under `π : ℙ V^ss → Proj k[V]^G`. -/
+def GITEquiv (f h : CubicForm k) : Prop :=
+  ∀ (d : ℕ) (P : MvPolynomial Mon3 k), P.IsHomogeneous d → IsInvariant P →
+    (evalAt P f = 0 ↔ evalAt P h = 0)</pre></section>
+<section id="doc/CubicGIT.gitSetoid"><h3>CubicGIT.gitSetoid</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 40; no assumed axiom, only Lean's standard ones</p><pre>/-- `π` is constant exactly on `GITEquiv` classes: points of `Mbar`. -/
+def gitSetoid : Setoid {f : CubicForm k // Semistable f} where
+  r f h := GITEquiv f.1 h.1
+  iseqv := ⟨fun _ _ _ _ _ =&gt; Iff.rfl, fun h d P a b =&gt; (h d P a b).symm,
+    fun h h&#x27; d P a b =&gt; (h d P a b).trans (h&#x27; d P a b)⟩</pre></section>
+<section id="doc/CubicGIT.Mbar"><h3>CubicGIT.Mbar</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 47; no assumed axiom, only Lean's standard ones</p><pre>def Mbar := Quotient (gitSetoid k)</pre></section>
+<h2><a href="../../chap-definitions.html#def:one_ps">Definition 2.4</a> One-parameter subgroups</h2>
+<section id="doc/CubicGIT.OnePS"><h3>CubicGIT.OnePS</h3><p>structure in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 44; no assumed axiom, only Lean's standard ones</p><pre>/-- A one-parameter subgroup `𝔾ₘ → SL₄` on `k`-points: a group homomorphism with Laurent
+polynomial entries. -/
+structure OnePS (k : Type u) [Field k] where
+  toHom : kˣ →* SL(4, k)
+  regular : ∀ i j, ∃ (n : ℕ) (p : Polynomial k), ∀ t : kˣ,
+    (t : k) ^ n * (toHom t : Matrix (Fin 4) (Fin 4) k) i j = p.eval (t : k)</pre></section>
+<section id="doc/CubicGIT.HasLimit"><h3>CubicGIT.HasLimit</h3><p>definition in <code>GITCubicSurfaces/Defs/Stability.lean</code>, line 51; no assumed axiom, only Lean's standard ones</p><pre>/-- `lim_{t→0} ρ(t)·f = h` in `V`: `t ↦ ρ(t)·f` extends to a polynomial curve with value `h` at 0. -/
+def HasLimit (ρ : OnePS k) (f h : CubicForm k) : Prop :=
+  ∃ F : Mon3 → Polynomial k,
+    (∀ (t : kˣ) (m : Mon3), (ρ.toHom t • f).1.coeff m.1 = (F m).eval (t : k)) ∧
+    ∀ m : Mon3, h.1.coeff m.1 = (F m).eval 0</pre></section>
+<h2><a href="../../chap-definitions.html#def:families">Definition 2.5</a> Families of monomials</h2>
+<section id="doc/CubicGIT.N1"><h3>CubicGIT.N1</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 13; no axioms</p><pre>def N1 (a _b _c d : ℕ) : Prop := d ≤ a</pre></section>
+<section id="doc/CubicGIT.N2"><h3>CubicGIT.N2</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 14; no axioms</p><pre>def N2 (a b _c d : ℕ) : Prop := 2*d ≤ a+b</pre></section>
+<section id="doc/CubicGIT.N3"><h3>CubicGIT.N3</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 15; no axioms</p><pre>def N3 (a _b c d : ℕ) : Prop := c+d ≤ 2*a</pre></section>
+<section id="doc/CubicGIT.U1"><h3>CubicGIT.U1</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 16; no axioms</p><pre>def U1 (a b c d : ℕ) : Prop := b+c+d &lt; 3*a</pre></section>
+<section id="doc/CubicGIT.U2"><h3>CubicGIT.U2</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 17; no axioms</p><pre>def U2 (a b c d : ℕ) : Prop := 5*d &lt; 3*a+b+c</pre></section>
+<section id="doc/CubicGIT.U3"><h3>CubicGIT.U3</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 18; no axioms</p><pre>def U3 (a b c d : ℕ) : Prop := c+5*d &lt; 3*a+3*b</pre></section>
+<section id="doc/CubicGIT.wt"><h3>CubicGIT.wt</h3><p>definition in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 11; no assumed axiom, only Lean's standard ones</p><pre>/-- weights of x^a y^b z^c w^d -/
+def wt (r : Fin 4 → ℤ) (a b c d : ℕ) : ℤ := a*r 0 + b*r 1 + c*r 2 + d*r 3</pre></section>
+<section id="doc/CubicGIT.SuppIn"><h3>CubicGIT.SuppIn</h3><p>definition in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 82; no assumed axiom, only Lean's standard ones</p><pre>/-- Every monomial `x^a y^b z^c w^d` in the support of `f` satisfies `P a b c d`. -/
+def SuppIn (P : ℕ → ℕ → ℕ → ℕ → Prop) (f : MvPolynomial (Fin 4) k) : Prop :=
+  ∀ m : Mon3, f.coeff m.1 ≠ 0 → P (m.1 0) (m.1 1) (m.1 2) (m.1 3)</pre></section>
+<section id="doc/CubicGIT.UpToCoords"><h3>CubicGIT.UpToCoords</h3><p>definition in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 86; no assumed axiom, only Lean's standard ones</p><pre>/-- `g · f` lies in the family `P` for some invertible matrix `g` (article, l. 315). -/
+def UpToCoords (P : ℕ → ℕ → ℕ → ℕ → Prop) (f : CubicForm k) : Prop :=
+  ∃ g : Matrix (Fin 4) (Fin 4) k, g.det ≠ 0 ∧ SuppIn P (subst g f.1)</pre></section>
+<h2><a href="../../chap-definitions.html#def:type_A">Definition 2.6</a> Singular points of type \(A_n\)</h2>
+<section id="doc/CubicGIT.SingularAt"><h3>CubicGIT.SingularAt</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 21; no assumed axiom, only Lean's standard ones</p><pre>def SingularAt (f : CubicForm k) (p : Fin 4 → k) : Prop :=
+  p ≠ 0 ∧ eval p f.1 = 0 ∧ ∀ i, eval p (pderiv i f.1) = 0</pre></section>
+<section id="doc/CubicGIT.localEq"><h3>CubicGIT.localEq</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 17; no assumed axiom, only Lean's standard ones</p><pre>/-- Local equation at the point `M 3` in the affine chart given by the rows of `M`. -/
+noncomputable def localEq (M : Matrix (Fin 4) (Fin 4) k) (f : CubicForm k) : MvPowerSeries (Fin 3) k :=
+  ((aeval ![X 0, X 1, X 2, 1] (subst M f.1) : MvPolynomial (Fin 3) k) : MvPowerSeries (Fin 3) k)</pre></section>
+<section id="doc/CubicGIT.IsTypeA"><h3>CubicGIT.IsTypeA</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 24; no assumed axiom, only Lean's standard ones</p><pre>/-- Complete local ring at `p` is `k[[X,Y,Z]]/(XY+Z^(n+1))`. -/
+def IsTypeA (n : ℕ) (f : CubicForm k) (p : Fin 4 → k) : Prop :=
+  ∃ M : Matrix (Fin 4) (Fin 4) k, IsUnit M.det ∧ M 3 = p ∧
+    Nonempty ((MvPowerSeries (Fin 3) k ⧸ Ideal.span {localEq M f}) ≃ₐ[k]
+      (MvPowerSeries (Fin 3) k ⧸ Ideal.span
+        {(MvPowerSeries.X 0 * MvPowerSeries.X 1 + MvPowerSeries.X 2 ^ (n + 1) :
+          MvPowerSeries (Fin 3) k)}))</pre></section>
+<h2><a href="../../chap-definitions.html#def:f0">Definition 2.7</a> The boundary form</h2>
+<section id="doc/CubicGIT.f₀"><h3>CubicGIT.f₀</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 32; no assumed axiom, only Lean's standard ones</p><pre>/-- `xyz + w³`. -/
+noncomputable def f₀ : CubicForm k :=
+  ⟨X 0 * X 1 * X 2 + X 3 ^ 3, by
+    refine IsHomogeneous.add ?_ ?_
+    · exact ((isHomogeneous_X k 0).mul (isHomogeneous_X k 1)).mul (isHomogeneous_X k 2)
+    · simpa using (isHomogeneous_X k (3 : Fin 4)).pow 3⟩</pre></section>
+<h2><a href="../../chap-definitions.html#def:slice">Definition 2.8</a> The slice and the group \(H\)</h2>
+<section id="doc/CubicGIT.hMat"><h3>CubicGIT.hMat</h3><p>definition in <code>GITCubicSurfaces/Defs/Slice.lean</code>, line 17; no assumed axiom, only Lean's standard ones</p><pre>/-- `x_j ↦ a_j x_{σ j}` for `j &lt; 3`, `w ↦ w`. -/
+def hMat (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k) : Matrix (Fin 4) (Fin 4) k :=
+  Matrix.of fun i j =&gt; Fin.lastCases (motive := fun _ =&gt; k) (if i = Fin.last 3 then 1 else 0)
+    (fun j&#x27; =&gt; if i = (σ j&#x27;).castSucc then a j&#x27; else 0) j</pre></section>
+<section id="doc/CubicGIT.sliceAct"><h3>CubicGIT.sliceAct</h3><p>definition in <code>GITCubicSurfaces/Defs/Slice.lean</code>, line 22; no assumed axiom, only Lean's standard ones</p><pre>/-- The action of `hMat σ a` on `W = k⁶`. -/
+def sliceAct (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k) (s : Fin 3 ⊕ Fin 3 → k) : Fin 3 ⊕ Fin 3 → k :=
+  Sum.elim (fun i =&gt; a (σ.symm i) ^ 3 * s (.inl (σ.symm i)))
+    (fun i =&gt; a (σ.symm i) ^ 2 * s (.inr (σ.symm i)))</pre></section>
+<section id="doc/CubicGIT.sliceForm"><h3>CubicGIT.sliceForm</h3><p>definition in <code>GITCubicSurfaces/Defs/Singularities.lean</code>, line 49; no assumed axiom, only Lean's standard ones</p><pre>/-- the slice `F_{u,v}` -/
+noncomputable def sliceForm (u v : Fin 3 → k) : CubicForm k :=
+  ⟨X 0 * X 1 * X 2 + X 3 ^ 3 + ∑ i : Fin 3, (C (u i) * X i.castSucc ^ 3 + C (v i) * (X i.castSucc ^ 2 * X 3)),
+    by
+      refine ((f₀ (k := k)).2).add (IsHomogeneous.sum _ _ _ fun i _ =&gt; ?_)
+      refine IsHomogeneous.add ?_ ?_
+      · simpa using (isHomogeneous_X k i.castSucc).pow 3 |&gt;.C_mul (u i)
+      · simpa using (((isHomogeneous_X k i.castSucc).pow 2).mul (isHomogeneous_X k (3 : Fin 4))).C_mul (v i)⟩</pre></section>
+<section id="doc/CubicGIT.sliceAt"><h3>CubicGIT.sliceAt</h3><p>definition in <code>GITCubicSurfaces/Defs/Slice.lean</code>, line 32; no assumed axiom, only Lean's standard ones</p><pre>/-- `F_{u,v}` for `s = (u,v)`. -/
+noncomputable def sliceAt (s : Fin 3 ⊕ Fin 3 → k) : CubicForm k :=
+  sliceForm (fun i =&gt; s (.inl i)) (fun i =&gt; s (.inr i))</pre></section>
+<section id="doc/CubicGIT.HInvariant"><h3>CubicGIT.HInvariant</h3><p>definition in <code>GITCubicSurfaces/Defs/Slice.lean</code>, line 27; no assumed axiom, only Lean's standard ones</p><pre>/-- Polynomials on `W` invariant under `H = T ⋊ S₃`. -/
+def HInvariant (P : MvPolynomial (Fin 3 ⊕ Fin 3) k) : Prop :=
+  ∀ (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k), ∏ i, a i = 1 →
+    ∀ s, eval (sliceAct σ a s) P = eval s P</pre></section>
+<section id="doc/CubicGIT.invAlg"><h3>CubicGIT.invAlg</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 43; no assumed axiom, only Lean's standard ones</p><pre>/-- `k[W]^H`. -/
+def invAlg : Subalgebra k (MvPolynomial (Fin 3 ⊕ Fin 3) k) where
+  carrier := {P | HInvariant P}
+  mul_mem&#x27; := fun ha hb σ a h s =&gt; by rw [map_mul, map_mul, ha σ a h s, hb σ a h s]
+  add_mem&#x27; := fun ha hb σ a h s =&gt; by rw [map_add, map_add, ha σ a h s, hb σ a h s]
+  algebraMap_mem&#x27; := fun r σ a _ s =&gt; by simp</pre></section>
+<section id="doc/CubicGIT.HClosed"><h3>CubicGIT.HClosed</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 56; no assumed axiom, only Lean's standard ones</p><pre>/-- The `H`-orbit of `s` is Zariski closed in `W`. -/
+def HClosed (s : Fin 3 ⊕ Fin 3 → k) : Prop :=
+  ∀ s&#x27;, (∀ P : MvPolynomial (Fin 3 ⊕ Fin 3) k,
+    (∀ σ a, ∏ i, a i = 1 → eval (sliceAct σ a s) P = 0) → eval s&#x27; P = 0) →
+    ∃ σ a, ∏ i, a i = 1 ∧ s&#x27; = sliceAct σ a s</pre></section>
+<h2><a href="../../chap-definitions.html#def:inv_gen">Definition 2.9</a> The four invariants</h2>
+<section id="doc/CubicGIT.invGen"><h3>CubicGIT.invGen</h3><p>definition in <code>GITCubicSurfaces/Defs/Slice.lean</code>, line 38; no assumed axiom, only Lean's standard ones</p><pre>/-- `![A, B, E₁, E₂]`; `X i = v_i ^ 3`, `Y i = u_i ^ 2`. -/
+noncomputable def invGen : Fin 4 → MvPolynomial (Fin 3 ⊕ Fin 3) k :=
+  let U : Fin 3 → MvPolynomial (Fin 3 ⊕ Fin 3) k := fun i =&gt; X (.inl i)
+  let V : Fin 3 → MvPolynomial (Fin 3 ⊕ Fin 3) k := fun i =&gt; X (.inr i)
+  ![V 0 * V 1 * V 2, U 0 * U 1 * U 2,
+    U 0 ^ 2 * V 1 ^ 3 * V 2 ^ 3 + V 0 ^ 3 * U 1 ^ 2 * V 2 ^ 3 + V 0 ^ 3 * V 1 ^ 3 * U 2 ^ 2,
+    V 0 ^ 3 * U 1 ^ 2 * U 2 ^ 2 + U 0 ^ 2 * V 1 ^ 3 * U 2 ^ 2 + U 0 ^ 2 * U 1 ^ 2 * V 2 ^ 3]</pre></section>
+<h2><a href="../../chap-definitions.html#def:luna_terms">Definition 2.10</a> Terms used in Luna’s lemma</h2>
+<section id="doc/CubicGIT.IsRegularAction"><h3>CubicGIT.IsRegularAction</h3><p>definition in <code>GITCubicSurfaces/Axioms/Luna.lean</code>, line 21; no assumed axiom, only Lean's standard ones</p><pre>/-- The action of `SL₄(k)` on `A` is algebraic. -/
+def IsRegularAction (A : Type u) [CommRing A] [Algebra k A] [MulSemiringAction SL(4, k) A] : Prop :=
+  ∀ a : A, ∃ F : MvPolynomial (Fin 4 × Fin 4) A, ∀ g : SL(4, k),
+    g • a = eval (fun ij =&gt; algebraMap k A ((g : Matrix (Fin 4) (Fin 4) k) ij.1 ij.2)) F</pre></section>
+<section id="doc/CubicGIT.PointOrbitClosed"><h3>CubicGIT.PointOrbitClosed</h3><p>definition in <code>GITCubicSurfaces/Axioms/Luna.lean</code>, line 27; no assumed axiom, only Lean's standard ones</p><pre>/-- The orbit of the `k`-point `x` of `Spec A` is Zariski closed. -/
+def PointOrbitClosed {A : Type u} [CommRing A] [Algebra k A] [MulSemiringAction SL(4, k) A]
+    (x : A →ₐ[k] k) : Prop :=
+  ∀ z : A →ₐ[k] k, (∀ a : A, (∀ g : SL(4, k), x (g • a) = 0) → z a = 0) →
+    ∃ g : SL(4, k), ∀ a, z a = x (g • a)</pre></section>
+<section id="doc/CubicGIT.invMap"><h3>CubicGIT.invMap</h3><p>definition in <code>GITCubicSurfaces/Axioms/Luna.lean</code>, line 33; no assumed axiom, only Lean's standard ones</p><pre>/-- The map induced on invariants by an equivariant map. -/
+noncomputable def invMap {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
+    [MulSemiringAction SL(4, k) A] [MulSemiringAction SL(4, k) B]
+    [SMulCommClass SL(4, k) k A] [SMulCommClass SL(4, k) k B] (φ : A →ₐ[k] B)
+    (hφ : ∀ (g : SL(4, k)) (a : A), φ (g • a) = g • φ a) :
+    FixedPoints.subalgebra k A SL(4, k) →ₐ[k] FixedPoints.subalgebra k B SL(4, k) :=
+  (φ.comp (FixedPoints.subalgebra k A SL(4, k)).val).codRestrict _
+    (fun a g =&gt; by
+      change g • φ a.1 = φ a.1
+      rw [← hφ, show g • a.1 = a.1 from a.2 g])</pre></section>
+<h2><a href="../../chap-definitions.html#def:chart">Definition 2.11</a> A chart of the quotient at \(o\)</h2>
+<section id="doc/CubicGIT.ChartData"><h3>CubicGIT.ChartData</h3><p>structure in <code>GITCubicSurfaces/Luna/Chart.lean</code>, line 61; no assumed axiom, only Lean's standard ones</p><pre>/-- An invariant that does not vanish at `f₀`. -/
+structure ChartData where
+  d : ℕ
+  hd : 0 &lt; d
+  I : MvPolynomial Mon3 k
+  hI : I.IsHomogeneous d
+  hinv : IsInvariant I
+  h₀ : evalAt I (f₀ : CubicForm k) ≠ 0</pre></section>
+<section id="doc/CubicGIT.chartRing"><h3>CubicGIT.chartRing</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 19; no assumed axiom, only Lean's standard ones</p><pre>/-- `𝒪(D₊(I)) = (k[V]^G[1/I])₀`, for `I` homogeneous of degree `d`. -/
+noncomputable def chartRing (d : ℕ) (I : MvPolynomial Mon3 k) :
+    Subalgebra k (Localization.Away I) :=
+  Algebra.adjoin k {x | ∃ (n : ℕ) (P : MvPolynomial Mon3 k), P.IsHomogeneous (n * d) ∧
+    IsInvariant P ∧ x * algebraMap _ _ I ^ n = algebraMap _ _ P}</pre></section>
+<section id="doc/CubicGIT.chartEval"><h3>CubicGIT.chartEval</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 25; no assumed axiom, only Lean's standard ones</p><pre>/-- Evaluation at a form `f` with `I(f) ≠ 0`. -/
+noncomputable def chartEval (d : ℕ) (I : MvPolynomial Mon3 k) (f : CubicForm k)
+    (hI : evalAt I f ≠ 0) : chartRing d I →+* k :=
+  (IsLocalization.Away.lift (S := Localization.Away I) I
+    (g := eval fun m : Mon3 =&gt; f.1.coeff m.1) (isUnit_iff_ne_zero.mpr hI)).comp
+    (chartRing d I).val.toRingHom</pre></section>
+<section id="doc/CubicGIT.LocalRingAt"><h3>CubicGIT.LocalRingAt</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 35; no assumed axiom, only Lean's standard ones</p><pre>/-- The local ring of `Mbar` at the point `π([f])`, computed in the chart `D₊(I)`. -/
+abbrev LocalRingAt (d : ℕ) (I : MvPolynomial Mon3 k) (f : CubicForm k) (hI : evalAt I f ≠ 0) :=
+  Localization.AtPrime (RingHom.ker (chartEval d I f hI))</pre></section>
+<section id="doc/CubicGIT.ChartData.ringA"><h3>CubicGIT.ChartData.ringA</h3><p>definition in <code>GITCubicSurfaces/Luna/Chart.lean</code>, line 86; no assumed axiom, only Lean's standard ones</p><pre>/-- Functions `P / Iⁿ` with `P` homogeneous of degree `n d`. -/
+def ringA : Subalgebra k (D.XI → k) where
+  carrier := {F | ∃ (n : ℕ) (P : MvPolynomial Mon3 k), P.IsHomogeneous (n * D.d) ∧
+    ∀ f, F f * evalAt D.I f.1 ^ n = evalAt P f.1}
+  mul_mem&#x27; := by
+    rintro F G ⟨n, P, hPh, hP⟩ ⟨m, Q, hQh, hQ⟩
+    refine ⟨n + m, P * Q, by rw [add_mul]; exact hPh.mul hQh, fun x =&gt; ?_⟩
+    simp only [evalAt] at hP hQ ⊢
+    rw [map_mul, ← hP, ← hQ, Pi.mul_apply]; ring
+  add_mem&#x27; := by
+    rintro F G ⟨n, P, hPh, hP⟩ ⟨m, Q, hQh, hQ⟩
+    refine ⟨n + m, P * D.I ^ m + Q * D.I ^ n, ?_, fun x =&gt; ?_⟩
+    · refine .add ?_ ?_
+      · rw [add_mul]; exact hPh.mul (by simpa [mul_comm] using D.hI.pow m)
+      · rw [add_mul, add_comm]; exact hQh.mul (by simpa [mul_comm] using D.hI.pow n)
+    · simp only [evalAt] at hP hQ ⊢
+      rw [map_add, map_mul, map_mul, ← hP, ← hQ, Pi.add_apply, map_pow, map_pow]; ring
+  algebraMap_mem&#x27; r := ⟨0, C r, by simpa using isHomogeneous_C _ r, fun x =&gt; by simp [evalAt]⟩</pre></section>
+<h2><a href="../../chap-definitions.html#def:model">Definition 2.12</a> The model of \(\Gamma \times ^HW_\theta \)</h2>
+<section id="doc/CubicGIT.Yp"><h3>CubicGIT.Yp</h3><p>definition in <code>GITCubicSurfaces/Luna/Model.lean</code>, line 74; no assumed axiom, only Lean's standard ones</p><pre>/-- The points of `GL₄ × {θ ≠ 0}`. -/
+abbrev Yp (θ : MvPolynomial (Fin 3 ⊕ Fin 3) k) : Type u :=
+  {p : Matrix (Fin 4) (Fin 4) k × (Fin 3 ⊕ Fin 3 → k) // p.1.det ≠ 0 ∧ eval p.2 θ ≠ 0}</pre></section>
+<section id="doc/CubicGIT.ringB"><h3>CubicGIT.ringB</h3><p>definition in <code>GITCubicSurfaces/Luna/Model.lean</code>, line 119; no assumed axiom, only Lean's standard ones</p><pre>/-- The coordinate ring of `Y`. -/
+noncomputable def ringB (θ : MvPolynomial (Fin 3 ⊕ Fin 3) k) : Subalgebra k (Yp θ → k) where
+  carrier := {F | F ∈ ringC θ ∧ ∀ p p&#x27;, Rel p.1 p&#x27;.1 → F p = F p&#x27;}
+  mul_mem&#x27; := fun ha hb =&gt; ⟨Subalgebra.mul_mem _ ha.1 hb.1, fun p p&#x27; h =&gt; by
+    rw [Pi.mul_apply, Pi.mul_apply, ha.2 p p&#x27; h, hb.2 p p&#x27; h]⟩
+  add_mem&#x27; := fun ha hb =&gt; ⟨Subalgebra.add_mem _ ha.1 hb.1, fun p p&#x27; h =&gt; by
+    rw [Pi.add_apply, Pi.add_apply, ha.2 p p&#x27; h, hb.2 p p&#x27; h]⟩
+  algebraMap_mem&#x27; r := ⟨Subalgebra.algebraMap_mem _ r, fun _ _ _ =&gt; rfl⟩</pre></section>
+<section id="doc/CubicGIT.SliceData"><h3>CubicGIT.SliceData</h3><p>structure in <code>GITCubicSurfaces/Luna/Theta.lean</code>, line 20; no assumed axiom, only Lean's standard ones</p><pre>/-- A shrinking of the slice on which `I(F_s) ≠ 0`. -/
+structure SliceData (D : ChartData k) where
+  θ : MvPolynomial (Fin 3 ⊕ Fin 3) k
+  hinv : HInvariant θ
+  h0 : eval 0 θ ≠ 0
+  hdiv : ∃ R : MvPolynomial (Fin 3 ⊕ Fin 3) k, ∀ s, eval s θ = evalAt D.I (sliceAt s) * eval s R</pre></section>
+<section id="doc/CubicGIT.phi"><h3>CubicGIT.phi</h3><p>definition in <code>GITCubicSurfaces/Luna/Theta.lean</code>, line 221; no assumed axiom, only Lean's standard ones</p><pre>/-- `φ : F ↦ ((g, s) ↦ F(g · F_s))`. -/
+noncomputable def phi : D.ringA →ₐ[k] ringB S.θ :=
+  AlgHom.mk&#x27; ⟨⟨⟨fun F =&gt; ⟨fun p =&gt; F.1 (S.xp p), by
+    obtain ⟨n, P, hPh, hP⟩ := F.2
+    have h1 := Subalgebra.mul_mem _ (evalAt_mem S P) (Subalgebra.pow_mem _ (Iinv_mem S) n)
+    convert h1 using 1
+    funext p
+    change _ = evalAt P (S.xp p).1 * ((evalAt D.I (S.xp p).1)⁻¹) ^ n
+    rw [← hP, inv_pow, mul_inv_cancel_right₀ (pow_ne_zero n (S.xp p).2)],
+    fun p p&#x27; h =&gt; by
+      obtain ⟨c, hc, e⟩ := xp_rel S h
+      exact D.ringA_scale F _ _ hc e⟩, rfl⟩, fun _ _ =&gt; rfl⟩, rfl, fun _ _ =&gt; rfl⟩ fun _ _ =&gt; rfl</pre></section>
+<h2><a href="../../chap-definitions.html#def:sing_locus">Definition 2.13</a> The locus of singular surfaces</h2>
+<section id="doc/CubicGIT.singIdeal"><h3>CubicGIT.singIdeal</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 62; no assumed axiom, only Lean's standard ones</p><pre>/-- Ideal of the locus of singular surfaces in the chart. -/
+noncomputable def singIdeal (d : ℕ) (I : MvPolynomial Mon3 k) : Ideal (chartRing d I) :=
+  ⨅ (f : CubicForm k) (h : evalAt I f ≠ 0) (_ : ∃ p, SingularAt f p), RingHom.ker (chartEval d I f h)</pre></section>
+<section id="doc/CubicGIT.RegularQuotient"><h3>CubicGIT.RegularQuotient</h3><p>definition in <code>GITCubicSurfaces/Defs/Chart.lean</code>, line 66; no assumed axiom, only Lean's standard ones</p><pre>/-- `R/J` is regular local of dimension `n`. -/
+def RegularQuotient (R : Type*) [CommRing R] (J : Ideal R) (n : ℕ) : Prop :=
+  IsRegularLocalRing (R ⧸ J) ∧ ringKrullDim (R ⧸ J) = n</pre></section>
+<section id="doc/CubicGIT.discInv"><h3>CubicGIT.discInv</h3><p>definition in <code>GITCubicSurfaces/Luna/Disc.lean</code>, line 94; no assumed axiom, only Lean's standard ones</p><pre>/-- The discriminant `Δ₁Δ₂Δ₃` as an element of `k[W]^H`. -/
+noncomputable def discInv : invAlg k :=
+  let g : Fin 4 → invAlg k := fun i =&gt; ⟨invGen k i, invGen_mem i⟩
+  64 * g 0 ^ 3 + 432 * g 2 + 2916 * g 3 + 19683 * g 1 ^ 2</pre></section>
+<h2><a href="../../chap-axioms.html#ax:hilbert_mumford">Axiom 3.1</a> Hilbert–Mumford criterion</h2>
+<section id="doc/CubicGIT.hilbert_mumford"><h3>CubicGIT.hilbert_mumford</h3><p>axiom in <code>GITCubicSurfaces/Axioms.lean</code>, line 20; <span class="ax">assumed, not proved</span></p><pre>/-- **Hilbert–Mumford criterion** (MFK, Thm. 2.1; article Thm. `hm`), hard directions only. The
+converses are proved in `GITCubicSurfaces.Limits`. Approved by Patricio on 2026-12-21. -/
+axiom hilbert_mumford (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (f : CubicForm k) (hf : f ≠ 0) :
+    (¬ Semistable f → ∃ ρ : OnePS k, HasLimit ρ f 0) ∧
+    (¬ Stable f → ∃ ρ : OnePS k, (∃ t, ρ.toHom t ≠ 1) ∧ ∃ h, HasLimit ρ f h)</pre></section>
+<h2><a href="../../chap-axioms.html#ax:mumford_quotient">Axiom 3.2</a> Mumford’s quotient theorem</h2>
+<section id="doc/CubicGIT.mumford_quotient"><h3>CubicGIT.mumford_quotient</h3><p>axiom in <code>GITCubicSurfaces/Axioms.lean</code>, line 27; <span class="ax">assumed, not proved</span></p><pre>/-- **Mumford&#x27;s quotient theorem** (MFK, Thm. 1.10 (c), (d); article Thm. `quotient`): every fibre of
+`π : ℙ V^ss → Mbar` contains a closed orbit, and the stable locus is saturated. Two forms lie in the
+same fibre when the same homogeneous invariants vanish on them (`GITEquiv`), which describes the
+points of `Mbar = Proj k[V]^G`. Approved by Patricio on 2026-12-21. -/
+axiom mumford_quotient (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] :
+    (∀ f : CubicForm k, Semistable f → ∃ q, Polystable q ∧ GITEquiv f q) ∧
+    (∀ f h : CubicForm k, Stable f → Semistable h → GITEquiv f h → Stable h)</pre></section>
+<h2><a href="../../chap-axioms.html#ax:luna">Axiom 3.3</a> Luna’s fundamental lemma, for \(\operatorname {SL}_4\)</h2>
+<section id="doc/CubicGIT.luna_fundamental_lemma"><h3>CubicGIT.luna_fundamental_lemma</h3><p>axiom in <code>GITCubicSurfaces/Axioms/Luna.lean</code>, line 44; <span class="ax">assumed, not proved</span></p><pre>/-- **Luna&#x27;s fundamental lemma** (article Theorem `luna`) for `Γ = SL₄`, in ring form and shrunk to a
+principal saturated neighbourhood `θ ≠ 0` of `y`. Approved by Patricio on 2026-12-21. -/
+axiom luna_fundamental_lemma (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (A B : Type u) [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
+    [MulSemiringAction SL(4, k) A] [MulSemiringAction SL(4, k) B]
+    [SMulCommClass SL(4, k) k A] [SMulCommClass SL(4, k) k B]
+    [Algebra.Smooth k A] [Algebra.Smooth k B]
+    (_ : IsRegularAction k A) (_ : IsRegularAction k B)
+    (φ : A →ₐ[k] B) (hφ : ∀ (g : SL(4, k)) (a : A), φ (g • a) = g • φ a)
+    (y : B →ₐ[k] k)
+    (_ : letI := φ.toRingHom.toAlgebra; haveI := RingHom.ker_isPrime y.toRingHom
+      Algebra.IsEtaleAt A (RingHom.ker y.toRingHom))
+    (_ : PointOrbitClosed y) (_ : PointOrbitClosed (y.comp φ))
+    (_ : ∀ g g&#x27; : SL(4, k), (∀ a : A, y (g • φ a) = y (g&#x27; • φ a)) →
+      ∀ b : B, y (g • b) = y (g&#x27; • b)) :
+    ∃ θ : FixedPoints.subalgebra k B SL(4, k), y θ.1 ≠ 0 ∧
+      ((algebraMap _ (Localization.Away θ)).comp (invMap φ hφ).toRingHom).Etale ∧
+      CategoryTheory.IsPushout
+        (CommRingCat.ofHom (FixedPoints.subalgebra k A SL(4, k)).val.toRingHom)
+        (CommRingCat.ofHom ((algebraMap _ (Localization.Away θ)).comp (invMap φ hφ).toRingHom))
+        (CommRingCat.ofHom ((algebraMap B (Localization.Away
+          ((FixedPoints.subalgebra k B SL(4, k)).val.toRingHom θ))).comp φ.toRingHom))
+        (CommRingCat.ofHom (Localization.awayMap
+          (FixedPoints.subalgebra k B SL(4, k)).val.toRingHom θ))</pre></section>
+<h2><a href="../../chap-families.html#lem:orbit_invariance">Lemma 4.1</a> Stability depends only on the orbit</h2>
+<section id="doc/CubicGIT.Semistable.of_sameOrbit"><h3>CubicGIT.Semistable.of_sameOrbit</h3><p>theorem in <code>GITCubicSurfaces/Orbit.lean</code>, line 93; no assumed axiom, only Lean's standard ones</p><pre>lemma Semistable.of_sameOrbit {f h : CubicForm k} (H : SameOrbit f h) (hf : Semistable f) :
+    Semistable h</pre><details><summary>Proof (3 lines)</summary><pre>:= by
+  obtain ⟨d, P, hd, hP, hinv, hne⟩ := hf
+  exact ⟨d, P, hd, hP, hinv, fun h0 =&gt; hne ((GITEquiv.of_sameOrbit H d P hP hinv).mpr h0)⟩</pre></details></section>
+<section id="doc/CubicGIT.Stable.of_sameOrbit"><h3>CubicGIT.Stable.of_sameOrbit</h3><p>theorem in <code>GITCubicSurfaces/Orbit.lean</code>, line 113; no assumed axiom, only Lean's standard ones</p><pre>lemma Stable.of_sameOrbit {f h : CubicForm k} (H : SameOrbit f h) (hf : Stable f) : Stable h</pre><details><summary>Proof (2 lines)</summary><pre>:=
+  ⟨⟨hf.1.1.of_sameOrbit H, hf.1.2.of_sameOrbit H⟩, projStab_finite_of_sameOrbit H hf.2⟩</pre></details></section>
+<section id="doc/CubicGIT.GITEquiv.of_sameOrbit"><h3>CubicGIT.GITEquiv.of_sameOrbit</h3><p>theorem in <code>GITCubicSurfaces/Orbit.lean</code>, line 82; no assumed axiom, only Lean's standard ones</p><pre>lemma GITEquiv.of_sameOrbit {f h : CubicForm k} (H : SameOrbit f h) : GITEquiv f h</pre><details><summary>Proof (4 lines)</summary><pre>:= by
+  intro d P hP hinv
+  obtain ⟨c, hc⟩ := evalAt_of_sameOrbit hP hinv H
+  rw [hc, mul_eq_zero, or_iff_right (pow_ne_zero d c.ne_zero)]</pre></details></section>
+<h2><a href="../../chap-families.html#lem:closure_git">Lemma 4.2</a> Orbit closures and the quotient</h2>
+<section id="doc/CubicGIT.GITEquiv.of_inOrbitClosure"><h3>CubicGIT.GITEquiv.of_inOrbitClosure</h3><p>theorem in <code>GITCubicSurfaces/Orbit.lean</code>, line 55; no assumed axiom, only Lean's standard ones</p><pre>/-- Same point of `Proj k[V]^G` along orbit closures (no limit needed). -/
+theorem GITEquiv.of_inOrbitClosure {f h : CubicForm k} (hh : Semistable h)
+    (hc : InOrbitClosure f h) : GITEquiv f h</pre><details><summary>Proof (14 lines)</summary><pre>:= by
+  obtain ⟨e, Q, he, hQ, hQi, hQh⟩ := hh
+  intro d P hP hPi
+  refine ⟨fun h0 =&gt; hc d P hP fun g =&gt; by rw [hPi g f, h0], fun h0 =&gt; ?_⟩
+  by_contra hne
+  have key := hc (d * e) (C (evalAt Q f ^ d) * P ^ e - C (evalAt P f ^ e) * Q ^ d)
+    (((hP.pow e).C_mul _).sub (by simpa [mul_comm] using (hQ.pow d).C_mul (evalAt P f ^ e)))
+    (fun g =&gt; by
+      have h1 := hPi g f; have h2 := hQi g f
+      simp only [evalAt, map_sub, map_mul, map_pow, eval_C] at h1 h2 ⊢
+      rw [h1, h2]; ring)
+  simp only [evalAt, map_sub, map_mul, map_pow, eval_C] at key h0 hQh hne
+  rw [h0, zero_pow he.ne&#x27;, mul_zero, zero_sub, neg_eq_zero] at key
+  exact mul_ne_zero (pow_ne_zero e hne) (pow_ne_zero d hQh) key</pre></details></section>
+<h2><a href="../../chap-families.html#lem:hm_easy">Lemma 4.3</a> Hilbert–Mumford, easy direction</h2>
+<section id="doc/CubicGIT.not_semistable_of_limit_zero"><h3>CubicGIT.not_semistable_of_limit_zero</h3><p>theorem in <code>GITCubicSurfaces/Limits.lean</code>, line 17; no assumed axiom, only Lean's standard ones</p><pre>/-- Easy half of (a): a form with limit `0` under a one-parameter subgroup is unstable. -/
+theorem not_semistable_of_limit_zero [Infinite k] {f : CubicForm k} {ρ : OnePS k}
+    (H : HasLimit ρ f 0) : ¬ Semistable f</pre><details><summary>Proof (28 lines)</summary><pre>:= by
+  rintro ⟨d, P, hd, hP, hinv, hne⟩
+  obtain ⟨F, hF, h0⟩ := H
+  -- the one-variable polynomial `t ↦ P (ρ t • f)`
+  let p : Polynomial k := eval₂ Polynomial.C F P
+  have hp : ∀ t : k, p.eval t = eval (fun m =&gt; (F m).eval t) P := by
+    intro t
+    have := MvPolynomial.hom_eval₂ P Polynomial.C (Polynomial.evalRingHom t) F
+    simp only [Polynomial.coe_evalRingHom] at this
+    rw [show p.eval t = Polynomial.eval t (eval₂ Polynomial.C F P) from rfl, this, eval, coe_eval₂Hom]
+    congr 1; ext; simp
+  have hconst : ∀ t : kˣ, p.eval (t : k) = evalAt P f := by
+    intro t
+    rw [hp, ← hinv (ρ.toHom t) f, evalAt]
+    simp only [hF]
+  have hp0 : p.eval 0 = 0 := by
+    rw [hp]
+    have : (fun m =&gt; (F m).eval 0) = (0 : Mon3 → k) := by
+      funext m; rw [← h0 m]; simp
+    rw [this]
+    have h := hP.eval_smul (0 : k) (0 : Mon3 → k)
+    rwa [smul_zero, zero_pow hd.ne&#x27;, zero_mul] at h
+  have : p = Polynomial.C (evalAt P f) := by
+    apply Polynomial.eq_of_infinite_eval_eq
+    refine Set.Infinite.mono (s := {x | x ≠ 0}) (fun x hx =&gt; ?_) (Set.finite_singleton (0:k)).infinite_compl
+    simpa using hconst (Units.mk0 x hx)
+  apply hne
+  rw [this] at hp0; simpa using hp0</pre></details></section>
+<section id="doc/CubicGIT.not_stable_of_limit"><h3>CubicGIT.not_stable_of_limit</h3><p>theorem in <code>GITCubicSurfaces/Limits.lean</code>, line 156; no assumed axiom, only Lean's standard ones</p><pre>/-- Easy half of (b). With `hilbert_mumford` this gives both directions of the article&#x27;s Theorem `hm` (b). -/
+theorem not_stable_of_limit [Infinite k] {f h : CubicForm k} {ρ : OnePS k}
+    (hρ : ∃ t, ρ.toHom t ≠ 1) (H : HasLimit ρ f h) : ¬ Stable f</pre><details><summary>Proof (18 lines)</summary><pre>:= by
+  rintro ⟨⟨hss, hcl⟩, hfin⟩
+  have hcl&#x27; : InOrbitClosure f h := fun d P _ hv =&gt; evalAt_limit H P 0 fun t =&gt; hv _
+  have hss&#x27; : Semistable h := by
+    obtain ⟨d, P, hd, hP, hinv, hne⟩ := hss
+    exact ⟨d, P, hd, hP, hinv, by rwa [evalAt_limit H P _ fun t =&gt; hinv (ρ.toHom t) f]⟩
+  obtain ⟨g, c, hgc⟩ := hcl h hss&#x27; hcl&#x27;
+  apply infinite_range ρ hρ
+  -- conjugate the stabilizer
+  refine (hfin.image fun x =&gt; g * x * g⁻¹).subset ?_
+  rintro _ ⟨s, rfl⟩
+  refine ⟨g⁻¹ * ρ.toHom s * g, ⟨1, ?_⟩, by group⟩
+  have hfix := limit_fixed H s
+  rw [hgc] at hfix
+  change ρ.toHom s • ((c : k) • g • f) = (c : k) • g • f at hfix
+  rw [smul_smul_form] at hfix
+  have := smul_right_injective _ c.ne_zero hfix
+  rw [mul_smul, mul_smul, this, inv_smul_smul, one_smul]</pre></details></section>
+<h2><a href="../../chap-families.html#lem:diagonalization">Lemma 4.4</a> Diagonalization</h2>
+<section id="doc/CubicGIT.OnePS.exists_diagonal"><h3>CubicGIT.OnePS.exists_diagonal</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Diagonal.lean</code>, line 155; no assumed axiom, only Lean's standard ones</p><pre>/-- **Diagonalization.** Every one-parameter subgroup of `SL₄` is conjugate to `diag(t^r)` with
+decreasing weights `r` of sum `0`. -/
+theorem OnePS.exists_diagonal [Infinite k] (ρ : OnePS k) :
+    ∃ (g : SL(4, k)) (r : Fin 4 → ℤ) (hr : ∑ i, r i = 0), Antitone r ∧
+      ∀ t, g * ρ.toHom t * g⁻¹ = (diagPS r hr).toHom t</pre><details><summary>Proof (72 lines)</summary><pre>:= by
+  obtain ⟨N, M, B, hB, hmul, hone⟩ := ρ.exists_idempotents
+  let S : Set (Fin 4 → k) := {v | ∃ m &lt; M, B m *ᵥ v = v}
+  have hS : Submodule.span k S = ⊤ := by
+    refine eq_top_iff.mpr fun v _ =&gt; ?_
+    have hv : v = ∑ m ∈ Finset.range M, B m *ᵥ v := by
+      rw [← Matrix.sum_mulVec, hone, Matrix.one_mulVec]
+    rw [hv]
+    refine Submodule.sum_mem _ fun m hm =&gt; Submodule.subset_span ⟨m, Finset.mem_range.mp hm, ?_⟩
+    rw [Matrix.mulVec_mulVec, hmul m (Finset.mem_range.mp hm) m (Finset.mem_range.mp hm), ite_eq_left rfl]
+  have hact : ∀ v, ∀ m &lt; M, B m *ᵥ v = v → ∀ t : kˣ,
+      (ρ.toHom t : Matrix (Fin 4) (Fin 4) k) *ᵥ v = ((t ^ ((m : ℤ) - N) : kˣ) : k) • v := by
+    intro v m hm hv t
+    have h1 : (t : k) ^ N • ((ρ.toHom t : Matrix (Fin 4) (Fin 4) k) *ᵥ v) = (t : k) ^ m • v := by
+      rw [← Matrix.smul_mulVec, hB t, Matrix.sum_mulVec, Finset.sum_eq_single m]
+      · rw [Matrix.smul_mulVec, hv]
+      · intro l hl hlm
+        rw [Matrix.smul_mulVec, ← hv, Matrix.mulVec_mulVec, hmul l (Finset.mem_range.mp hl) m hm,
+          ite_eq_right hlm, Matrix.zero_mulVec, smul_zero]
+      · exact fun h =&gt; absurd (Finset.mem_range.mpr hm) h
+    have h2 : ((t ^ ((m : ℤ) - N) : kˣ) : k) = ((t : k) ^ N)⁻¹ * (t : k) ^ m := by
+      rw [_root_.zpow_sub, zpow_natCast, zpow_natCast]
+      simp [mul_comm]
+    rw [h2, ← smul_smul, ← h1, smul_smul, inv_mul_cancel₀ (pow_ne_zero N t.ne_zero), one_smul]
+  -- a basis of weight vectors
+  obtain ⟨b, hbS, hbspan, hbli⟩ := exists_linearIndependent k S
+  let bas : Module.Basis b k (Fin 4 → k) :=
+    Module.Basis.mk hbli (by rw [Subtype.range_coe, hbspan, hS])
+  have : Finite b := Module.Finite.finite_basis bas
+  have : Fintype b := Fintype.ofFinite b
+  have hcard : Fintype.card b = Fintype.card (Fin 4) := by
+    rw [← Module.finrank_eq_card_basis bas]; simp
+  let e : Fin 4 ≃ b := (Fintype.equivOfCardEq hcard).symm
+  choose m hmM hm using fun i : Fin 4 =&gt; hbS (e i).2
+  let σ : Equiv.Perm (Fin 4) := Tuple.sort fun i =&gt; -((m i : ℤ) - N)
+  let r : Fin 4 → ℤ := fun i =&gt; (m (σ i) : ℤ) - N
+  have hanti : Antitone r := fun i j hij =&gt; by
+    have := Tuple.monotone_sort (fun i =&gt; -((m i : ℤ) - N)) hij
+    simp only [Function.comp_apply] at this
+    change (m (σ j) : ℤ) - N ≤ (m (σ i) : ℤ) - N
+    simp only [σ]; omega
+  let R : Matrix (Fin 4) (Fin 4) k := Matrix.of fun i =&gt; ((e (σ i) : b) : Fin 4 → k)
+  have hRli : LinearIndependent k R.row :=
+    hbli.comp (fun i =&gt; e (σ i)) (e.injective.comp σ.injective)
+  have hRdet : R.det ≠ 0 :=
+    ((Matrix.isUnit_iff_isUnit_det R).mp (Matrix.linearIndependent_row_iff_isUnit.mp hRli)).ne_zero
+  let c : Fin 4 → k := Function.update 1 0 R.det⁻¹
+  let P : Matrix (Fin 4) (Fin 4) k := Rᵀ * Matrix.diagonal c
+  have hPdet : P.det = 1 := by
+    rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal, Fin.prod_univ_four]
+    simp [c, hRdet]
+  have hcomm : ∀ t, (ρ.toHom t : Matrix (Fin 4) (Fin 4) k) * P = P * diagMat r t := by
+    intro t
+    have h1 : (ρ.toHom t : Matrix (Fin 4) (Fin 4) k) * Rᵀ = Rᵀ * diagMat r t := by
+      ext i j
+      have := congrFun (hact _ (m (σ j)) (hmM (σ j)) (hm (σ j)) t) i
+      rw [diagMat, Matrix.mul_diagonal]
+      simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct, R, r, mul_comm] using this
+    rw [← Matrix.mul_assoc, h1, Matrix.mul_assoc, Matrix.mul_assoc]
+    congr 1
+    simp [diagMat, Matrix.diagonal_mul_diagonal, mul_comm]
+  have hr : ∑ i, r i = 0 := by
+    refine eq_zero_of_zpow_eq_one (k := k) fun t =&gt; ?_
+    have := congrArg Matrix.det (hcomm t)
+    rw [Matrix.det_mul (ρ.toHom t : Matrix (Fin 4) (Fin 4) k) P, Matrix.det_mul P (diagMat r t),
+      hPdet, Matrix.SpecialLinearGroup.det_coe, det_diagMat] at this
+    apply Units.ext
+    simpa using this.symm
+  let g : SL(4, k) := ⟨P, hPdet⟩
+  have hg : ∀ t, ρ.toHom t * g = g * (diagPS r hr).toHom t := fun t =&gt; Subtype.ext (hcomm t)
+  refine ⟨g⁻¹, r, hr, hanti, fun t =&gt; ?_⟩
+  rw [inv_inv, mul_assoc, hg t, inv_mul_cancel_left]</pre></details></section>
+<h2><a href="../../chap-families.html#lem:diagonal_limits">Lemma 4.5</a> Limits of diagonal subgroups</h2>
+<section id="doc/CubicGIT.nonneg_of_hasLimit_diag"><h3>CubicGIT.nonneg_of_hasLimit_diag</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Limits.lean</code>, line 62; no assumed axiom, only Lean's standard ones</p><pre>lemma nonneg_of_hasLimit_diag [Infinite k] {r : Fin 4 → ℤ} {hr : ∑ i, r i = 0} {f h : CubicForm k}
+    (H : HasLimit (diagPS r hr) f h) (m : Mon3) (hm : f.1.coeff m.1 ≠ 0) : 0 ≤ weight r m</pre><details><summary>Proof (19 lines)</summary><pre>:= by
+  obtain ⟨F, hF, -⟩ := H
+  by_contra hw
+  push Not at hw
+  have hp : Polynomial.X ^ (-weight r m).toNat * F m = Polynomial.C (f.1.coeff m.1) :=
+    poly_eq_of_units fun t =&gt; by
+      rw [Polynomial.eval_mul, ← hF t m, coeff_diagPS_smul, Polynomial.eval_pow, Polynomial.eval_X,
+        Polynomial.eval_C, ← mul_assoc]
+      have : t ^ (-weight r m).toNat * t ^ weight r m = 1 := by
+        rw [← zpow_natCast, ← _root_.zpow_add, Int.toNat_of_nonneg (by omega), neg_add_cancel,
+          zpow_zero]
+      have := congrArg Units.val this
+      rw [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_one] at this
+      rw [this, one_mul]
+  apply hm
+  have := congrArg (Polynomial.eval 0) hp
+  rw [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C,
+    zero_pow (by omega), zero_mul] at this
+  exact this.symm</pre></details></section>
+<section id="doc/CubicGIT.pos_of_hasLimit_diag_zero"><h3>CubicGIT.pos_of_hasLimit_diag_zero</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Limits.lean</code>, line 83; no assumed axiom, only Lean's standard ones</p><pre>lemma pos_of_hasLimit_diag_zero [Infinite k] {r : Fin 4 → ℤ} {hr : ∑ i, r i = 0} {f : CubicForm k}
+    (H : HasLimit (diagPS r hr) f 0) (m : Mon3) (hm : f.1.coeff m.1 ≠ 0) : 0 &lt; weight r m</pre><details><summary>Proof (8 lines)</summary><pre>:= by
+  refine lt_of_le_of_ne (nonneg_of_hasLimit_diag H m hm) fun h0 =&gt; hm ?_
+  obtain ⟨F, hF, hz⟩ := H
+  have hp : F m = Polynomial.C (f.1.coeff m.1) := poly_eq_of_units fun t =&gt; by
+    rw [← hF t m, coeff_diagPS_smul, ← h0]; simp
+  have := hz m
+  rw [hp, Polynomial.eval_C] at this
+  simpa using this.symm</pre></details></section>
+<section id="doc/CubicGIT.exists_hasLimit_diag"><h3>CubicGIT.exists_hasLimit_diag</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Limits.lean</code>, line 93; no assumed axiom, only Lean's standard ones</p><pre>lemma exists_hasLimit_diag (r : Fin 4 → ℤ) (hr : ∑ i, r i = 0) (f : CubicForm k)
+    (H : ∀ m : Mon3, f.1.coeff m.1 ≠ 0 → 0 ≤ weight r m) : ∃ h, HasLimit (diagPS r hr) f h</pre><details><summary>Proof (12 lines)</summary><pre>:= by
+  let F : Mon3 → Polynomial k := fun m =&gt;
+    Polynomial.C (f.1.coeff m.1) * Polynomial.X ^ (weight r m).toNat
+  obtain ⟨h, hh⟩ := exists_form fun m =&gt; (F m).eval 0
+  refine ⟨h, F, fun t m =&gt; ?_, hh⟩
+  rw [coeff_diagPS_smul]
+  by_cases hm : f.1.coeff m.1 = 0
+  · simp [F, hm]
+  · have : t ^ weight r m = t ^ (weight r m).toNat := by
+      rw [← zpow_natCast, Int.toNat_of_nonneg (H m hm)]
+    rw [this, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X,
+      Units.val_pow_eq_pow_val, mul_comm]</pre></details></section>
+<section id="doc/CubicGIT.hasLimit_diag_zero"><h3>CubicGIT.hasLimit_diag_zero</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Limits.lean</code>, line 107; no assumed axiom, only Lean's standard ones</p><pre>lemma hasLimit_diag_zero (r : Fin 4 → ℤ) (hr : ∑ i, r i = 0) (f : CubicForm k)
+    (H : ∀ m : Mon3, f.1.coeff m.1 ≠ 0 → 0 &lt; weight r m) : HasLimit (diagPS r hr) f 0</pre><details><summary>Proof (15 lines)</summary><pre>:= by
+  refine ⟨fun m =&gt; Polynomial.C (f.1.coeff m.1) * Polynomial.X ^ (weight r m).toNat,
+    fun t m =&gt; ?_, fun m =&gt; ?_⟩
+  · rw [coeff_diagPS_smul]
+    by_cases hm : f.1.coeff m.1 = 0
+    · simp [hm]
+    · have : t ^ weight r m = t ^ (weight r m).toNat := by
+        rw [← zpow_natCast, Int.toNat_of_nonneg (H m hm).le]
+      rw [this, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X,
+        Units.val_pow_eq_pow_val, mul_comm]
+  · by_cases hm : f.1.coeff m.1 = 0
+    · simp [hm]
+    · have := H m hm
+      have : (weight r m).toNat ≠ 0 := by omega
+      simp [this]</pre></details></section>
+<h2><a href="../../chap-families.html#lem:gl_to_sl">Lemma 4.6</a> From \(\operatorname {GL}_4\) to \(\operatorname {SL}_4\)</h2>
+<section id="doc/CubicGIT.sameOrbit_of_subst"><h3>CubicGIT.sameOrbit_of_subst</h3><p>theorem in <code>GITCubicSurfaces/OnePS/Limits.lean</code>, line 161; no assumed axiom, only Lean's standard ones</p><pre>/-- Forms that differ by an invertible coordinate change and a nonzero scalar are in one orbit. -/
+lemma sameOrbit_of_subst [IsAlgClosed k] {f h : CubicForm k} (g : Matrix (Fin 4) (Fin 4) k)
+    (hg : g.det ≠ 0) (c : k) (hc : c ≠ 0) (H : h.1 = C c * subst g f.1) : SameOrbit f h</pre><details><summary>Proof (6 lines)</summary><pre>:= by
+  obtain ⟨g&#x27;, a, hg&#x27;⟩ := exists_sl_of_isUnit g hg
+  refine ⟨g&#x27;, Units.mk0 c hc * a⁻¹, Subtype.ext ?_⟩
+  change h.1 = ((Units.mk0 c hc * a⁻¹ : kˣ) : k) • (g&#x27; • f).1
+  rw [hg&#x27; f, H, smul_eq_C_mul, ← mul_assoc, ← C_mul]
+  simp</pre></details></section>
+<h2><a href="../../chap-families.html#cor:hm_support">Corollary 4.7</a> Numerical criterion on supports</h2>
+<section id="doc/CubicGIT.not_stable_iff_supp"><h3>CubicGIT.not_stable_iff_supp</h3><p>theorem in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 42; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- Article Cor. `hmsupp`, the stable case. -/
+theorem not_stable_iff_supp [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    ¬ Stable f ↔ ∃ (g : SL(4, k)) (r : Fin 4 → ℤ), Antitone r ∧ ∑ i, r i = 0 ∧ r ≠ 0 ∧
+      ∀ m : Mon3, (g • f).1.coeff m.1 ≠ 0 → 0 ≤ weight r m</pre><details><summary>Proof (9 lines)</summary><pre>:= by
+  refine ⟨fun hns =&gt; ?_, fun ⟨g, r, _, hr, hr0, H⟩ =&gt; not_stable_of_supp g r hr hr0 H⟩
+  obtain ⟨ρ, ⟨t, ht⟩, h, hh⟩ := (hilbert_mumford k f hf).2 hns
+  obtain ⟨g, r, hr, hanti, hg⟩ := ρ.exists_diagonal
+  refine ⟨g, r, hanti, hr, ?_, fun m hm =&gt; nonneg_of_hasLimit_diag (hh.conj g hg) m hm⟩
+  rintro rfl
+  apply ht
+  have := hg t
+  rwa [diagPS_zero_toHom, mul_inv_eq_one, mul_eq_left] at this</pre></details></section>
+<section id="doc/CubicGIT.not_semistable_iff_supp"><h3>CubicGIT.not_semistable_iff_supp</h3><p>theorem in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 55; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- Article Cor. `hmsupp`, the semistable case. -/
+theorem not_semistable_iff_supp [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    ¬ Semistable f ↔ ∃ (g : SL(4, k)) (r : Fin 4 → ℤ), Antitone r ∧ ∑ i, r i = 0 ∧ r ≠ 0 ∧
+      ∀ m : Mon3, (g • f).1.coeff m.1 ≠ 0 → 0 &lt; weight r m</pre><details><summary>Proof (21 lines)</summary><pre>:= by
+  refine ⟨fun hns =&gt; ?_, fun ⟨g, r, _, hr, _, H⟩ =&gt; not_semistable_of_supp g r hr H⟩
+  obtain ⟨ρ, hh⟩ := (hilbert_mumford k f hf).1 hns
+  obtain ⟨g, r, hr, hanti, hg⟩ := ρ.exists_diagonal
+  have hz : g • (0 : CubicForm k) = 0 := Subtype.ext (by rw [smul_val]; simp)
+  have hh&#x27; := hh.conj g hg
+  rw [hz] at hh&#x27;
+  have hpos := pos_of_hasLimit_diag_zero hh&#x27;
+  refine ⟨g, r, hanti, hr, ?_, hpos⟩
+  rintro rfl
+  -- a nonzero form has a monomial, whose weight would be `0`
+  have hgf : g • f ≠ 0 := fun h =&gt; hf (by rw [← inv_smul_smul g f, h]; exact Subtype.ext (by
+    rw [smul_val]; simp))
+  apply hgf
+  apply Subtype.ext
+  ext a
+  by_cases ha : a.degree = 3
+  · by_contra hc
+    have := hpos ⟨a, ha⟩ (by simpa using hc)
+    simp [weight] at this
+  · rw [(g • f).2.coeff_eq_zero ha]; simp</pre></details></section>
+<h2><a href="../../chap-families.html#prop:max_N">Proposition 4.8</a> Maximal families for stability</h2>
+<section id="doc/CubicGIT.maxN"><h3>CubicGIT.maxN</h3><p>theorem in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 20; no assumed axiom, only Lean's standard ones</p><pre>theorem maxN (r : Fin 4 → ℤ) (h01 : r 1 ≤ r 0) (h12 : r 2 ≤ r 1) (h23 : r 3 ≤ r 2)
+    (hs : r 0 + r 1 + r 2 + r 3 = 0) (hr : r ≠ 0) :
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 ≤ wt r a b c d → N1 a b c d) ∨
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 ≤ wt r a b c d → N2 a b c d) ∨
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 ≤ wt r a b c d → N3 a b c d)</pre><details><summary>Proof (15 lines)</summary><pre>:= by
+  have key : ∀ (Q : ℕ → ℕ → ℕ → ℕ → Prop), (∀ a ≤ 3, ∀ b ≤ 3, ∀ c ≤ 3, ∀ d ≤ 3, a+b+c+d=3 →
+      0 ≤ wt r a b c d → Q a b c d) → ∀ a b c d : ℕ, a+b+c+d = 3 → 0 ≤ wt r a b c d → Q a b c d :=
+    fun Q h a b c d hd =&gt; h a (by omega) b (by omega) c (by omega) d (by omega) hd
+  by_cases h1 : 0 &lt; r 1
+  · right; left; apply key
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, N2] &lt;;&gt; omega
+  by_cases h2 : r 1 = 0 ∧ r 2 = 0
+  · left; apply key
+    have h0 : 0 &lt; r 0 := by
+      by_contra h
+      apply hr; funext i; fin_cases i &lt;;&gt; simp &lt;;&gt; omega
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, N1] &lt;;&gt; omega
+  · right; right; apply key
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, N3] &lt;;&gt; omega</pre></details></section>
+<section id="doc/CubicGIT.N_not_subset"><h3>CubicGIT.N_not_subset</h3><p>theorem in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 57; no assumed axiom, only Lean's standard ones</p><pre>/-- None of `N₁, N₂, N₃` is contained in another (witnesses `xzw`, `y²w`, `xw²`, `z³`). -/
+theorem N_not_subset : N1 1 0 1 1 ∧
+    ¬N2 1 0 1 1 ∧
+    N2 0 2 0 1 ∧
+    ¬N1 0 2 0 1 ∧
+    N3 1 0 0 2 ∧
+    ¬N1 1 0 0 2 ∧
+    ¬N2 1 0 0 2 ∧
+    N1 0 0 3 0 ∧
+    N2 0 0 3 0 ∧
+    ¬N3 0 0 3 0</pre><details><summary>Proof (2 lines)</summary><pre>:= by
+  simp [N1, N2, N3]</pre></details></section>
+<h2><a href="../../chap-families.html#prop:max_U">Proposition 4.9</a> Maximal families for semistability</h2>
+<section id="doc/CubicGIT.maxU"><h3>CubicGIT.maxU</h3><p>theorem in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 40; no assumed axiom, only Lean's standard ones</p><pre>theorem maxU (r : Fin 4 → ℤ) (h01 : r 1 ≤ r 0) (h12 : r 2 ≤ r 1) (h23 : r 3 ≤ r 2)
+    (hs : r 0 + r 1 + r 2 + r 3 = 0) :
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 &lt; wt r a b c d → U1 a b c d) ∨
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 &lt; wt r a b c d → U2 a b c d) ∨
+    (∀ a b c d : ℕ, a+b+c+d = 3 → 0 &lt; wt r a b c d → U3 a b c d)</pre><details><summary>Proof (12 lines)</summary><pre>:= by
+  have key : ∀ (Q : ℕ → ℕ → ℕ → ℕ → Prop), (∀ a ≤ 3, ∀ b ≤ 3, ∀ c ≤ 3, ∀ d ≤ 3, a+b+c+d=3 →
+      0 &lt; wt r a b c d → Q a b c d) → ∀ a b c d : ℕ, a+b+c+d = 3 → 0 &lt; wt r a b c d → Q a b c d :=
+    fun Q h a b c d hd =&gt; h a (by omega) b (by omega) c (by omega) d (by omega) hd
+  by_cases h1 : r 1 ≤ 0
+  · left; apply key
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, U1] &lt;;&gt; omega
+  by_cases h2 : 0 ≤ r 2
+  · right; left; apply key
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, U2] &lt;;&gt; omega
+  · right; right; apply key
+    intro a ha b hb c hc d hd; interval_cases a &lt;;&gt; interval_cases b &lt;;&gt; interval_cases c &lt;;&gt; interval_cases d &lt;;&gt; simp [wt, U3] &lt;;&gt; omega</pre></details></section>
+<section id="doc/CubicGIT.U_not_subset"><h3>CubicGIT.U_not_subset</h3><p>theorem in <code>GITCubicSurfaces/Families/Weights.lean</code>, line 70; no assumed axiom, only Lean's standard ones</p><pre>/-- None of `U₁, U₂, U₃` is contained in another (witnesses `xw²`, `z³`, `y²w`). -/
+theorem U_not_subset : U1 1 0 0 2 ∧
+    ¬U2 1 0 0 2 ∧
+    ¬U3 1 0 0 2 ∧
+    U2 0 0 3 0 ∧
+    ¬U1 0 0 3 0 ∧
+    ¬U3 0 0 3 0 ∧
+    U3 0 2 0 1 ∧
+    ¬U1 0 2 0 1 ∧
+    ¬U2 0 2 0 1</pre><details><summary>Proof (2 lines)</summary><pre>:= by
+  simp [U1, U2, U3]</pre></details></section>
+<h2><a href="../../chap-families.html#thm:combinatorial">Theorem 4.10</a> Stability by families</h2>
+<section id="doc/CubicGIT.stable_iff"><h3>CubicGIT.stable_iff</h3><p>theorem in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 108; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- Article Thm. `combinatorial`, first statement. -/
+theorem stable_iff [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    Stable f ↔ ¬ UpToCoords N1 f ∧ ¬ UpToCoords N2 f ∧ ¬ UpToCoords N3 f</pre><details><summary>Proof (24 lines)</summary><pre>:= by
+  rw [← not_iff_not]
+  simp only [upToCoords_iff_sl, not_and_or, not_not]
+  constructor
+  · intro hns
+    obtain ⟨g, r, hanti, hr, hr0, H⟩ := (not_stable_iff_supp f hf).mp hns
+    have hmax := maxN r (hanti (by decide)) (hanti (by decide)) (hanti (by decide))
+      (by rw [← hr, Fin.sum_univ_four]) hr0
+    have conv : ∀ P : ℕ → ℕ → ℕ → ℕ → Prop,
+        (∀ a b c d : ℕ, a + b + c + d = 3 → 0 ≤ wt r a b c d → P a b c d) →
+        ∃ g : SL(4, k), SuppIn P (g • f).1 := fun P hP =&gt;
+      ⟨g, fun m hm =&gt; hP _ _ _ _ (mon3_sum m) (weight_eq_wt r m ▸ H m hm)⟩
+    exact hmax.imp (conv _) (Or.imp (conv _) (conv _))
+  · have conv : ∀ (P : ℕ → ℕ → ℕ → ℕ → Prop) (r : Fin 4 → ℤ), ∑ i, r i = 0 → r ≠ 0 →
+        (∀ a b c d : ℕ, P a b c d → 0 ≤ wt r a b c d) →
+        (∃ g : SL(4, k), SuppIn P (g • f).1) → ¬ Stable f := fun P r hr hr0 hP ⟨g, hg⟩ =&gt;
+      not_stable_of_supp g r hr hr0 fun m hm =&gt; weight_eq_wt r m ▸ hP _ _ _ _ (hg m hm)
+    rintro (h | h | h)
+    · exact conv N1 ![1, 0, 0, -1] (by decide) (by decide)
+        (fun a b c d h =&gt; by simp [wt, N1] at *; omega) h
+    · exact conv N2 ![1, 1, 0, -2] (by decide) (by decide)
+        (fun a b c d h =&gt; by simp [wt, N2] at *; omega) h
+    · exact conv N3 ![2, 0, -1, -1] (by decide) (by decide)
+        (fun a b c d h =&gt; by simp [wt, N3] at *; omega) h</pre></details></section>
+<section id="doc/CubicGIT.semistable_iff"><h3>CubicGIT.semistable_iff</h3><p>theorem in <code>GITCubicSurfaces/Combinatorial.lean</code>, line 135; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- Article Thm. `combinatorial`, second statement. -/
+theorem semistable_iff [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    Semistable f ↔ ¬ UpToCoords U1 f ∧ ¬ UpToCoords U2 f ∧ ¬ UpToCoords U3 f</pre><details><summary>Proof (24 lines)</summary><pre>:= by
+  rw [← not_iff_not]
+  simp only [upToCoords_iff_sl, not_and_or, not_not]
+  constructor
+  · intro hns
+    obtain ⟨g, r, hanti, hr, -, H⟩ := (not_semistable_iff_supp f hf).mp hns
+    have hmax := maxU r (hanti (by decide)) (hanti (by decide)) (hanti (by decide))
+      (by rw [← hr, Fin.sum_univ_four])
+    have conv : ∀ P : ℕ → ℕ → ℕ → ℕ → Prop,
+        (∀ a b c d : ℕ, a + b + c + d = 3 → 0 &lt; wt r a b c d → P a b c d) →
+        ∃ g : SL(4, k), SuppIn P (g • f).1 := fun P hP =&gt;
+      ⟨g, fun m hm =&gt; hP _ _ _ _ (mon3_sum m) (weight_eq_wt r m ▸ H m hm)⟩
+    exact hmax.imp (conv _) (Or.imp (conv _) (conv _))
+  · have conv : ∀ (P : ℕ → ℕ → ℕ → ℕ → Prop) (r : Fin 4 → ℤ), ∑ i, r i = 0 →
+        (∀ a b c d : ℕ, P a b c d → 0 &lt; wt r a b c d) →
+        (∃ g : SL(4, k), SuppIn P (g • f).1) → ¬ Semistable f := fun P r hr hP ⟨g, hg⟩ =&gt;
+      not_semistable_of_supp g r hr fun m hm =&gt; weight_eq_wt r m ▸ hP _ _ _ _ (hg m hm)
+    rintro (h | h | h)
+    · exact conv U1 ![3, -1, -1, -1] (by decide)
+        (fun a b c d h =&gt; by simp [wt, U1] at *; omega) h
+    · exact conv U2 ![3, 1, 1, -5] (by decide)
+        (fun a b c d h =&gt; by simp [wt, U2] at *; omega) h
+    · exact conv U3 ![3, 3, -1, -5] (by decide)
+        (fun a b c d h =&gt; by simp [wt, U3] at *; omega) h</pre></details></section>
+<h2><a href="../../chap-families.html#lem:reduce">Lemma 4.11</a> One family of each kind is enough</h2>
+<section id="doc/CubicGIT.reduce_N2"><h3>CubicGIT.reduce_N2</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 83; no assumed axiom, only Lean's standard ones</p><pre>/-- Article Lemma `reduce`: `N₂` reduces to `N₁`. -/
+lemma reduce_N2 [IsAlgClosed k] (f : CubicForm k) (h : SuppIn N2 f.1) : UpToCoords N1 f</pre><details><summary>Proof (25 lines)</summary><pre>:= by
+  obtain ⟨q, c, hf, hq, hc⟩ := exists_div 3 (supp_of_suppIn f h)
+  have hq2 : q.IsHomogeneous 2 := homog_of_supp (hq.mono fun m hm =&gt; by simp at hm; omega)
+  obtain ⟨s, t, hst, hz⟩ := exists_zero_line hq2 two_ne_zero (Pi.single 0 1) (Pi.single 1 1)
+  obtain ⟨a, b, hab⟩ := exists_complement hst
+  let g := blk01 a b s t
+  have hX : subst g (X 3) = X 3 := by simp [subst_X, g, blk01, Fin.sum_univ_four]
+  refine ⟨g, by rw [det_blk01, hab]; exact one_ne_zero, suppIn_of_supp ?_⟩
+  have h1 : Supp (fun m =&gt; ∀ i ∈ ({2, 3} : Set (Fin 4)), m i = 0) (subst g q) :=
+    Supp.subst (hq.mono fun m hm =&gt; by simp [N2] at hm ⊢; omega)
+      (by simp [g, blk01, Fin.forall_fin_succ])
+  have h2 : Supp (fun m =&gt; m ≠ Finsupp.single 1 2) (subst g q) :=
+    supp_ne_of_row hq2 g 1 (by
+      convert hz using 3; funext i; fin_cases i &lt;;&gt; simp [g, blk01])
+  have h3 : Supp (fun m =&gt; ∀ i ∈ ({3} : Set (Fin 4)), m i = 0) (subst g c) :=
+    Supp.subst (hc.mono fun m hm =&gt; by simp at hm ⊢; omega)
+      (by simp [g, blk01, Fin.forall_fin_succ])
+  rw [hf, map_add, map_mul, hX]
+  refine Supp.add (Supp.mul (supp_X 3) ((h1.and h2).and (supp_homog (subst_mem g hq2))) ?_)
+    (h3.mono fun m hm =&gt; by simp [N1] at hm ⊢; omega)
+  rintro _ m rfl ⟨⟨hm1, hm2⟩, hm3⟩
+  simp at hm1
+  have : m 0 ≠ 0 := fun h0 =&gt; hm2 (eq_single_of_fin4 fun j =&gt; by
+    fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+  simp [N1]; omega</pre></details></section>
+<section id="doc/CubicGIT.reduce_N3"><h3>CubicGIT.reduce_N3</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 110; no assumed axiom, only Lean's standard ones</p><pre>/-- Article Lemma `reduce`: `N₃` reduces to `N₁`. -/
+lemma reduce_N3 [IsAlgClosed k] (f : CubicForm k) (h : SuppIn N3 f.1) : UpToCoords N1 f</pre><details><summary>Proof (21 lines)</summary><pre>:= by
+  obtain ⟨q, c, hf, hq, hc⟩ := exists_div 0 (supp_of_suppIn f h)
+  have hq2 : q.IsHomogeneous 2 := homog_of_supp (hq.mono fun m hm =&gt; by simp at hm; omega)
+  obtain ⟨s, t, hst, hz⟩ := exists_zero_line hq2 two_ne_zero (Pi.single 2 1) (Pi.single 3 1)
+  obtain ⟨a, b, hab⟩ := exists_complement hst
+  let g := blk23 a b s t
+  have hX : subst g (X 0) = X 0 := by simp [subst_X, g, blk23, Fin.sum_univ_four]
+  refine ⟨g, by rw [det_blk23, hab]; exact one_ne_zero, suppIn_of_supp ?_⟩
+  have h2 : Supp (fun m =&gt; m ≠ Finsupp.single 3 2) (subst g q) :=
+    supp_ne_of_row hq2 g 3 (by
+      convert hz using 3; funext i; fin_cases i &lt;;&gt; simp [g, blk23])
+  have h3 : Supp (fun m =&gt; ∀ i ∈ ({2, 3} : Set (Fin 4)), m i = 0) (subst g c) :=
+    Supp.subst (hc.mono fun m hm =&gt; by simp [N3] at hm ⊢; omega)
+      (by simp [g, blk23, Fin.forall_fin_succ])
+  rw [hf, map_add, map_mul, hX]
+  refine Supp.add (Supp.mul (supp_X 0) (h2.and (supp_homog (subst_mem g hq2))) ?_)
+    (h3.mono fun m hm =&gt; by simp [N1] at hm ⊢; omega)
+  rintro _ m rfl ⟨hm2, hm3⟩
+  have : m 3 ≠ 2 := fun h0 =&gt; hm2 (eq_single_of_fin4 fun j =&gt; by
+    fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+  simp [N1]; omega</pre></details></section>
+<section id="doc/CubicGIT.reduce_U1"><h3>CubicGIT.reduce_U1</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 164; no assumed axiom, only Lean's standard ones</p><pre>/-- Article Lemma `reduce`: `U₁` reduces to `U₃`. -/
+lemma reduce_U1 [IsAlgClosed k] (f : CubicForm k) (h : SuppIn U1 f.1) : UpToCoords U3 f</pre><details><summary>Proof (54 lines)</summary><pre>:= by
+  obtain ⟨q, c, hf, hq, hc⟩ := exists_div 0 (supp_of_suppIn f h)
+  have hc0 : c = 0 := by
+    ext m
+    by_contra hm
+    have := hc m (by simpa using hm)
+    simp [U1] at this; omega
+  rw [hc0, add_zero] at hf
+  have hq2 : q.IsHomogeneous 2 := homog_of_supp (hq.mono fun m hm =&gt; by simp at hm; omega)
+  obtain ⟨s, t, hst, hz⟩ := exists_zero_line hq2 two_ne_zero (Pi.single 2 1) (Pi.single 3 1)
+  obtain ⟨a, b, hab⟩ := exists_complement hst
+  let g := blk23 a b s t
+  have hX : subst g (X 0) = X 0 := by simp [subst_X, g, blk23, Fin.sum_univ_four]
+  have h2 : Supp (fun m =&gt; m ≠ Finsupp.single 3 2) (subst g q) :=
+    supp_ne_of_row hq2 g 3 (by
+      convert hz using 3; funext i; fin_cases i &lt;;&gt; simp [g, blk23])
+  -- now remove the `zw` term
+  obtain ⟨l, r, hl, hl1, hr1⟩ := exists_div 3 (h2.and (supp_homog (subst_mem g hq2)))
+  have hlin : l.IsHomogeneous 1 := homog_of_supp (hl1.mono fun m hm =&gt; by simp at hm; omega)
+  have hl3 : Supp (fun m =&gt; ∀ i ∈ ({3} : Set (Fin 4)), m i = 0) l := by
+    refine (hl1.and (supp_homog hlin)).mono ?_
+    rintro m ⟨⟨hm, -⟩, hm&#x27;⟩ i rfl
+    by_contra h0
+    refine hm (eq_single_of_fin4 fun j =&gt; ?_)
+    fin_cases j &lt;;&gt; simp &lt;;&gt; omega
+  obtain ⟨s&#x27;, t&#x27;, hst&#x27;, hz&#x27;⟩ := exists_zero_line hlin one_ne_zero (Pi.single 1 1) (Pi.single 2 1)
+  obtain ⟨a&#x27;, b&#x27;, hab&#x27;⟩ := exists_complement hst&#x27;
+  let g&#x27; := blk12 a&#x27; b&#x27; s&#x27; t&#x27;
+  have hX0 : subst g&#x27; (X 0) = X 0 := by simp [subst_X, g&#x27;, blk12, Fin.sum_univ_four]
+  have hX3 : subst g&#x27; (X 3) = X 3 := by simp [subst_X, g&#x27;, blk12, Fin.sum_univ_four]
+  have hr2 : r.IsHomogeneous 2 := homog_of_supp (hr1.mono fun m hm =&gt; hm.1.2)
+  have k1 : Supp (fun m =&gt; m ≠ Finsupp.single 2 1) (subst g&#x27; l) :=
+    supp_ne_of_row hlin g&#x27; 2 (by
+      convert hz&#x27; using 3; funext i; fin_cases i &lt;;&gt; simp [g&#x27;, blk12])
+  have hg&#x27; : ∀ i ∈ ({3} : Set (Fin 4)), ∀ j ∉ ({3} : Set (Fin 4)), g&#x27; i j = 0 := by
+    simp [g&#x27;, blk12, Fin.forall_fin_succ]
+  have k2 := hl3.subst hg&#x27;
+  have k3 : Supp (fun m =&gt; ∀ i ∈ ({3} : Set (Fin 4)), m i = 0) (subst g&#x27; r) :=
+    Supp.subst (hr1.mono fun m hm =&gt; by simp at hm ⊢; omega) hg&#x27;
+  refine ⟨g&#x27; * g, ?_, suppIn_of_supp ?_⟩
+  · rw [Matrix.det_mul, det_blk12, det_blk23, hab, hab&#x27;, mul_one]; exact one_ne_zero
+  rw [hf, subst_mul, AlgHom.comp_apply, map_mul, hX, hl, map_mul, map_add, map_mul, hX0, hX3]
+  refine Supp.mul (supp_X 0) (Supp.add (P := fun m =&gt; m 2 + 5 * m 3 &lt; 3 + 3 * m 0 + 3 * m 1)
+    (Supp.mul (supp_X 3) ((k1.and k2).and (supp_homog (subst_mem g&#x27; hlin))) ?_)
+    ((k3.and (supp_homog (subst_mem g&#x27; hr2))).mono ?_)) ?_
+  · rintro _ m rfl ⟨⟨hm1, hm2⟩, hm3⟩
+    simp at hm2
+    have : m 2 ≠ 1 := fun h0 =&gt; hm1 (eq_single_of_fin4 fun j =&gt; by
+      fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+    simp; omega
+  · rintro m ⟨hm1, hm2⟩
+    simp at hm1; omega
+  · rintro _ m rfl hm
+    simp [U3]; omega</pre></details></section>
+<section id="doc/CubicGIT.reduce_U2"><h3>CubicGIT.reduce_U2</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 133; no assumed axiom, only Lean's standard ones</p><pre>/-- Article Lemma `reduce`: `U₂` reduces to `U₃`. -/
+lemma reduce_U2 [IsAlgClosed k] (f : CubicForm k) (h : SuppIn U2 f.1) : UpToCoords U3 f</pre><details><summary>Proof (29 lines)</summary><pre>:= by
+  obtain ⟨q, c, hf, hq, hc⟩ := exists_div 3 (supp_of_suppIn f h)
+  have hc3 : c.IsHomogeneous 3 := homog_of_supp (hc.mono fun m hm =&gt; hm.1.1)
+  obtain ⟨s, t, hst, hz⟩ := exists_zero_line hc3 three_ne_zero (Pi.single 1 1) (Pi.single 2 1)
+  obtain ⟨a, b, hab⟩ := exists_complement hst
+  let g := blk12 a b s t
+  have hX : subst g (X 3) = X 3 := by simp [subst_X, g, blk12, Fin.sum_univ_four]
+  refine ⟨g, by rw [det_blk12, hab]; exact one_ne_zero, suppIn_of_supp ?_⟩
+  have hq2 : q.IsHomogeneous 2 := homog_of_supp (hq.mono fun m hm =&gt; by simp at hm; omega)
+  have h1 : Supp (fun m =&gt; ∀ i ∈ ({1, 2, 3} : Set (Fin 4)), m i = 0) (subst g q) :=
+    Supp.subst (hq.mono fun m hm =&gt; by simp [U2] at hm ⊢; omega)
+      (by simp [g, blk12, Fin.forall_fin_succ])
+  have h2 : Supp (fun m =&gt; m ≠ Finsupp.single 2 3) (subst g c) :=
+    supp_ne_of_row hc3 g 2 (by
+      convert hz using 3; funext i; fin_cases i &lt;;&gt; simp [g, blk12])
+  have h3 : Supp (fun m =&gt; ∀ i ∈ ({3} : Set (Fin 4)), m i = 0) (subst g c) :=
+    Supp.subst (hc.mono fun m hm =&gt; by simp at hm ⊢; omega)
+      (by simp [g, blk12, Fin.forall_fin_succ])
+  rw [hf, map_add, map_mul, hX]
+  refine Supp.add (Supp.mul (supp_X 3) (h1.and (supp_homog (subst_mem g hq2))) ?_)
+    (((h2.and h3).and (supp_homog (subst_mem g hc3))).mono ?_)
+  · rintro _ m rfl ⟨hm1, hm3⟩
+    simp at hm1
+    simp [U3]; omega
+  · rintro m ⟨⟨hm2, hm1⟩, hm3⟩
+    simp at hm1
+    have : m 2 ≠ 3 := fun h0 =&gt; hm2 (eq_single_of_fin4 fun j =&gt; by
+      fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+    simp [U3]; omega</pre></details></section>
+<h2><a href="../../chap-families.html#cor:normal_forms">Corollary 4.12</a> Normal forms</h2>
+<section id="doc/CubicGIT.not_stable_iff_N1"><h3>CubicGIT.not_stable_iff_N1</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 220; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Normal form of non-stable forms**: only the family `N₁` is needed. Uses `hilbert_mumford`. -/
+theorem not_stable_iff_N1 [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    ¬ Stable f ↔ UpToCoords N1 f</pre><details><summary>Proof (8 lines)</summary><pre>:= by
+  have h := not_congr (stable_iff f hf)
+  rw [h]
+  constructor
+  · intro H
+    by_contra h1
+    exact H ⟨h1, fun h2 =&gt; h1 (h2.trans reduce_N2), fun h3 =&gt; h1 (h3.trans reduce_N3)⟩
+  · exact fun h1 H =&gt; H.1 h1</pre></details></section>
+<section id="doc/CubicGIT.not_semistable_iff_U3"><h3>CubicGIT.not_semistable_iff_U3</h3><p>theorem in <code>GITCubicSurfaces/Families/Reduce.lean</code>, line 231; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Normal form of unstable forms**: only the family `U₃` is needed. Uses `hilbert_mumford`. -/
+theorem not_semistable_iff_U3 [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    ¬ Semistable f ↔ UpToCoords U3 f</pre><details><summary>Proof (8 lines)</summary><pre>:= by
+  have h := not_congr (semistable_iff f hf)
+  rw [h]
+  constructor
+  · intro H
+    by_contra h1
+    exact H ⟨fun h2 =&gt; h1 (h2.trans reduce_U1), fun h3 =&gt; h1 (h3.trans reduce_U2), h1⟩
+  · exact fun h1 H =&gt; H.2.2 h1</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:quadratic">Lemma 5.1</a> Ternary quadratic forms</h2>
+<section id="doc/CubicGIT.quad_normal"><h3>CubicGIT.quad_normal</h3><p>theorem in <code>GITCubicSurfaces/Singular/Quadratic.lean</code>, line 162; no assumed axiom, only Lean's standard ones</p><pre>/-- **Normal forms of ternary quadratic forms** (blueprint M3.2). -/
+theorem quad_normal [IsAlgClosed k] [CharZero k] {Q : MvPolynomial (Fin 3) k}
+    (hQ : Q.IsHomogeneous 2) : ∃ L : Matrix (Fin 3) (Fin 3) k, L.det ≠ 0 ∧
+      (lin3 L Q = X 0 * X 1 + X 2 ^ 2 ∨ lin3 L Q = X 0 * X 1 ∨ ∃ a, lin3 L Q = C a * X 0 ^ 2)</pre><details><summary>Proof (8 lines)</summary><pre>:= by
+  obtain ⟨a, b, c, d, e, f, hq⟩ := exists_qf hQ
+  obtain ⟨L, hL, H⟩ := normal_qf a b c d e f
+  refine ⟨L, hL, H.imp (fun h =&gt; ?_) (Or.imp (fun h =&gt; ?_) (fun ⟨r, h⟩ =&gt; ⟨r, ?_⟩))⟩ &lt;;&gt;
+  · apply MvPolynomial.funext
+    intro v
+    rw [eval_lin3, hq, h]
+    simp</pre></details></section>
+<section id="doc/CubicGIT.quad_normal_two"><h3>CubicGIT.quad_normal_two</h3><p>theorem in <code>GITCubicSurfaces/Singular/Quadratic.lean</code>, line 174; no assumed axiom, only Lean's standard ones</p><pre>/-- Normal forms of quadratic forms in `X, Y` only, by a change of `X, Y`. -/
+theorem quad_normal_two [IsAlgClosed k] [CharZero k] {Q : MvPolynomial (Fin 3) k}
+    (hQ : Q.IsHomogeneous 2) (h2 : ∀ v, eval v Q = eval ![v 0, v 1, 0] Q) :
+    ∃ L : Matrix (Fin 3) (Fin 3) k, L.det ≠ 0 ∧ L 2 = ![0, 0, 1] ∧
+      (lin3 L Q = X 0 * X 1 ∨ ∃ a, lin3 L Q = C a * X 0 ^ 2)</pre><details><summary>Proof (32 lines)</summary><pre>:= by
+  obtain ⟨a, b, c, d, e, f, hq⟩ := exists_qf hQ
+  have hq&#x27; : ∀ v, eval v Q = a * v 0 ^ 2 + b * v 1 ^ 2 + d * (v 0 * v 1) := fun v =&gt; by
+    rw [h2, hq]; simp [qf]
+  obtain ⟨s, t, hst, hz⟩ := exists_binary_zero a b d
+  obtain ⟨p, r, hpr⟩ := exists_complement hst
+  let A := a * p ^ 2 + b * r ^ 2 + d * (p * r)
+  let D := 2 * a * s * p + 2 * b * t * r + d * (s * r + t * p)
+  by_cases hD : D = 0
+  · refine ⟨!![p, r, 0; s, t, 0; 0, 0, 1], ?_, by ext i; fin_cases i &lt;;&gt; rfl,
+      Or.inr ⟨A, MvPolynomial.funext fun v =&gt; ?_⟩⟩
+    · simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val]
+      intro h0; exact one_ne_zero (α := k) (by linear_combination -hpr + h0)
+    · rw [eval_lin3, hq&#x27;, vecMul_of3]
+      simp only [Matrix.cons_val, map_mul, map_pow, eval_C, eval_X, A]
+      linear_combination v 1 ^ 2 * hz + v 0 * v 1 * hD
+  · refine ⟨!![p - A / D * s, r - A / D * t, 0; s / D, t / D, 0; 0, 0, 1], ?_,
+      by ext i; fin_cases i &lt;;&gt; rfl, Or.inl (MvPolynomial.funext fun v =&gt; ?_)⟩
+    · simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val]
+      intro h0
+      have h1 : (p * t - r * s) / D = 0 := by linear_combination h0
+      rw [hpr] at h1
+      exact one_div_ne_zero hD h1
+    · rw [eval_lin3, hq&#x27;, vecMul_of3]
+      simp only [Matrix.cons_val, map_mul, eval_X]
+      have key : ∀ x y : k, a * (x * p + y * s) ^ 2 + b * (x * r + y * t) ^ 2 +
+          d * ((x * p + y * s) * (x * r + y * t)) = A * x ^ 2 + D * (x * y) := fun x y =&gt; by
+        simp only [A, D]; linear_combination y ^ 2 * hz
+      have := key (v 0) (v 1 / D - v 0 * (A / D))
+      have e2 : A * v 0 ^ 2 + D * (v 0 * (v 1 / D - v 0 * (A / D))) = v 0 * v 1 := by
+        field_simp; ring
+      rw [← e2, ← this]; ring</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:chart_at_point">Lemma 5.2</a> Chart at a singular point</h2>
+<section id="doc/CubicGIT.SingularAt.exists_chart"><h3>CubicGIT.SingularAt.exists_chart</h3><p>theorem in <code>GITCubicSurfaces/Singular/Cone.lean</code>, line 221; no assumed axiom, only Lean's standard ones</p><pre>/-- **Coordinates at a singular point** (blueprint M3.8 with M3.2). -/
+theorem SingularAt.exists_chart [IsAlgClosed k] [CharZero k] {f : CubicForm k} {p : Fin 4 → k}
+    (hs : SingularAt f p) : ∃ M : Matrix (Fin 4) (Fin 4) k, M.det ≠ 0 ∧ M 3 = p ∧
+      ∃ Q c, IsCone (subst M f.1) Q c ∧ NormalQ Q</pre><details><summary>Proof (19 lines)</summary><pre>:= by
+  obtain ⟨M, hM, hMp⟩ := exists_matrix_row hs.1
+  let F : CubicForm k := ⟨subst M f.1, subst_mem M f.2⟩
+  have hF : SingularAt F e3 := by
+    have hinv : IsUnit M.det := isUnit_iff_ne_zero.mpr hM
+    have h1 : f.1 = subst M⁻¹ F.1 := by
+      change f.1 = subst M⁻¹ (subst M f.1)
+      rw [← AlgHom.comp_apply, ← subst_mul, Matrix.nonsing_inv_mul _ hinv, subst_one]; rfl
+    have h2 := singularAt_of_subst (g := M⁻¹) (f := F) (h := f)
+      (by rw [Matrix.det_nonsing_inv]; rw [Ring.inverse_eq_inv&#x27;]; exact inv_ne_zero hM) h1 hs
+    have h3 : p ᵥ* M⁻¹ = e3 := by
+      rw [← hMp, show M 3 = e3 ᵥ* M from (Matrix.single_one_vecMul _ _).symm, Matrix.vecMul_vecMul,
+        Matrix.mul_nonsing_inv _ hinv, Matrix.vecMul_one]
+    rwa [h3] at h2
+  obtain ⟨Q, c, h⟩ := exists_cone_of_singular hF
+  obtain ⟨L, hL, hn⟩ := quad_normal h.hQ
+  refine ⟨ext3 L * M, by rw [Matrix.det_mul, det_ext3]; exact mul_ne_zero hL hM,
+    by rw [ext3_mul_three, hMp], lin3 L Q, lin3 L c, ?_, hn⟩
+  rw [subst_mul]; exact h.subst_ext3 L</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:factor">Lemma 5.3</a> Fixed-point factorization</h2>
+<section id="doc/CubicGIT.exists_factor"><h3>CubicGIT.exists_factor</h3><p>theorem in <code>GITCubicSurfaces/Singular/Series.lean</code>, line 143; no assumed axiom, only Lean's standard ones</p><pre>/-- **Fixed-point factorization** (blueprint M4.2, Lemma F). It replaces the splitting lemma. -/
+theorem exists_factor (d : ℕ) (hd : d ≤ 3) (u₀ : Ser k) {c : Ser k} (hc : c ∈ mm k ^ 3) :
+    ∃ a ∈ mm k ^ 2, ∃ b ∈ mm k ^ 2, ∃ u,
+      X 0 * X 1 + X 2 ^ d * u₀ + c = (X 0 + a) * (X 1 + b) + X 2 ^ d * u</pre><details><summary>Proof (46 lines)</summary><pre>:= by
+  let err : Ser k × Ser k × Ser k → Ser k := fun x =&gt;
+    X 0 * X 1 + X 2 ^ d * u₀ + c - (X 0 + x.1) * (X 1 + x.2.1) - X 2 ^ d * x.2.2
+  obtain ⟨f, hf⟩ := exists_dep_seq
+    (fun n x =&gt; x.1 ∈ mm k ^ 2 ∧ x.2.1 ∈ mm k ^ 2 ∧ err x ∈ mm k ^ (n + 3))
+    (fun n x y =&gt; y.1 - x.1 ∈ mm k ^ n ∧ y.2.1 - x.2.1 ∈ mm k ^ n ∧ y.2.2 - x.2.2 ∈ mm k ^ n)
+    (0, 0, u₀) ⟨Ideal.zero_mem _, Ideal.zero_mem _, by
+      have : err (0, 0, u₀) = c := by simp only [err]; ring
+      rw [this]; exact hc⟩ (by
+      rintro n ⟨a, b, u⟩ ⟨ha, hb, hE⟩
+      obtain ⟨α, hα, β, hβ, t, ht⟩ := exists_div_pow (n + 2) hE
+      have hle : mm k ^ (n + 2) ≤ mm k ^ 2 := Ideal.pow_le_pow_right (by omega)
+      have hle&#x27; : mm k ^ (n + 2) ≤ mm k ^ n := Ideal.pow_le_pow_right (by omega)
+      refine ⟨(a + β, b + α, u + X 2 ^ (n + 3 - d) * t), ⟨Ideal.add_mem _ ha (hle hβ),
+        Ideal.add_mem _ hb (hle hα), ?_⟩, ?_, ?_, ?_⟩
+      · have hz : (X 2 : Ser k) ^ d * X 2 ^ (n + 3 - d) = X 2 ^ (n + 2 + 1) := by
+          rw [← pow_add]; congr 1; omega
+        have : err (a + β, b + α, u + X 2 ^ (n + 3 - d) * t) = -(a * α + b * β + β * α) := by
+          have e : err (a + β, b + α, u + X 2 ^ (n + 3 - d) * t) = err (a, b, u) - X 0 * α - X 1 * β
+              - (X 2 ^ d * X 2 ^ (n + 3 - d)) * t - (a * α + b * β + β * α) := by
+            simp only [err]; ring
+          rw [e, hz, ht]; ring
+        rw [this, neg_mem_iff, show n + 1 + 3 = 2 + (n + 2) by omega, pow_add]
+        exact Ideal.add_mem _ (Ideal.add_mem _ (Ideal.mul_mem_mul ha hα) (Ideal.mul_mem_mul hb hβ))
+          (Ideal.mul_mem_mul (hle hβ) hα)
+      · simpa using hle&#x27; hβ
+      · simpa using hle&#x27; hα
+      · have : (X 2 : Ser k) ^ (n + 3 - d) * t ∈ mm k ^ n := Ideal.mul_mem_right _ _
+          (Ideal.pow_le_pow_right (by omega) (Ideal.pow_mem_pow (X_mem_mm 2) (n + 3 - d)))
+        simpa using this)
+  obtain ⟨a, ha⟩ := exists_limit (fun n =&gt; (f n).1) fun n =&gt; (hf n).2.1
+  obtain ⟨b, hb⟩ := exists_limit (fun n =&gt; (f n).2.1) fun n =&gt; (hf n).2.2.1
+  obtain ⟨u, hu⟩ := exists_limit (fun n =&gt; (f n).2.2) fun n =&gt; (hf n).2.2.2
+  refine ⟨a, ?_, b, ?_, u, ?_⟩
+  · have := Ideal.sub_mem _ (hf 2).1.1 (ha 2); simpa using this
+  · have := Ideal.sub_mem _ (hf 2).1.2.1 (hb 2); simpa using this
+  · rw [← sub_eq_zero]
+    refine eq_zero_of_mem_pow fun n =&gt; ?_
+    have h1 : err (f n) ∈ mm k ^ n := Ideal.pow_le_pow_right (by omega) (hf n).1.2.2
+    have h2 : X 0 * X 1 + X 2 ^ d * u₀ + c - ((X 0 + a) * (X 1 + b) + X 2 ^ d * u) =
+        err (f n) + (((f n).1 - a) * (X 1 + (f n).2.1) + (X 0 + a) * ((f n).2.1 - b)
+          + X 2 ^ d * ((f n).2.2 - u)) := by
+      simp only [err]; ring
+    rw [h2]
+    exact Ideal.add_mem _ h1 (Ideal.add_mem _ (Ideal.add_mem _ (Ideal.mul_mem_right _ _ (ha n))
+      (Ideal.mul_mem_left _ _ (hb n))) (Ideal.mul_mem_left _ _ (hu n)))</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:coordinates">Lemma 5.4</a> Formal changes of coordinates</h2>
+<section id="doc/CubicGIT.exists_autom"><h3>CubicGIT.exists_autom</h3><p>theorem in <code>GITCubicSurfaces/Singular/Series.lean</code>, line 235; no assumed axiom, only Lean's standard ones</p><pre>/-- **Formal change of coordinates** (blueprint M4.3): series `x_i = w_i X_i + O(2)` with `w_i ≠ 0`
+are coordinates. -/
+theorem exists_autom (x : Fin 3 → Ser k) (w : Fin 3 → k) (hw : ∀ i, w i ≠ 0)
+    (hx : ∀ i, x i - C (w i) * X i ∈ mm k ^ 2) :
+    ∃ φ : Ser k ≃ₐ[k] Ser k, ∀ i, φ (X i) = x i</pre><details><summary>Proof (37 lines)</summary><pre>:= by
+  have hxm : ∀ i, x i ∈ mm k := fun i =&gt; by
+    have h1 : x i - C (w i) * X i ∈ mm k := Ideal.pow_le_self two_ne_zero (hx i)
+    simpa using Ideal.add_mem _ h1 (Ideal.mul_mem_left _ (C (w i)) (X_mem_mm i))
+  have hsub : HasSubst x := hasSubst_of_constantCoeff_zero fun i =&gt; mem_mm_iff.mp (hxm i)
+  let φ : Ser k →ₐ[k] Ser k := substAlgHom hsub
+  have hφX : ∀ i, φ (X i) = x i := fun i =&gt; substAlgHom_X hsub i
+  have hmap : (mm k).map (φ : Ser k →+* Ser k) = mm k := by
+    rw [Ideal.map_span, ← Set.range_comp]
+    have hr : Set.range ((φ : Ser k →+* Ser k) ∘ X) = Set.range x := by
+      congr 1; funext i; exact hφX i
+    rw [hr]
+    apply le_antisymm
+    · rw [Ideal.span_le]; rintro _ ⟨i, rfl⟩; exact hxm i
+    · refine Submodule.le_of_le_smul_of_le_jacobson (I := mm k)
+        (Submodule.fg_span (Set.finite_range _)) (IsAdicComplete.le_jacobson _) ?_
+      rw [Ideal.span_le]
+      rintro _ ⟨i, rfl⟩
+      have e : (X i : Ser k) = C (w i)⁻¹ * x i + -(C (w i)⁻¹ * (x i - C (w i) * X i)) := by
+        have : (C (w i)⁻¹ : Ser k) * C (w i) = 1 := by rw [← map_mul, inv_mul_cancel₀ (hw i), map_one]
+        linear_combination -(X i) * this
+      rw [e]
+      refine Submodule.add_mem_sup (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)) ?_
+      rw [smul_eq_mul, ← pow_two]
+      exact neg_mem (Ideal.mul_mem_left _ _ (hx i))
+  have hsurj : Function.Surjective φ := by
+    have h1 : IsHausdorff ((mm k).map (φ : Ser k →+* Ser k)) (Ser k) := by rw [hmap]; infer_instance
+    refine surjective_of_mk_map_comp_surjective (φ : Ser k →+* Ser k) (I := mm k) ?_
+    intro y
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+    refine ⟨C (constantCoeff y), ?_⟩
+    rw [RingHom.comp_apply, Ideal.Quotient.eq, hmap, mem_mm_iff]
+    have : (φ : Ser k →+* Ser k) (C (constantCoeff y)) = C (constantCoeff y) :=
+      φ.commutes (constantCoeff y)
+    rw [this]; simp
+  have hinj := injective_of_surjective_of_noetherian (φ : Ser k →+* Ser k) hsurj
+  exact ⟨AlgEquiv.ofBijective φ ⟨hinj, hsurj⟩, hφX⟩</pre></details></section>
+<section id="doc/CubicGIT.quotient_equiv"><h3>CubicGIT.quotient_equiv</h3><p>theorem in <code>GITCubicSurfaces/Singular/Series.lean</code>, line 277; no assumed axiom, only Lean's standard ones</p><pre>/-- `k[[X,Y,Z]]/(x₀x₁ + x₂^m) ≅ k[[X,Y,Z]]/(XY + Z^m)` for coordinates `x`. -/
+theorem quotient_equiv (x : Fin 3 → Ser k) (w : Fin 3 → k) (hw : ∀ i, w i ≠ 0)
+    (hx : ∀ i, x i - C (w i) * X i ∈ mm k ^ 2) (m : ℕ) {g : Ser k} (hg : g = x 0 * x 1 + x 2 ^ m) :
+    Nonempty ((Ser k ⧸ Ideal.span {g}) ≃ₐ[k] (Ser k ⧸ Ideal.span {(X 0 * X 1 + X 2 ^ m : Ser k)}))</pre><details><summary>Proof (6 lines)</summary><pre>:= by
+  obtain ⟨φ, hφ⟩ := exists_autom x w hw hx
+  refine ⟨(Ideal.quotientEquivAlg _ _ φ ?_).symm⟩
+  rw [Ideal.map_span, Set.image_singleton]
+  congr 2
+  simp [hg, hφ]</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:roots">Lemma 5.5</a> Roots of units</h2>
+<section id="doc/CubicGIT.exists_root_of_unit"><h3>CubicGIT.exists_root_of_unit</h3><p>theorem in <code>GITCubicSurfaces/Singular/Series.lean</code>, line 193; no assumed axiom, only Lean's standard ones</p><pre>/-- **Roots of units** (blueprint M4.4). -/
+theorem exists_root_of_unit [IsAlgClosed k] [CharZero k] (n : ℕ) (hn : 0 &lt; n)
+    (u : Ser k) (hu : constantCoeff u ≠ 0) : ∃ v, v ^ n = u</pre><details><summary>Proof (13 lines)</summary><pre>:= by
+  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (constantCoeff u) hn
+  have hc0 : c ≠ 0 := by rintro rfl; rw [zero_pow hn.ne&#x27;] at hc; exact hu hc.symm
+  obtain ⟨a, ha, -⟩ := HenselianRing.is_henselian (I := mm k) (Polynomial.X ^ n - Polynomial.C u)
+    (Polynomial.monic_X_pow_sub_C u hn.ne&#x27;) (MvPowerSeries.C c)
+    (by apply mem_mm_iff.mpr; simp [hc])
+    (by
+      have : IsUnit (Polynomial.eval (MvPowerSeries.C (σ := Fin 3) c)
+          (Polynomial.derivative (Polynomial.X ^ n - Polynomial.C u))) := by
+        rw [MvPowerSeries.isUnit_iff_constantCoeff]
+        simp [Polynomial.derivative_X_pow, hc0, hn.ne&#x27;]
+      exact this.map _)
+  exact ⟨a, by simpa [Polynomial.IsRoot, sub_eq_zero] using ha⟩</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:type_positive">Lemma 5.6</a> Positive criteria</h2>
+<section id="doc/CubicGIT.isTypeA_one"><h3>CubicGIT.isTypeA_one</h3><p>theorem in <code>GITCubicSurfaces/Singular/Positive.lean</code>, line 105; no assumed axiom, only Lean's standard ones</p><pre>/-- A singular point with quadratic part `XY + Z²` is of type `A₁`. -/
+theorem isTypeA_one [IsAlgClosed k] [CharZero k] {f : CubicForm k} {M : Matrix (Fin 4) (Fin 4) k}
+    (hM : M.det ≠ 0) {c : MvPolynomial (Fin 3) k}
+    (h : IsCone (subst M f.1) (X 0 * X 1 + X 2 ^ 2) c) : IsTypeA 1 f (M 3)</pre><details><summary>Proof (4 lines)</summary><pre>:= by
+  refine isTypeA_of_cone hM 1 (by norm_num) 1 h.hc ?_ ?_
+  · rw [localEq_eq h]; simp
+  · rw [MvPolynomial.coeff_coe, h.hc.coeff_eq_zero (by simp)]; simp</pre></details></section>
+<section id="doc/CubicGIT.isTypeA_two"><h3>CubicGIT.isTypeA_two</h3><p>theorem in <code>GITCubicSurfaces/Singular/Positive.lean</code>, line 113; no assumed axiom, only Lean's standard ones</p><pre>/-- A singular point with quadratic part `XY` and nonzero `Z³` coefficient is of type `A₂`. -/
+theorem isTypeA_two [IsAlgClosed k] [CharZero k] {f : CubicForm k} {M : Matrix (Fin 4) (Fin 4) k}
+    (hM : M.det ≠ 0) {c : MvPolynomial (Fin 3) k}
+    (h : IsCone (subst M f.1) (X 0 * X 1) c) (hc : eval ![0, 0, 1] c ≠ 0) : IsTypeA 2 f (M 3)</pre><details><summary>Proof (5 lines)</summary><pre>:= by
+  refine isTypeA_of_cone hM 2 le_rfl 0 h.hc ?_ ?_
+  · rw [localEq_eq h]; simp
+  · have e : (![0, 0, 1] : Fin 3 → k) = Pi.single 2 1 := by funext i; fin_cases i &lt;;&gt; rfl
+    rwa [zero_add, MvPolynomial.coeff_coe, ← eval_single h.hc, ← e]</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:comparison">Lemma 5.7</a> Comparison of quadratic parts</h2>
+<section id="doc/CubicGIT.exists_comparison"><h3>CubicGIT.exists_comparison</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 196; no assumed axiom, only Lean's standard ones</p><pre>/-- **Comparison of quadratic parts** (blueprint M4.7). If `p` is of type `A_n`, the quadratic
+part of `XY + Z^(n+1)` is a nonzero multiple of `Q` up to linear isomorphisms `Λ`, `W`; the last
+clause is the additional relation in degree three. -/
+theorem exists_comparison {n : ℕ} (hn : 1 ≤ n) {f : CubicForm k} {M₀ : Matrix (Fin 4) (Fin 4) k}
+    (hM₀ : M₀.det ≠ 0) {Q c : MvPolynomial (Fin 3) k} (h : IsCone (subst M₀ f.1) Q c)
+    (hA : IsTypeA n f (M₀ 3)) :
+    ∃ (Λ W : Matrix (Fin 3) (Fin 3) k) (u₀ : k), Λ.det ≠ 0 ∧ W.det ≠ 0 ∧ ∀ v,
+      ((Λ *ᵥ v) 0 * (Λ *ᵥ v) 1 + (if n = 1 then (Λ *ᵥ v) 2 ^ 2 else 0) = u₀ * eval (W *ᵥ v) Q) ∧
+      (n = 2 → eval (W *ᵥ v) Q = 0 → eval (W *ᵥ v) c = 0 → (Λ *ᵥ v) 0 = 0 → (Λ *ᵥ v) 1 = 0 →
+        (Λ *ᵥ v) 2 = 0)</pre><details><summary>Proof (88 lines)</summary><pre>:= by
+  obtain ⟨M, hM, hM3, ⟨e⟩⟩ := hA
+  obtain ⟨W, hW, hjet⟩ := jet_localEq (isUnit_iff_ne_zero.mp hM) hM₀ hM3 h
+  set g := localEq M f with hgdef
+  set g&#x27; : Ser k := MvPowerSeries.X 0 * MvPowerSeries.X 1 + MvPowerSeries.X 2 ^ (n + 1) with hg&#x27;def
+  have hg : g ∈ mm k := by
+    obtain ⟨r, hr⟩ := hjet 0
+    rw [mem_mm_iff, ← constantCoeff_jet 0, hr]; simp
+  have hg&#x27; : g&#x27; ∈ mm k := by rw [mem_mm_iff]; simp [hg&#x27;def]
+  choose x hx hex using exists_coords hg&#x27; e.symm
+  choose y hy hey using exists_coords hg e
+  choose l hl using fun i =&gt; exists_linear_part (hx i)
+  let Λ : Matrix (Fin 3) (Fin 3) k := Matrix.of l
+  -- the relation
+  have hrel : ∃ u, x 0 * x 1 + x 2 ^ (n + 1) = g * u := by
+    have h0 : Ideal.Quotient.mk (Ideal.span {g&#x27;}) g&#x27; = 0 :=
+      Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self g&#x27;)
+    have h1 : e.symm (Ideal.Quotient.mk _ (MvPowerSeries.X 0 * MvPowerSeries.X 1 +
+        MvPowerSeries.X 2 ^ (n + 1))) = 0 := by
+      rw [← hg&#x27;def, h0, map_zero]
+    simp only [map_add, map_mul, map_pow] at h1
+    rw [hex, hex, hex, ← map_mul, ← map_pow, ← map_add, Ideal.Quotient.eq_zero_iff_mem,
+      Ideal.mem_span_singleton] at h1
+    exact h1
+  obtain ⟨u, hu⟩ := hrel
+  -- the linear parts are independent
+  have hΛ : Λ.det ≠ 0 := by
+    intro h0
+    obtain ⟨v, hv, hΛv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
+    apply hv
+    funext j
+    obtain ⟨s, hs⟩ := exists_eq_sum_X (mem_mm_iff.mp (hy j))
+    choose s&#x27; hs&#x27; using fun i =&gt; Ideal.Quotient.mk_surjective (e.symm (Ideal.Quotient.mk _ (s i)))
+    have h1 : Ideal.Quotient.mk (Ideal.span {g}) (MvPowerSeries.X j) =
+        Ideal.Quotient.mk _ (x 0 * s&#x27; 0 + x 1 * s&#x27; 1 + x 2 * s&#x27; 2) := by
+      rw [← e.symm_apply_apply (Ideal.Quotient.mk _ (MvPowerSeries.X j)), hey, hs]
+      simp only [map_add, map_mul, hex, hs&#x27;]
+    rw [Ideal.Quotient.eq, Ideal.mem_span_singleton] at h1
+    obtain ⟨t, ht⟩ := h1
+    have h2 := congrArg (jet v) ht
+    obtain ⟨r, hr⟩ := hjet v
+    choose y&#x27; hy&#x27; hy0 using fun i =&gt; hl i v
+    simp only [map_sub, map_add, map_mul, jet_X, hr, hy&#x27;] at h2
+    have h3 : PowerSeries.X * (PowerSeries.C (v j)) = PowerSeries.X * (y&#x27; 0 * jet v (s&#x27; 0) +
+        y&#x27; 1 * jet v (s&#x27; 1) + y&#x27; 2 * jet v (s&#x27; 2) + PowerSeries.X * ((PowerSeries.C (eval (W *ᵥ v) Q)
+          + PowerSeries.X * PowerSeries.C (r * eval (W *ᵥ v) Q + eval (W *ᵥ v) c)) * jet v t)) := by
+      simp only [map_add, map_mul]
+      linear_combination h2
+    have h4 := congrArg PowerSeries.constantCoeff (mul_left_cancel₀ PowerSeries.X_ne_zero h3)
+    have h5 : ∀ i, PowerSeries.constantCoeff (y&#x27; i) = 0 := fun i =&gt; by
+      rw [hy0]; exact congrFun hΛv i
+    simpa [h5] using h4
+  refine ⟨Λ, W, MvPowerSeries.constantCoeff u, hΛ, hW, fun v =&gt; ?_⟩
+  obtain ⟨r, hr⟩ := hjet v
+  choose y&#x27; hy&#x27; hy0 using fun i =&gt; hl i v
+  have hy0&#x27; : ∀ i, PowerSeries.constantCoeff (y&#x27; i) = (Λ *ᵥ v) i := hy0
+  have h2 := congrArg (jet v) hu
+  simp only [map_add, map_mul, map_pow, hr, hy&#x27;] at h2
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have h3 : PowerSeries.X ^ 2 * (y&#x27; 0 * y&#x27; 1 + PowerSeries.X ^ m * y&#x27; 2 ^ (m + 2)) =
+      PowerSeries.X ^ 2 * ((PowerSeries.C (eval (W *ᵥ v) Q) + PowerSeries.X *
+        PowerSeries.C (r * eval (W *ᵥ v) Q + eval (W *ᵥ v) c)) * jet v u) := by
+    simp only [map_add, map_mul]
+    linear_combination h2
+  have h4 := mul_left_cancel₀ (pow_ne_zero 2 PowerSeries.X_ne_zero) h3
+  constructor
+  · have h5 := congrArg PowerSeries.constantCoeff h4
+    simp only [map_add, map_mul, map_pow, hy0&#x27;, constantCoeff_jet, PowerSeries.constantCoeff_C,
+      PowerSeries.constantCoeff_X, zero_mul, add_zero] at h5
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simp at h5 ⊢; linear_combination h5
+    · rw [zero_pow hm.ne&#x27;, zero_mul, add_zero] at h5
+      rw [ite_eq_right (by omega)]; linear_combination h5
+  · intro hm hQ0 hc0 h00 h01
+    obtain rfl : m = 1 := by omega
+    rw [hQ0, hc0] at h4
+    have hd : ∀ i, (Λ *ᵥ v) i = 0 → ∃ q, y&#x27; i = PowerSeries.X * q := fun i hi =&gt;
+      PowerSeries.X_dvd_iff.mpr (by rw [hy0&#x27;, hi])
+    obtain ⟨q0, hq0⟩ := hd 0 h00
+    obtain ⟨q1, hq1⟩ := hd 1 h01
+    have h5 : PowerSeries.X * (PowerSeries.X * (q0 * q1) + y&#x27; 2 ^ 3) = PowerSeries.X * 0 := by
+      rw [hq0, hq1] at h4
+      simp only [mul_zero, zero_add, map_zero, zero_mul] at h4 ⊢
+      linear_combination h4
+    have h6 := congrArg PowerSeries.constantCoeff (mul_left_cancel₀ PowerSeries.X_ne_zero h5)
+    simp only [map_add, map_mul, map_pow, hy0&#x27;, PowerSeries.constantCoeff_X, zero_mul, zero_add,
+      map_zero] at h6
+    exact pow_eq_zero_iff three_ne_zero |&gt;.mp h6</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:type_negative">Lemma 5.8</a> Negative criteria</h2>
+<section id="doc/CubicGIT.not_isTypeA_one"><h3>CubicGIT.not_isTypeA_one</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 301; no assumed axiom, only Lean's standard ones</p><pre>/-- If `Q` does not involve `Z`, the point is not of type `A₁`. -/
+theorem not_isTypeA_one [CharZero k] {f : CubicForm k} {M : Matrix (Fin 4) (Fin 4) k}
+    (hM : M.det ≠ 0) {Q c : MvPolynomial (Fin 3) k} (h : IsCone (subst M f.1) Q c)
+    {a : Fin 3 → k} (ha : a ≠ 0) (hQ : ∀ v, eval (v + a) Q = eval v Q) : ¬ IsTypeA 1 f (M 3)</pre><details><summary>Proof (27 lines)</summary><pre>:= by
+  intro hA
+  obtain ⟨Λ, W, u₀, hΛ, hW, H⟩ := exists_comparison le_rfl hM h hA
+  obtain ⟨b, hb⟩ := exists_preimage hW a
+  have key : ∀ z : Fin 3 → k, (z 0 + (Λ *ᵥ b) 0) * (z 1 + (Λ *ᵥ b) 1) + (z 2 + (Λ *ᵥ b) 2) ^ 2 =
+      z 0 * z 1 + z 2 ^ 2 := by
+    intro z
+    obtain ⟨v, hv⟩ := exists_preimage hΛ z
+    have h1 := (H (v + b)).1
+    have h2 := (H v).1
+    rw [Matrix.mulVec_add, Matrix.mulVec_add, hv, hb, hQ] at h1
+    rw [hv] at h2
+    simp only [ite_true, Pi.add_apply] at h1 h2
+    rw [h1, h2]
+  have k0 := key ![0, 0, 0]
+  have k1 := key ![1, 0, 0]
+  have k2 := key ![0, 1, 0]
+  have k3 := key ![0, 0, 1]
+  simp only [Matrix.cons_val] at k0 k1 k2 k3
+  have e1 : (Λ *ᵥ b) 1 = 0 := by linear_combination k1 - k0
+  have e0 : (Λ *ᵥ b) 0 = 0 := by linear_combination k2 - k0
+  have e2 : (Λ *ᵥ b) 2 = 0 := by
+    have : (2 : k) * (Λ *ᵥ b) 2 = 0 := by linear_combination k3 - k0
+    exact (mul_eq_zero.mp this).resolve_left two_ne_zero
+  have hb0 : b = 0 := Matrix.eq_zero_of_mulVec_eq_zero hΛ (by funext i; fin_cases i &lt;;&gt; assumption)
+  rw [hb0, Matrix.mulVec_zero] at hb
+  exact ha hb.symm</pre></details></section>
+<section id="doc/CubicGIT.not_isTypeA_of_rank_one"><h3>CubicGIT.not_isTypeA_of_rank_one</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 357; no assumed axiom, only Lean's standard ones</p><pre>/-- If `Q = aX²`, the point is not of type `A_n` for any `n ≥ 1`. -/
+theorem not_isTypeA_of_rank_one [CharZero k] {n : ℕ} (hn : 1 ≤ n) {f : CubicForm k}
+    {M : Matrix (Fin 4) (Fin 4) k} (hM : M.det ≠ 0) {a : k} {c : MvPolynomial (Fin 3) k}
+    (h : IsCone (subst M f.1) (C a * X 0 ^ 2) c) : ¬ IsTypeA n f (M 3)</pre><details><summary>Proof (29 lines)</summary><pre>:= by
+  rcases Nat.lt_or_ge n 2 with h1 | h2
+  · obtain rfl : n = 1 := by omega
+    exact not_isTypeA_one hM h (a := ![0, 0, 1]) (fun h0 =&gt; one_ne_zero (congrFun h0 2))
+      (fun v =&gt; by simp [Matrix.vecHead, Matrix.vecTail])
+  intro hA
+  obtain ⟨Λ, W, u₀, hΛ, hW, H⟩ := exists_comparison hn hM h hA
+  obtain ⟨b, hb⟩ := exists_preimage hW ![0, 1, 0]
+  obtain ⟨b&#x27;, hb&#x27;⟩ := exists_preimage hW ![0, 0, 1]
+  obtain ⟨p0, p1⟩ := vertex_of_translation h2 hΛ (fun v =&gt; (H v).1) (b := b)
+    (fun v =&gt; by rw [hb]; simp [Matrix.vecHead, Matrix.vecTail])
+  obtain ⟨q0, q1⟩ := vertex_of_translation h2 hΛ (fun v =&gt; (H v).1) (b := b&#x27;)
+    (fun v =&gt; by rw [hb&#x27;]; simp [Matrix.vecHead, Matrix.vecTail])
+  -- `Λ b` and `Λ b&#x27;` are proportional
+  have h3 : (Λ *ᵥ b&#x27;) 2 • b - (Λ *ᵥ b) 2 • b&#x27; = 0 := by
+    apply Matrix.eq_zero_of_mulVec_eq_zero hΛ
+    rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_smul]
+    funext i
+    fin_cases i
+    · simp [p0, q0]
+    · simp [p1, q1]
+    · simp [mul_comm]
+  have h4 := congrArg (W *ᵥ ·) h3
+  simp only [Matrix.mulVec_sub, Matrix.mulVec_smul, hb, hb&#x27;, Matrix.mulVec_zero] at h4
+  have h5 : (Λ *ᵥ b&#x27;) 2 = 0 := by simpa using congrFun h4 1
+  have hb0 : b&#x27; = 0 := Matrix.eq_zero_of_mulVec_eq_zero hΛ
+    (by funext i; fin_cases i &lt;;&gt; assumption)
+  rw [hb0, Matrix.mulVec_zero] at hb&#x27;
+  exact one_ne_zero (congrFun hb&#x27; 2).symm</pre></details></section>
+<section id="doc/CubicGIT.not_isTypeA_two"><h3>CubicGIT.not_isTypeA_two</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 390; no assumed axiom, only Lean's standard ones</p><pre>/-- If `Q = XY` and `c` has no `Z³` term, the point is not of type `A₂` (article, Cor. `A2`). -/
+theorem not_isTypeA_two {f : CubicForm k} {M : Matrix (Fin 4) (Fin 4) k} (hM : M.det ≠ 0)
+    {c : MvPolynomial (Fin 3) k} (h : IsCone (subst M f.1) (X 0 * X 1) c)
+    (hc : eval ![0, 0, 1] c = 0) : ¬ IsTypeA 2 f (M 3)</pre><details><summary>Proof (11 lines)</summary><pre>:= by
+  intro hA
+  obtain ⟨Λ, W, u₀, hΛ, hW, H⟩ := exists_comparison one_le_two hM h hA
+  obtain ⟨b, hb⟩ := exists_preimage hW ![0, 0, 1]
+  obtain ⟨p0, p1⟩ := vertex_of_translation le_rfl hΛ (fun v =&gt; (H v).1) (b := b)
+    (fun v =&gt; by rw [hb]; simp [Matrix.vecHead, Matrix.vecTail])
+  have p2 := (H b).2 rfl (by rw [hb]; simp) (by rw [hb]; exact hc) p0 p1
+  have hb0 : b = 0 := Matrix.eq_zero_of_mulVec_eq_zero hΛ
+    (by funext i; fin_cases i &lt;;&gt; assumption)
+  rw [hb0, Matrix.mulVec_zero] at hb
+  exact one_ne_zero (congrFun hb 2).symm</pre></details></section>
+<section id="doc/CubicGIT.not_isTypeA_of_rank_three"><h3>CubicGIT.not_isTypeA_of_rank_three</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 405; no assumed axiom, only Lean's standard ones</p><pre>/-- If `Q = XY + Z²`, the point is not of type `A_n` for `n ≥ 2`. -/
+theorem not_isTypeA_of_rank_three [CharZero k] {n : ℕ} (hn : 2 ≤ n) {f : CubicForm k}
+    {M : Matrix (Fin 4) (Fin 4) k} (hM : M.det ≠ 0) {c : MvPolynomial (Fin 3) k}
+    (h : IsCone (subst M f.1) (X 0 * X 1 + X 2 ^ 2) c) : ¬ IsTypeA n f (M 3)</pre><details><summary>Proof (39 lines)</summary><pre>:= by
+  intro hA
+  obtain ⟨Λ, W, u₀, hΛ, hW, H⟩ := exists_comparison (by omega) hM h hA
+  have hn1 : n ≠ 1 := by omega
+  have H&#x27; : ∀ v, (Λ *ᵥ v) 0 * (Λ *ᵥ v) 1 =
+      u₀ * ((W *ᵥ v) 0 * (W *ᵥ v) 1 + (W *ᵥ v) 2 ^ 2) := fun v =&gt; by
+    have := (H v).1
+    rw [ite_eq_right hn1, add_zero] at this
+    rw [this]; simp
+  have hu : u₀ ≠ 0 := by
+    rintro rfl
+    obtain ⟨v, hv⟩ := exists_preimage hΛ ![1, 1, 0]
+    have := H&#x27; v
+    rw [hv] at this; simp at this
+  obtain ⟨b, hb⟩ := exists_preimage hΛ ![0, 0, 1]
+  -- translation by `W b` preserves `XY + Z²`
+  have key : ∀ z : Fin 3 → k, (z 0 + (W *ᵥ b) 0) * (z 1 + (W *ᵥ b) 1) + (z 2 + (W *ᵥ b) 2) ^ 2 =
+      z 0 * z 1 + z 2 ^ 2 := by
+    intro z
+    obtain ⟨v, hv⟩ := exists_preimage hW z
+    have h1 := H&#x27; (v + b)
+    have h2 := H&#x27; v
+    rw [Matrix.mulVec_add, Matrix.mulVec_add, hv, hb] at h1
+    rw [hv] at h2
+    simp only [Pi.add_apply, Matrix.cons_val, add_zero] at h1
+    exact mul_left_cancel₀ hu (by rw [← h1, ← h2])
+  have k0 := key ![0, 0, 0]
+  have k1 := key ![1, 0, 0]
+  have k2 := key ![0, 1, 0]
+  have k3 := key ![0, 0, 1]
+  simp only [Matrix.cons_val] at k0 k1 k2 k3
+  have e1 : (W *ᵥ b) 1 = 0 := by linear_combination k1 - k0
+  have e0 : (W *ᵥ b) 0 = 0 := by linear_combination k2 - k0
+  have e2 : (W *ᵥ b) 2 = 0 := by
+    have : (2 : k) * (W *ᵥ b) 2 = 0 := by linear_combination k3 - k0
+    exact (mul_eq_zero.mp this).resolve_left two_ne_zero
+  have hb0 : b = 0 := Matrix.eq_zero_of_mulVec_eq_zero hW (by funext i; fin_cases i &lt;;&gt; assumption)
+  rw [hb0, Matrix.mulVec_zero] at hb
+  exact one_ne_zero (congrFun hb 2).symm</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#lem:A1_not_A2">Lemma 5.9</a> \(A_1\) and \(A_2\) exclude each other</h2>
+<section id="doc/CubicGIT.not_isTypeA_two_of_one"><h3>CubicGIT.not_isTypeA_two_of_one</h3><p>theorem in <code>GITCubicSurfaces/Singular/Negative.lean</code>, line 448; no assumed axiom, only Lean's standard ones</p><pre>/-- **`A₁` and `A₂` exclude each other** (blueprint M4.9). -/
+theorem not_isTypeA_two_of_one [IsAlgClosed k] [CharZero k] {f : CubicForm k} {p : Fin 4 → k}
+    (hs : SingularAt f p) (h1 : IsTypeA 1 f p) : ¬ IsTypeA 2 f p</pre><details><summary>Proof (6 lines)</summary><pre>:= by
+  obtain ⟨M, hM, rfl, Q, c, hc, rfl | rfl | ⟨a, rfl⟩⟩ := hs.exists_chart
+  · exact not_isTypeA_of_rank_three le_rfl hM hc
+  · exact absurd h1 (not_isTypeA_one hM hc (a := ![0, 0, 1])
+      (fun h0 =&gt; one_ne_zero (congrFun h0 2)) (fun v =&gt; by simp [Matrix.vecHead, Matrix.vecTail]))
+  · exact absurd h1 (not_isTypeA_of_rank_one le_rfl hM hc)</pre></details></section>
+<h2><a href="../../chap-theorem_A.html#thm:theorem_A">Theorem 5.10</a> Theorem A</h2>
+<section id="doc/CubicGIT.thmA"><h3>CubicGIT.thmA</h3><p>theorem in <code>GITCubicSurfaces/TheoremA.lean</code>, line 110; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Theorem A** (article Theorem `geometric`). -/
+theorem thmA [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    (Stable f ↔ ∀ p, SingularAt f p → IsTypeA 1 f p) ∧
+    (Semistable f ↔ ∀ p, SingularAt f p → IsTypeA 1 f p ∨ IsTypeA 2 f p)</pre><details><summary>Proof (2 lines)</summary><pre>:=
+  ⟨stable_iff_singular f hf, semistable_iff_singular f hf⟩</pre></details></section>
+<section id="doc/CubicGIT.stable_iff_singular"><h3>CubicGIT.stable_iff_singular</h3><p>theorem in <code>GITCubicSurfaces/TheoremA.lean</code>, line 76; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Theorem A**, first part: `f` is stable iff every singular point is of type `A₁`. -/
+theorem stable_iff_singular [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    Stable f ↔ ∀ p, SingularAt f p → IsTypeA 1 f p</pre><details><summary>Proof (12 lines)</summary><pre>:= by
+  constructor
+  · intro hs p hp
+    by_contra hA
+    obtain ⟨M, hM, rfl, Q, c, hc, hn⟩ := hp.exists_chart
+    rcases hn with rfl | hn
+    · exact hA (isTypeA_one hM hc)
+    · exact (not_stable_iff_N1 f hf).mpr ⟨M, hM, hc.suppIn_N1 hn⟩ hs
+  · intro H
+    by_contra hs
+    obtain ⟨p, hp, hA⟩ := exists_singular_of_N1 ((not_stable_iff_N1 f hf).mp hs)
+    exact hA (H p hp)</pre></details></section>
+<section id="doc/CubicGIT.semistable_iff_singular"><h3>CubicGIT.semistable_iff_singular</h3><p>theorem in <code>GITCubicSurfaces/TheoremA.lean</code>, line 91; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Theorem A**, second part: `f` is semistable iff every singular point is of type `A₁` or
+`A₂`. -/
+theorem semistable_iff_singular [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hf : f ≠ 0) :
+    Semistable f ↔ ∀ p, SingularAt f p → IsTypeA 1 f p ∨ IsTypeA 2 f p</pre><details><summary>Proof (15 lines)</summary><pre>:= by
+  constructor
+  · intro hs p hp
+    by_contra hA
+    obtain ⟨M, hM, rfl, Q, c, hc, hn⟩ := hp.exists_chart
+    rcases hn with rfl | rfl | ⟨a, rfl⟩
+    · exact hA (Or.inl (isTypeA_one hM hc))
+    · by_cases h0 : eval ![0, 0, 1] c = 0
+      · exact ((semistable_iff f hf).mp hs).2.2 ⟨M, hM, hc.suppIn_U3 h0⟩
+      · exact hA (Or.inr (isTypeA_two hM hc h0))
+    · exact ((semistable_iff f hf).mp hs).2.1 ⟨M, hM, hc.suppIn_U2⟩
+  · intro H
+    by_contra hs
+    obtain ⟨p, hp, hA⟩ := exists_singular_of_U3 ((not_semistable_iff_U3 f hf).mp hs)
+    exact hA (H p hp)</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#prop:degenerate">Proposition 6.1</a> Degeneration to \(f_0\)</h2>
+<section id="doc/CubicGIT.degenerate"><h3>CubicGIT.degenerate</h3><p>theorem in <code>GITCubicSurfaces/Degenerate.lean</code>, line 65; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- **Article Proposition `degenerate`.** The orbit closure of a strictly semistable form contains
+`f₀ = xyz + w³`. -/
+theorem degenerate [IsAlgClosed k] [CharZero k] (f : CubicForm k) (hs : Semistable f)
+    (hn : ¬ Stable f) : InOrbitClosure f (f₀ : CubicForm k)</pre><details><summary>Proof (80 lines)</summary><pre>:= by
+  obtain ⟨M, hM, c, hc, he⟩ := exists_normal_strict f hs hn
+  obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (eval ![0, 0, 1] c)⁻¹ three_pos
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [zero_pow three_ne_zero] at hr
+    exact inv_ne_zero he hr.symm
+  -- exchange `z` and `w`, and rescale
+  let P : Matrix (Fin 4) (Fin 4) k := !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 0, 1; 0, 0, r, 0]
+  have hP : P.det ≠ 0 := by
+    have : P.det = -r := by
+      simp [P, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+    rw [this]; exact neg_ne_zero.mpr hr0
+  have hX0 : subst P (X 0) = X 0 := by simp [subst_X, P, Fin.sum_univ_four]
+  have hX1 : subst P (X 1) = X 1 := by simp [subst_X, P, Fin.sum_univ_four]
+  have hX3 : subst P (X 3) = X 2 := by simp [subst_X, P, Fin.sum_univ_four]
+  let c&#x27; := subst P (rename Fin.castSucc c)
+  let h : CubicForm k := ⟨subst (P * M) f.1, subst_mem _ f.2⟩
+  have hh : h.1 = X 0 * X 1 * X 2 + c&#x27; := by
+    change subst (P * M) f.1 = _
+    rw [subst_mul, AlgHom.comp_apply, hc.eq, map_add, map_mul, map_mul, map_mul, rename_X, rename_X]
+    change subst P (X 3) * (subst P (X 0) * subst P (X 1)) + c&#x27; = _
+    rw [hX0, hX1, hX3]; ring
+  have horb : SameOrbit f h := sameOrbit_of_subst (P * M)
+    (by rw [Matrix.det_mul]; exact mul_ne_zero hP hM) 1 one_ne_zero (by rw [C_1, one_mul])
+  have hc&#x27;3 : c&#x27;.IsHomogeneous 3 := subst_mem P hc.homog
+  have hcoef : c&#x27;.coeff (Finsupp.single 3 3) = 1 := by
+    rw [← eval_single hc&#x27;3, eval_subst, Matrix.single_one_vecMul, eval_rename]
+    have : P.row 3 ∘ Fin.castSucc = r • ![0, 0, 1] := by
+      funext i; fin_cases i &lt;;&gt; simp [P]
+    rw [this, hc.hc.eval_smul, hr]
+    simp [he]
+  -- `c&#x27;` does not involve `z`
+  have hc&#x27;2 : Supp (fun m =&gt; m 2 = 0) c&#x27; := by
+    have e : c&#x27; = rename ![0, 1, 3] (lin3 (Matrix.diagonal ![1, 1, r]) c) := by
+      change ((subst P).comp (rename Fin.castSucc)) c = ((rename ![0, 1, 3]).comp
+        (lin3 (Matrix.diagonal ![1, 1, r]))) c
+      congr 1
+      apply MvPolynomial.algHom_ext
+      intro j
+      simp only [AlgHom.comp_apply, rename_X, subst_X, lin3_X, Fin.sum_univ_four,
+        Fin.sum_univ_three]
+      fin_cases j &lt;;&gt; simp [P, Matrix.diagonal]
+    intro m hm
+    rw [e] at hm
+    obtain ⟨u, rfl, -⟩ := coeff_rename_ne_zero _ _ _ hm
+    refine Finsupp.mapDomain_of_notMem_range _ _ ?_
+    rintro ⟨i, hi⟩
+    fin_cases i &lt;;&gt; simp at hi
+  have hlim : HasLimit (diagPS ![1, 1, -2, 0] (by decide)) h (f₀ : CubicForm k) := by
+    refine hasLimit_diag_of_add _ _ (R := c&#x27; - X 3 ^ 3) (by rw [hh]; simp only [f₀]; ring) ?_ ?_
+    · have hs0 : Supp (fun m : Fin 4 →₀ ℕ =&gt; (m 0 : ℤ) + m 1 - 2 * m 2 = 0) (f₀ : CubicForm k).1 := by
+        refine Supp.add ?_ ?_
+        · refine Supp.mul (Supp.mul (supp_X 0) (supp_X 1) (R := fun m =&gt;
+            m = Finsupp.single 0 1 + Finsupp.single 1 1) (by rintro _ _ rfl rfl; rfl)) (supp_X 2) ?_
+          rintro _ _ rfl rfl; simp
+        · intro m hm
+          classical
+          rw [coeff_X_pow] at hm
+          have : m = Finsupp.single 3 3 := by
+            by_contra hne; exact hm (ite_eq_right hne)
+          rw [this]; simp
+      intro m hm
+      have := hs0 m.1 hm
+      simp only [weight, Fin.sum_univ_four, Matrix.cons_val]; linarith
+    · intro m hm
+      have h1 : (c&#x27; - X 3 ^ 3).coeff m.1 = c&#x27;.coeff m.1 - (X 3 ^ 3 : MvPolynomial (Fin 4) k).coeff m.1 := by
+        simp
+      classical
+      rw [h1, coeff_X_pow] at hm
+      have hne : m.1 ≠ Finsupp.single 3 3 := by
+        intro e; rw [e, hcoef] at hm; simp at hm
+      rw [ite_eq_right hne, sub_zero] at hm
+      have h2 := hc&#x27;2 m.1 hm
+      have h3 := mon3_sum m
+      have h4 : m.1 3 ≠ 3 := fun h0 =&gt; hne (eq_single_of_fin4 fun j =&gt; by
+        fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+      simp only [weight, Fin.sum_univ_four, Matrix.cons_val, h2]
+      push_cast; omega
+  exact (inOrbitClosure_of_hasLimit hlim).of_sameOrbit horb.symm</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#lem:f0_singular">Lemma 6.2</a> Singular points of \(f_0\)</h2>
+<section id="doc/CubicGIT.thmB_f₀_sing"><h3>CubicGIT.thmB_f₀_sing</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 74; no assumed axiom, only Lean's standard ones</p><pre>/-- `f₀` has exactly the three singular points `e₁, e₂, e₃`, all of type `A₂`. -/
+theorem thmB_f₀_sing [IsAlgClosed k] [CharZero k] :
+    (∀ p : Fin 4 → k, SingularAt (f₀ : CubicForm k) p ↔
+      ∃ (i : Fin 3) (c : k), c ≠ 0 ∧ p = c • Pi.single i.castSucc 1) ∧
+    ∀ p : Fin 4 → k, SingularAt (f₀ : CubicForm k) p → IsTypeA 2 (f₀ : CubicForm k) p</pre><details><summary>Proof (5 lines)</summary><pre>:= by
+  refine ⟨f₀_singular_iff, fun p hp =&gt; ?_⟩
+  obtain ⟨i, c, hc, rfl⟩ := (f₀_singular_iff p).mp hp
+  obtain ⟨M, hM, h3, hcone⟩ := f₀_chart i hc
+  rw [← h3]; exact isTypeA_two hM hcone (by simp)</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#lem:f0_strict">Lemma 6.3</a> \(f_0\) is strictly semistable</h2>
+<section id="doc/CubicGIT.f₀_semistable"><h3>CubicGIT.f₀_semistable</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 91; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>theorem f₀_semistable [IsAlgClosed k] [CharZero k] : Semistable (f₀ : CubicForm k)</pre><details><summary>Proof (2 lines)</summary><pre>:=
+  (semistable_iff_singular f₀ f₀_ne_zero).mpr fun p hp =&gt; Or.inr (thmB_f₀_sing.2 p hp)</pre></details></section>
+<section id="doc/CubicGIT.f₀_not_stable"><h3>CubicGIT.f₀_not_stable</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 94; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>theorem f₀_not_stable [IsAlgClosed k] [CharZero k] : ¬ Stable (f₀ : CubicForm k)</pre><details><summary>Proof (6 lines)</summary><pre>:= by
+  intro hs
+  have hp : SingularAt (f₀ : CubicForm k) ((1 : k) • Pi.single (Fin.castSucc 0) 1) :=
+    (f₀_singular_iff _).mpr ⟨0, 1, one_ne_zero, rfl⟩
+  exact not_isTypeA_two_of_one hp ((stable_iff_singular f₀ f₀_ne_zero).mp hs _ hp)
+    (thmB_f₀_sing.2 _ hp)</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#lem:closed_orbit">Lemma 6.4</a> A criterion for a closed orbit</h2>
+<section id="doc/CubicGIT.closedOrbit_of_degenerate"><h3>CubicGIT.closedOrbit_of_degenerate</h3><p>theorem in <code>GITCubicSurfaces/ClosedOrbit.lean</code>, line 18; assumed axioms used: <span class="ax">quotient theorem</span></p><pre>/-- **Borel is not needed.** If every strictly semistable form degenerates to `f₀` (article Prop.
+`degenerate`) then the orbit of `f₀` is closed, using only the quotient theorem. -/
+theorem closedOrbit_of_degenerate [IsAlgClosed k] [CharZero k] (f₀ : CubicForm k)
+    (hss : Semistable f₀) (hns : ¬ Stable f₀)
+    (hdeg : ∀ f : CubicForm k, Semistable f → ¬ Stable f → InOrbitClosure f f₀) :
+    ClosedOrbit f₀</pre><details><summary>Proof (5 lines)</summary><pre>:= by
+  obtain ⟨hclosed, hsat⟩ := mumford_quotient k
+  obtain ⟨q, ⟨hq, hqc⟩, he⟩ := hclosed f₀ hss
+  have hqs : ¬ Stable q := fun h =&gt; hns (hsat q f₀ h hss fun d P h1 h2 =&gt; (he d P h1 h2).symm)
+  exact hqc.of_sameOrbit (hqc f₀ hss (hdeg q hq hqs))</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#thm:theorem_B">Theorem 6.5</a> Theorem B, the polystable orbit</h2>
+<section id="doc/CubicGIT.thmB_orbit"><h3>CubicGIT.thmB_orbit</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 104; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>/-- **Theorem B, orbit form** (article Theorem `polystable`). -/
+theorem thmB_orbit [IsAlgClosed k] [CharZero k] :
+    Polystable (f₀ : CubicForm k) ∧ ¬ Stable (f₀ : CubicForm k) ∧
+    ∀ f : CubicForm k, Polystable f → ¬ Stable f → SameOrbit f₀ f</pre><details><summary>Proof (3 lines)</summary><pre>:=
+  ⟨⟨f₀_semistable, f₀_closedOrbit⟩, f₀_not_stable, fun f hf hn =&gt;
+    (hf.2 f₀ f₀_semistable (degenerate f hf.1 hn)).symm⟩</pre></details></section>
+<section id="doc/CubicGIT.f₀_closedOrbit"><h3>CubicGIT.f₀_closedOrbit</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 101; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>theorem f₀_closedOrbit [IsAlgClosed k] [CharZero k] : ClosedOrbit (f₀ : CubicForm k)</pre><details><summary>Proof (2 lines)</summary><pre>:=
+  closedOrbit_of_degenerate f₀ f₀_semistable f₀_not_stable degenerate</pre></details></section>
+<h2><a href="../../chap-theorem_B.html#cor:boundary">Corollary 6.6</a> Theorem B, the boundary and its fibre</h2>
+<section id="doc/CubicGIT.thmB_boundary"><h3>CubicGIT.thmB_boundary</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 134; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>/-- **Theorem B, boundary** (article Corollary `boundary`). -/
+theorem thmB_boundary [IsAlgClosed k] [CharZero k] (h₀ : Semistable (f₀ : CubicForm k)) :
+    {q : Mbar k | ∀ f, Quotient.mk (gitSetoid k) f = q → ¬ Stable f.1} =
+      {Quotient.mk (gitSetoid k) ⟨f₀, h₀⟩} ∧
+    ∀ f : CubicForm k, ∀ hf : Semistable f,
+      (Quotient.mk (gitSetoid k) ⟨f, hf⟩ = Quotient.mk (gitSetoid k) ⟨f₀, h₀⟩ ↔
+        ∃ p, SingularAt f p ∧ IsTypeA 2 f p)</pre><details><summary>Proof (12 lines)</summary><pre>:= by
+  constructor
+  · ext q
+    simp only [Set.mem_ofPred_eq]
+    constructor
+    · intro H
+      obtain ⟨⟨f, hf⟩, rfl⟩ := Quotient.exists_rep q
+      exact (mk_eq_iff hf h₀).mpr ((gitEquiv_f₀_iff hf).mpr (H ⟨f, hf⟩ rfl))
+    · rintro rfl ⟨f, hf⟩ h
+      exact (gitEquiv_f₀_iff hf).mp ((mk_eq_iff hf h₀).mp h)
+  · intro f hf
+    rw [mk_eq_iff, gitEquiv_f₀_iff hf, not_stable_iff_A2 hf]</pre></details></section>
+<section id="doc/CubicGIT.thmB_fibre"><h3>CubicGIT.thmB_fibre</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 153; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>/-- **Theorem B, the fibre over the boundary point.** -/
+theorem thmB_fibre [IsAlgClosed k] [CharZero k] (h₀ : Semistable (f₀ : CubicForm k))
+    (f : CubicForm k) (hf : f ≠ 0) :
+    (∃ hs : Semistable f, Quotient.mk (gitSetoid k) ⟨f, hs⟩ = Quotient.mk (gitSetoid k) ⟨f₀, h₀⟩) ↔
+      (∀ p, SingularAt f p → IsTypeA 1 f p ∨ IsTypeA 2 f p) ∧
+        ∃ p, SingularAt f p ∧ IsTypeA 2 f p</pre><details><summary>Proof (7 lines)</summary><pre>:= by
+  rw [← semistable_iff_singular f hf]
+  constructor
+  · rintro ⟨hs, h⟩
+    exact ⟨hs, ((thmB_boundary h₀).2 f hs).mp h⟩
+  · rintro ⟨hs, h⟩
+    exact ⟨hs, ((thmB_boundary h₀).2 f hs).mpr h⟩</pre></details></section>
+<section id="doc/CubicGIT.gitEquiv_f₀_iff"><h3>CubicGIT.gitEquiv_f₀_iff</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 111; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>/-- A semistable form lies over the image of `f₀` iff it is not stable. -/
+lemma gitEquiv_f₀_iff [IsAlgClosed k] [CharZero k] {f : CubicForm k} (hf : Semistable f) :
+    GITEquiv f f₀ ↔ ¬ Stable f</pre><details><summary>Proof (3 lines)</summary><pre>:=
+  ⟨fun h hs =&gt; f₀_not_stable ((mumford_quotient k).2 f f₀ hs f₀_semistable h),
+    fun hn =&gt; GITEquiv.of_inOrbitClosure f₀_semistable (degenerate f hf hn)⟩</pre></details></section>
+<section id="doc/CubicGIT.not_stable_iff_A2"><h3>CubicGIT.not_stable_iff_A2</h3><p>theorem in <code>GITCubicSurfaces/TheoremB.lean</code>, line 117; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- A semistable form is not stable iff it has a singular point of type `A₂`. -/
+lemma not_stable_iff_A2 [IsAlgClosed k] [CharZero k] {f : CubicForm k} (hf : Semistable f) :
+    ¬ Stable f ↔ ∃ p, SingularAt f p ∧ IsTypeA 2 f p</pre><details><summary>Proof (10 lines)</summary><pre>:= by
+  have h0 : f ≠ 0 := by rintro rfl; exact not_semistable_zero hf
+  rw [stable_iff_singular f h0]
+  constructor
+  · intro h
+    push Not at h
+    obtain ⟨p, hp, h1⟩ := h
+    exact ⟨p, hp, ((semistable_iff_singular f h0).mp hf p hp).resolve_left h1⟩
+  · rintro ⟨p, hp, h2⟩ h
+    exact not_isTypeA_two_of_one hp (h p hp) h2</pre></details></section>
+<h2><a href="../../chap-slice.html#lem:equivariant">Lemma 7.1</a> The slice is equivariant</h2>
+<section id="doc/CubicGIT.slice_equivariant"><h3>CubicGIT.slice_equivariant</h3><p>theorem in <code>GITCubicSurfaces/Slice/Stabilizer.lean</code>, line 55; no assumed axiom, only Lean's standard ones</p><pre>/-- `s ↦ F_s` is `H`-equivariant. -/
+theorem slice_equivariant (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k) (ha : ∏ i, a i = 1)
+    (s : Fin 3 ⊕ Fin 3 → k) :
+    subst (hMat σ a) (sliceForm (fun i =&gt; s (.inl i)) (fun i =&gt; s (.inr i))).1 =
+      (sliceForm (fun i =&gt; sliceAct σ a s (.inl i)) (fun i =&gt; sliceAct σ a s (.inr i))).1</pre><details><summary>Proof (10 lines)</summary><pre>:= by
+  have e3 : (X 0 * X 1 * X 2 : MvPolynomial (Fin 4) k) = ∏ j : Fin 3, X (Fin.castSucc j) := by
+    rw [Fin.prod_univ_three, show Fin.castSucc (0 : Fin 3) = 0 from rfl,
+      show Fin.castSucc (1 : Fin 3) = 1 from rfl, show Fin.castSucc (2 : Fin 3) = 2 from rfl]
+  have h1 := subst_hMat_last σ a
+  have h2 := subst_hMat_cast σ a
+  generalize subst (hMat σ a) = φ at h1 h2 ⊢
+  have := aux φ σ a (fun i =&gt; s (.inl i)) (fun i =&gt; s (.inr i)) ha h1 h2
+  rw [← e3] at this
+  exact this</pre></details></section>
+<h2><a href="../../chap-slice.html#lem:stabilizer">Lemma 7.2</a> The stabilizer of \(f_0\)</h2>
+<section id="doc/CubicGIT.thmC_stab"><h3>CubicGIT.thmC_stab</h3><p>theorem in <code>GITCubicSurfaces/Slice/Stabilizer.lean</code>, line 121; no assumed axiom, only Lean's standard ones</p><pre>/-- Lemma `stab`: the stabilizer of `[f₀]` in `PGL₄` is `T ⋊ S₃`. -/
+theorem thmC_stab [IsAlgClosed k] [CharZero k] (g : Matrix (Fin 4) (Fin 4) k) (hg : IsUnit g.det) :
+    (∃ c : k, c ≠ 0 ∧ subst g (f₀ : CubicForm k).1 = C c * (f₀ : CubicForm k).1) ↔
+      ∃ (d : k) (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k), d ≠ 0 ∧ ∏ i, a i = 1 ∧
+        g = d • hMat σ a</pre><details><summary>Proof (99 lines)</summary><pre>:= by
+  constructor
+  · rintro ⟨c, hc, h⟩
+    have hdet : g.det ≠ 0 := hg.ne_zero
+    -- the rows of `g` are singular points
+    have hrow : ∀ i : Fin 3, ∃ (j : Fin 3) (r : k), r ≠ 0 ∧ g i.castSucc = r • Pi.single j.castSucc 1 := by
+      intro i
+      have h1 : SingularAt (⟨subst g (f₀ : CubicForm k).1, subst_mem g f₀.2⟩ : CubicForm k)
+          (Pi.single i.castSucc 1) := by
+        obtain ⟨h0, h1, h2⟩ := (f₀_singular_iff (k := k) (Pi.single i.castSucc 1)).mpr
+          ⟨i, 1, one_ne_zero, (one_smul _ _).symm⟩
+        refine ⟨h0, ?_, fun j =&gt; ?_⟩
+        · change eval _ (subst g (f₀ : CubicForm k).1) = 0
+          rw [h, map_mul, h1, mul_zero]
+        · change eval _ (pderiv j (subst g (f₀ : CubicForm k).1)) = 0
+          rw [h, pderiv_C_mul, map_mul, h2, mul_zero]
+      have h2 := singularAt_of_subst (f := f₀) hdet rfl h1
+      rw [Matrix.single_one_vecMul] at h2
+      exact (f₀_singular_iff _).mp h2
+    choose τ r hr hτ using hrow
+    have hinj : Function.Injective τ := by
+      intro i j hij
+      by_contra hne
+      apply hdet
+      refine Matrix.exists_vecMul_eq_zero_iff.mp ⟨r j • Pi.single i.castSucc 1 - r i • Pi.single j.castSucc 1, ?_, ?_⟩
+      · intro h0
+        have := congrFun h0 i.castSucc
+        simp [hne, hr j] at this
+      · rw [Matrix.sub_vecMul, Matrix.smul_vecMul, Matrix.smul_vecMul, Matrix.single_one_vecMul,
+          Matrix.single_one_vecMul]
+        change r j • g i.castSucc - r i • g j.castSucc = 0
+        rw [hτ, hτ, hij, smul_smul, smul_smul, mul_comm, sub_self]
+    let τ&#x27; : Equiv.Perm (Fin 3) := Equiv.ofBijective τ (Finite.injective_iff_bijective.mp hinj)
+    let σ := τ&#x27;.symm
+    have hστ : ∀ i j, i = σ j ↔ τ i = j := fun i j =&gt; (Equiv.eq_symm_apply τ&#x27;).trans Iff.rfl
+    have g3 : ∀ i : Fin 3, g i.castSucc 3 = 0 := fun i =&gt; by
+      have h0 : (Pi.single (τ i).castSucc 1 : Fin 4 → k) 3 = 0 :=
+        Pi.single_eq_of_ne (Fin.castSucc_lt_last _).ne&#x27; _
+      rw [hτ, Pi.smul_apply, h0, smul_zero]
+    have gc : ∀ i j : Fin 3, g i.castSucc j.castSucc = if i = σ j then r (σ j) else 0 := fun i j =&gt; by
+      by_cases hij : i = σ j
+      · rw [ite_eq_left hij, hτ, (hστ i j).mp hij, ← hij]; simp
+      · have : j ≠ τ i := fun e =&gt; hij ((hστ i j).mpr e.symm)
+        rw [ite_eq_right hij, hτ, Pi.smul_apply, Pi.single_eq_of_ne
+          (fun e =&gt; this (Fin.castSucc_injective 3 e)), smul_zero]
+    have key := stab_identity (a := fun j =&gt; r (σ j)) (α := fun j =&gt; g 3 j.castSucc) (c := c)
+      (d := g 3 3) hc (fun q t =&gt; by
+        have h1 := congrArg (eval (Fin.snoc (fun i =&gt; q (τ i)) t : Fin 4 → k)) h
+        rw [eval_subst, map_mul, eval_C] at h1
+        have hv3 : ((Fin.snoc (fun i =&gt; q (τ i)) t : Fin 4 → k) ᵥ* g) 3 = g 3 3 * t := by
+          simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_castSucc, Fin.snoc_castSucc, g3,
+            mul_zero, Finset.sum_const_zero, zero_add]
+          change (Fin.snoc (fun i =&gt; q (τ i)) t : Fin 4 → k) (Fin.last 3) * g 3 3 = _
+          rw [Fin.snoc_last, mul_comm]
+        have hvj : ∀ j : Fin 3, ((Fin.snoc (fun i =&gt; q (τ i)) t : Fin 4 → k) ᵥ* g) j.castSucc =
+            r (σ j) * q j + g 3 j.castSucc * t := fun j =&gt; by
+          simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_castSucc (n := 3), Fin.snoc_castSucc,
+            Fin.snoc_last, gc, mul_ite, mul_zero, Finset.sum_ite_eq&#x27;, Finset.mem_univ, ite_true]
+          rw [(hστ (σ j) j).mp rfl]
+          change _ + t * g 3 j.castSucc = _
+          ring
+        have w0 := hvj 0
+        have w1 := hvj 1
+        have w2 := hvj 2
+        have hp : ∏ i, q (τ i) = q 0 * q 1 * q 2 := by
+          rw [← Fin.prod_univ_three]; exact Equiv.prod_comp τ&#x27; q
+        rw [Fin.prod_univ_three] at hp
+        have e : ∀ x : Fin 4 → k, eval x (f₀ : CubicForm k).1 = x (Fin.castSucc 0) *
+            x (Fin.castSucc 1) * x (Fin.castSucc 2) + x 3 ^ 3 := fun x =&gt; by simp [f₀]
+        rw [e, e, w0, w1, w2, hv3] at h1
+        rw [h1, Fin.snoc_castSucc, Fin.snoc_castSucc, Fin.snoc_castSucc, ← hp]
+        change _ = c * (_ + t ^ 3)
+        rfl)
+    obtain ⟨hα, hprod, hd⟩ := key
+    have hd0 : g 3 3 ≠ 0 := fun e =&gt; hc (by rw [← hd, e]; ring)
+    refine ⟨g 3 3, σ, fun j =&gt; r (σ j) / g 3 3, hd0, ?_, ?_⟩
+    · rw [Fin.prod_univ_three]
+      field_simp
+      rw [hprod, hd]
+    · ext i j
+      rw [Matrix.smul_apply, smul_eq_mul]
+      refine Fin.lastCases ?_ (fun j =&gt; ?_) j
+      · change g i 3 = _ * hMat _ _ i 3
+        rw [hMat_last]
+        refine Fin.lastCases ?_ (fun i =&gt; ?_) i
+        · change g 3 3 = _ * (if (3 : Fin 4) = 3 then 1 else 0); simp
+        · have h0 : (if i.castSucc = (3 : Fin 4) then (1 : k) else 0) = 0 :=
+            ite_eq_right (Fin.castSucc_lt_last i).ne
+          rw [g3, h0, mul_zero]
+      · rw [hMat_cast]
+        refine Fin.lastCases ?_ (fun i =&gt; ?_) i
+        · rw [ite_eq_right (Fin.castSucc_lt_last _).ne&#x27;, mul_zero]
+          exact congrFun hα j
+        · rw [gc]
+          by_cases hij : i = σ j
+          · rw [ite_eq_left hij, ite_eq_left (congrArg _ hij)]; field_simp
+          · rw [ite_eq_right hij, ite_eq_right (fun e =&gt; hij (Fin.castSucc_injective 3 e)), mul_zero]
+  · rintro ⟨d, σ, a, hd, ha, rfl⟩
+    exact ⟨d ^ 3, pow_ne_zero 3 hd, by rw [subst_smul_homog f₀.2, subst_hMat_f₀ σ a ha]⟩</pre></details></section>
+<h2><a href="../../chap-slice.html#lem:normal_space">Lemma 7.3</a> The normal space</h2>
+<section id="doc/CubicGIT.thmC_normal"><h3>CubicGIT.thmC_normal</h3><p>theorem in <code>GITCubicSurfaces/Slice/Normal.lean</code>, line 50; no assumed axiom, only Lean's standard ones</p><pre>/-- Lemma `normal`: `V = gl₄·f₀ ⊕ W`. -/
+theorem thmC_normal [CharZero k] :
+    let T := Submodule.span k (Set.range fun ij : Fin 4 × Fin 4 =&gt;
+      (X ij.1 * pderiv ij.2 (f₀ : CubicForm k).1 : MvPolynomial (Fin 4) k))
+    let W := Submodule.span k (Set.range fun s : Fin 3 ⊕ Fin 3 =&gt; (Sum.elim
+      (fun i =&gt; X i.castSucc ^ 3) (fun i =&gt; X i.castSucc ^ 2 * X 3) s : MvPolynomial (Fin 4) k))
+    Disjoint T W ∧ T ⊔ W = homogeneousSubmodule (Fin 4) k 3</pre><details><summary>Proof (103 lines)</summary><pre>:= by
+  intro T W
+  obtain ⟨d0, d1, d2, d3⟩ := pderiv_f₀ (k := k)
+  have mX : ∀ i : Fin 4, (X i : MvPolynomial (Fin 4) k) = monomial (Finsupp.single i 1) 1 :=
+    fun i =&gt; rfl
+  have h3 : (3 : MvPolynomial (Fin 4) k) = C 3 := (map_ofNat C 3).symm
+  have hT : T ≤ suppSubmodule TMon := by
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨⟨i, j⟩, rfl⟩
+    change Supp TMon (X i * pderiv j (f₀ : CubicForm k).1)
+    fin_cases j
+    · change Supp TMon (X i * pderiv 0 (f₀ : CubicForm k).1)
+      rw [d0]; simp only [mX, monomial_mul_monomial]; exact supp_monomial _ (by simp [TMon])
+    · change Supp TMon (X i * pderiv 1 (f₀ : CubicForm k).1)
+      rw [d1]; simp only [mX, monomial_mul_monomial]; exact supp_monomial _ (by simp [TMon])
+    · change Supp TMon (X i * pderiv 2 (f₀ : CubicForm k).1)
+      rw [d2]; simp only [mX, monomial_mul_monomial]; exact supp_monomial _ (by simp [TMon])
+    · change Supp TMon (X i * pderiv 3 (f₀ : CubicForm k).1)
+      rw [d3, h3]; simp only [mX, monomial_pow, C_mul_monomial, monomial_mul_monomial]
+      exact supp_monomial _ (by simp [TMon])
+  have hW : W ≤ suppSubmodule (fun m =&gt; ¬ TMon m) := by
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨i | i, rfl⟩
+    · simp only [Sum.elim_inl, mX, monomial_pow]
+      refine supp_monomial _ ?_
+      fin_cases i &lt;;&gt; simp [TMon]
+    · simp only [Sum.elim_inr, mX, monomial_pow, monomial_mul_monomial]
+      refine supp_monomial _ ?_
+      fin_cases i &lt;;&gt; simp [TMon]
+  refine ⟨Submodule.disjoint_def.mpr fun p h1 h2 =&gt; ?_, le_antisymm (sup_le ?_ ?_) fun p hp =&gt; ?_⟩
+  · ext m
+    by_contra hm
+    exact hW h2 m hm (hT h1 m hm)
+  · refine Submodule.span_le.mpr ?_
+    rintro _ ⟨⟨i, j⟩, rfl⟩
+    exact (isHomogeneous_X k i).mul ((f₀ : CubicForm k).2.pderiv (i := j))
+  · refine Submodule.span_le.mpr ?_
+    rintro _ ⟨i | i, rfl⟩
+    · simpa using (isHomogeneous_X k i.castSucc).pow 3
+    · simpa using ((isHomogeneous_X k i.castSucc).pow 2).mul (isHomogeneous_X k (3 : Fin 4))
+  · rw [p.as_sum]
+    refine Submodule.sum_mem _ fun m hm =&gt; ?_
+    have hdeg := supp_homog hp m (mem_support_iff.mp hm)
+    simp only at hdeg
+    have hc : monomial m (p.coeff m) = p.coeff m • (monomial m 1 : MvPolynomial (Fin 4) k) := by
+      rw [smul_monomial, smul_eq_mul, mul_one]
+    rw [hc]
+    refine Submodule.smul_mem _ _ ?_
+    have tm : ∀ i j, X i * pderiv j (f₀ : CubicForm k).1 ∈ T ⊔ W := fun i j =&gt;
+      Submodule.mem_sup_left (Submodule.subset_span ⟨(i, j), rfl⟩)
+    -- a monomial `e + e_i`
+    have split : ∀ e : Fin 4 →₀ ℕ, e ≤ m → e 0 + e 1 + e 2 + e 3 = 2 →
+        ∃ i, (monomial m 1 : MvPolynomial (Fin 4) k) = X i * monomial e 1 := by
+      intro e he hs
+      have h0 := he 0; have h1 := he 1; have h2 := he 2; have h3 := he 3
+      obtain ⟨i, hi⟩ := exists_single_of_degree_one (m := m - e) (by
+        simp only [Finsupp.tsub_apply]; omega)
+      refine ⟨i, ?_⟩
+      rw [mX, monomial_mul_monomial, ← hi, tsub_add_cancel_of_le he, one_mul]
+    by_cases hTm : TMon m
+    · rcases hTm with h | h | h | h
+      · obtain ⟨i, hi⟩ := split (Finsupp.single 1 1 + Finsupp.single 2 1)
+          (fun j =&gt; by fin_cases j &lt;;&gt; simp &lt;;&gt; omega) (by simp)
+        rw [hi]; have := tm i 0; rw [d0] at this; simpa [mX, monomial_mul_monomial] using this
+      · obtain ⟨i, hi⟩ := split (Finsupp.single 0 1 + Finsupp.single 2 1)
+          (fun j =&gt; by fin_cases j &lt;;&gt; simp &lt;;&gt; omega) (by simp)
+        rw [hi]; have := tm i 1; rw [d1] at this; simpa [mX, monomial_mul_monomial] using this
+      · obtain ⟨i, hi⟩ := split (Finsupp.single 0 1 + Finsupp.single 1 1)
+          (fun j =&gt; by fin_cases j &lt;;&gt; simp &lt;;&gt; omega) (by simp)
+        rw [hi]; have := tm i 2; rw [d2] at this; simpa [mX, monomial_mul_monomial] using this
+      · obtain ⟨i, hi⟩ := split (Finsupp.single 3 2)
+          (fun j =&gt; by fin_cases j &lt;;&gt; simp &lt;;&gt; omega) (by simp)
+        rw [hi]; have := Submodule.smul_mem _ (3 : k)⁻¹ (tm i 3); rw [d3] at this
+        have e : (3 : k)⁻¹ • (X i * (3 * X 3 ^ 2) : MvPolynomial (Fin 4) k) =
+            X i * monomial (Finsupp.single 3 2) 1 := by
+          rw [← X_pow_eq_monomial, smul_eq_C_mul, h3]
+          have : (C (3 : k)⁻¹ : MvPolynomial (Fin 4) k) * C 3 = 1 := by
+            rw [← C_mul, inv_mul_cancel₀ three_ne_zero, C_1]
+          linear_combination (X i * X 3 ^ 2) * this
+        rwa [e] at this
+    · -- one of the six monomials of `W`
+      have wl : ∀ i : Fin 3, m = Finsupp.single i.castSucc 3 →
+          (monomial m 1 : MvPolynomial (Fin 4) k) ∈ T ⊔ W := fun i hi =&gt;
+        Submodule.mem_sup_right (Submodule.subset_span ⟨.inl i, by
+          rw [hi, ← X_pow_eq_monomial]; rfl⟩)
+      have wr : ∀ i : Fin 3, m = Finsupp.single i.castSucc 2 + Finsupp.single 3 1 →
+          (monomial m 1 : MvPolynomial (Fin 4) k) ∈ T ⊔ W := fun i hi =&gt;
+        Submodule.mem_sup_right (Submodule.subset_span ⟨.inr i, by
+          rw [hi]; simp only [Sum.elim_inr, mX, monomial_pow, monomial_mul_monomial]; simp⟩)
+      unfold TMon at hTm
+      push Not at hTm
+      obtain ⟨n1, n2, n3, n4⟩ := hTm
+      by_cases z3 : m 3 = 0
+      · by_cases z0 : m 0 = 3
+        · exact wl 0 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+        · by_cases z1 : m 1 = 3
+          · exact wl 1 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+          · exact wl 2 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+      · by_cases z0 : m 0 = 2
+        · exact wr 0 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+        · by_cases z1 : m 1 = 2
+          · exact wr 1 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)
+          · exact wr 2 (by ext j; fin_cases j &lt;;&gt; simp &lt;;&gt; omega)</pre></details></section>
+<h2><a href="../../chap-slice.html#prop:slice_orbits">Proposition 7.4</a> Orbits of \(H\) on \(W\)</h2>
+<section id="doc/CubicGIT.thmC_slicestab"><h3>CubicGIT.thmC_slicestab</h3><p>theorem in <code>GITCubicSurfaces/Slice/Orbits.lean</code>, line 194; no assumed axiom, only Lean's standard ones</p><pre>/-- Prop. `slicestab` (a), (b). -/
+theorem thmC_slicestab [IsAlgClosed k] [CharZero k] (s : Fin 3 ⊕ Fin 3 → k) :
+    ((∀ i, (s (.inl i), s (.inr i)) ≠ (0, 0)) →
+      (∀ s&#x27;, (∀ P : MvPolynomial (Fin 3 ⊕ Fin 3) k,
+          (∀ σ a, ∏ i, a i = 1 → eval (sliceAct σ a s) P = 0) → eval s&#x27; P = 0) →
+        ∃ σ a, ∏ i, a i = 1 ∧ s&#x27; = sliceAct σ a s) ∧
+      {h : Equiv.Perm (Fin 3) × (Fin 3 → k) | ∏ i, h.2 i = 1 ∧ sliceAct h.1 h.2 s = s}.Finite) ∧
+    ((∃ i, (s (.inl i), s (.inr i)) = (0, 0)) →
+      ∀ P : MvPolynomial (Fin 3 ⊕ Fin 3) k,
+        (∀ σ a, ∏ i, a i = 1 → eval (sliceAct σ a s) P = 0) → eval 0 P = 0)</pre><details><summary>Proof (77 lines)</summary><pre>:= by
+  classical
+  refine ⟨fun hs =&gt; ⟨fun s&#x27; H =&gt; ?_, ?_⟩, ?_⟩
+  · -- one of the six torus orbits
+    obtain ⟨σ, hσ⟩ : ∃ σ : Equiv.Perm (Fin 3), ∀ P : MvPolynomial (Fin 3 ⊕ Fin 3) k,
+        (∀ b : Fin 3 → k, ∏ i, b i = 1 → eval (tact b (pact σ s)) P = 0) → eval s&#x27; P = 0 := by
+      by_contra hcon
+      push Not at hcon
+      choose P hP hP&#x27; using hcon
+      refine Finset.prod_ne_zero_iff.mpr (fun σ (_ : σ ∈ Finset.univ) =&gt; hP&#x27; σ) ?_
+      rw [← map_prod]
+      refine H _ fun σ a ha =&gt; ?_
+      rw [map_prod]
+      refine Finset.prod_eq_zero (Finset.mem_univ σ) ?_
+      rw [sliceAct_eq]
+      exact hP σ _ (by rw [prod_comp_symm, ha])
+    obtain ⟨b, hb, hb&#x27;⟩ := torus_closed (r := pact σ s) (fun i =&gt; hs (σ.symm i)) hσ
+    refine ⟨σ, b ∘ σ, by rw [← hb]; exact Equiv.prod_comp σ b, ?_⟩
+    rw [hb&#x27;, sliceAct_eq]
+    congr 1
+    funext i; simp
+  · let S : Equiv.Perm (Fin 3) → Fin 3 → Set k := fun σ j =&gt;
+      {x | x ^ 3 * s (.inl j) = s (.inl (σ j)) ∧ x ^ 2 * s (.inr j) = s (.inr (σ j))}
+    have hS : ∀ σ j, (S σ j).Finite := by
+      intro σ j
+      by_cases hu : s (.inl j) = 0
+      · have hv : s (.inr j) ≠ 0 := fun hv =&gt; hs j (Prod.ext hu hv)
+        exact (finite_pow_mul 2 two_pos hv _).subset fun x hx =&gt; hx.2
+      · exact (finite_pow_mul 3 three_pos hu _).subset fun x hx =&gt; hx.1
+    refine (Set.finite_iUnion fun σ : Equiv.Perm (Fin 3) =&gt;
+      (Set.finite_singleton σ).prod (Set.Finite.pi&#x27; (hS σ))).subset ?_
+    rintro ⟨σ, a⟩ ⟨-, h⟩
+    refine Set.mem_iUnion.mpr ⟨σ, rfl, fun j =&gt; ⟨?_, ?_⟩⟩
+    · have := congrFun h (.inl (σ j)); simpa [sliceAct] using this
+    · have := congrFun h (.inr (σ j)); simpa [sliceAct] using this
+  · rintro ⟨i, hi⟩ P hP
+    have hu : s (.inl i) = 0 := congrArg Prod.fst hi
+    have hv : s (.inr i) = 0 := congrArg Prod.snd hi
+    let q : Polynomial k := aeval (Sum.elim (fun j =&gt; Polynomial.X ^ 3 * Polynomial.C (s (.inl j)))
+      (fun j =&gt; Polynomial.X ^ 2 * Polynomial.C (s (.inr j)))) P
+    have hq : ∀ t : k, q.eval t = eval (Sum.elim (fun j =&gt; t ^ 3 * s (.inl j))
+        (fun j =&gt; t ^ 2 * s (.inr j))) P := by
+      intro t
+      have : (Polynomial.evalRingHom t).comp (aeval (Sum.elim
+          (fun j =&gt; Polynomial.X ^ 3 * Polynomial.C (s (.inl j)))
+          (fun j =&gt; Polynomial.X ^ 2 * Polynomial.C (s (.inr j)))) :
+            MvPolynomial (Fin 3 ⊕ Fin 3) k →ₐ[k] Polynomial k).toRingHom =
+          eval (Sum.elim (fun j =&gt; t ^ 3 * s (.inl j)) (fun j =&gt; t ^ 2 * s (.inr j))) := by
+        apply MvPolynomial.ringHom_ext
+        · intro r; simp
+        · rintro (j | j) &lt;;&gt; simp &lt;;&gt; ring
+      exact DFunLike.congr_fun this P
+    have hz : q = 0 := by
+      refine Polynomial.eq_zero_of_infinite_isRoot _ (Set.Infinite.mono (s := {x | x ≠ 0}) (fun t ht =&gt; ?_)
+        (Set.finite_singleton (0 : k)).infinite_compl)
+      simp only [Set.mem_ofPred_eq] at ht
+      rw [Set.mem_ofPred_eq, Polynomial.IsRoot.def, hq,
+        ← hP 1 (fun j =&gt; if j = i then (t ^ 2)⁻¹ else t) ?_, ← tact_eq_sliceAct]
+      · congr 1
+        congr 1
+        funext x
+        rcases x with j | j
+        · by_cases hj : j = i
+          · subst hj; simp [tact, hu]
+          · simp [tact, hj]
+        · by_cases hj : j = i
+          · subst hj; simp [tact, hv]
+          · simp [tact, hj]
+      · rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const, Finset.filter_eq&#x27;,
+          Finset.filter_ne&#x27;]
+        simp [Finset.card_erase_of_mem, ht]
+    have h0 := hq 0
+    rw [hz, Polynomial.eval_zero] at h0
+    rw [h0]
+    congr 1
+    congr 1
+    funext x; rcases x with j | j &lt;;&gt; simp</pre></details></section>
+<h2><a href="../../chap-slice.html#lem:theta">Lemma 7.5</a> An invariant neighbourhood</h2>
+<section id="doc/CubicGIT.exists_theta₀"><h3>CubicGIT.exists_theta₀</h3><p>theorem in <code>GITCubicSurfaces/Slice/Determinant.lean</code>, line 187; no assumed axiom, only Lean's standard ones</p><pre>/-- **The determinant** (blueprint M7.8), with its invariance under the torus. -/
+theorem exists_theta₀ [CharZero k] : ∃ θ : MvPolynomial (Fin 3 ⊕ Fin 3) k, eval 0 θ ≠ 0 ∧
+    (∀ b : Fin 3 → k, ∏ i, b i = 1 → ∀ s, eval (tact b s) θ = eval s θ) ∧
+    ∀ s, eval s θ ≠ 0 → ∀ p : Fin 4 → k, (∀ j, eval p (gAt s j) = 0) → p = 0</pre><details><summary>Proof (83 lines)</summary><pre>:= by
+  classical
+  choose J N c hc hdeg hrow using exists_row (k := k)
+  let B : (Fin 3 ⊕ Fin 3 → k) → Matrix Mon4 Mon4 k := fun s =&gt;
+    Matrix.of fun m μ =&gt; (monomial (N m) 1 * gAt s (J m)).coeff μ.1
+  let θ : MvPolynomial (Fin 3 ⊕ Fin 3) k := (Matrix.of fun m μ : Mon4 =&gt;
+    (monomial (N m) (1 : MvPolynomial (Fin 3 ⊕ Fin 3) k) *
+      gForm (fun i =&gt; X (Sum.inl i)) (fun i =&gt; X (Sum.inr i)) (J m)).coeff μ.1).det
+  have hθ : ∀ s, eval s θ = (B s).det := by
+    intro s
+    rw [RingHom.map_det]
+    congr 1
+    ext m μ
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, B, gAt]
+    rw [← coeff_map, map_mul, map_monomial, map_one, map_gForm]
+    congr 4 &lt;;&gt; · funext i; simp
+  have h0 : (B 0).det = ∏ m, c m := by
+    have : B 0 = Matrix.diagonal c := by
+      ext m μ
+      simp only [B, Matrix.of_apply, hrow, coeff_monomial, Matrix.diagonal_apply]
+      by_cases e : m = μ
+      · rw [ite_eq_left e, ite_eq_left (congrArg _ e.symm)]
+      · rw [ite_eq_right e, ite_eq_right (fun h =&gt; e (Subtype.ext h.symm))]
+    rw [this, Matrix.det_diagonal]
+  have h00 : (B 0).det ≠ 0 := by rw [h0]; exact Finset.prod_ne_zero_iff.mpr fun m _ =&gt; hc m
+  refine ⟨θ, by rwa [hθ], fun b hb s =&gt; ?_, fun s hs p hp =&gt; ?_⟩
+  · rw [hθ, hθ]
+    choose χ hχ using gAt_tact b hb
+    set d : Fin 4 → k := ![b 0, b 1, b 2, 1] with hd
+    have hb0 : ∀ i, b i ≠ 0 := fun i =&gt;
+      Finset.prod_ne_zero_iff.mp (by rw [hb]; exact one_ne_zero) i (Finset.mem_univ i)
+    have hd0 : ∀ i, d i ≠ 0 := by
+      intro i; fin_cases i
+      exacts [hb0 0, hb0 1, hb0 2, one_ne_zero]
+    let w : (Fin 4 →₀ ℕ) → k := fun m =&gt; ∏ i, d i ^ m i
+    have hw : ∀ m, w m ≠ 0 := fun m =&gt; Finset.prod_ne_zero_iff.mpr fun i _ =&gt; pow_ne_zero _ (hd0 i)
+    have rel : ∀ s, (∏ m, w (N m)) * (B (tact b s)).det =
+        (∏ m, χ (J m)) * (B s).det * ∏ μ : Mon4, w μ.1 := by
+      intro s
+      rw [← Matrix.det_diagonal, ← Matrix.det_diagonal, ← Matrix.det_diagonal, ← Matrix.det_mul,
+        ← Matrix.det_mul, ← Matrix.det_mul]
+      congr 1
+      ext m μ
+      rw [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.diagonal_mul]
+      simp only [B, Matrix.of_apply, hχ]
+      have e1 := coeff_subst_diagonal d (monomial (N m) 1 * gAt s (J m)) μ.1
+      have e2 : subst (Matrix.diagonal d) (monomial (N m) 1) = C (w (N m)) * monomial (N m) 1 := by
+        ext n
+        rw [coeff_subst_diagonal, coeff_C_mul, coeff_monomial]
+        by_cases e : n = N m
+        · rw [e]
+        · rw [ite_eq_right e, mul_zero, mul_zero]
+      rw [map_mul, e2, mul_assoc, coeff_C_mul] at e1
+      rw [show (monomial (N m) 1 * (C (χ (J m)) * subst (Matrix.diagonal d) (gAt s (J m))) :
+        MvPolynomial (Fin 4) k) = C (χ (J m)) * (monomial (N m) 1 *
+          subst (Matrix.diagonal d) (gAt s (J m))) by ring, coeff_C_mul]
+      linear_combination χ (J m) * e1
+    have r0 := rel 0
+    have t0 : tact b (0 : Fin 3 ⊕ Fin 3 → k) = 0 := by
+      funext x; rcases x with i | i &lt;;&gt; simp [tact]
+    rw [t0] at r0
+    have r1 : (∏ m, w (N m)) = (∏ m, χ (J m)) * ∏ μ : Mon4, w μ.1 :=
+      mul_right_cancel₀ h00 (by linear_combination r0)
+    have r2 : (∏ m, w (N m)) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun m _ =&gt; hw _
+    exact mul_left_cancel₀ r2 (by linear_combination rel s - (B s).det * r1)
+  · rw [hθ] at hs
+    have hz : B s *ᵥ (fun μ : Mon4 =&gt; ∏ i, p i ^ μ.1 i) = 0 := by
+      funext m
+      have hh : (monomial (N m) 1 * gAt s (J m)).IsHomogeneous 4 := by
+        have h := (isHomogeneous_monomial (1 : k) (rfl : (N m).degree = _)).mul
+          (gForm_homog (fun i =&gt; s (Sum.inl i)) (fun i =&gt; s (Sum.inr i)) (J m))
+        rwa [hdeg m] at h
+      have := eval_eq_sum_mon4 hh p
+      rw [map_mul, hp, mul_zero] at this
+      exact this.symm
+    have hv := Matrix.eq_zero_of_mulVec_eq_zero hs hz
+    funext i
+    have := congrFun hv ⟨Finsupp.single i 4, by simp⟩
+    simp only [Pi.zero_apply] at this
+    rw [Finset.prod_eq_single i] at this
+    · simpa using this
+    · intro j _ hj; simp [Finsupp.single_eq_of_ne hj]
+    · simp</pre></details></section>
+<section id="doc/CubicGIT.exists_theta"><h3>CubicGIT.exists_theta</h3><p>theorem in <code>GITCubicSurfaces/Slice/Determinant.lean</code>, line 308; no assumed axiom, only Lean's standard ones</p><pre>/-- **The invariant polynomial `θ`** (blueprint M7.9). -/
+theorem exists_theta [CharZero k] : ∃ θ : MvPolynomial (Fin 3 ⊕ Fin 3) k,
+    HInvariant θ ∧ constantCoeff θ ≠ 0 ∧ ∀ u v : Fin 3 → k, eval (Sum.elim u v) θ ≠ 0 →
+      ∀ p, SingularAt (sliceForm u v) p → ∃ i : Fin 3, p i.castSucc ≠ 0 ∧
+        p i.castSucc ^ 2 ≠ eval p (lf u v (i + 1)) * eval p (lf u v (i + 2))</pre><details><summary>Proof (36 lines)</summary><pre>:= by
+  obtain ⟨θ₀, h0, hT, hgood⟩ := exists_theta₀ (k := k)
+  let θ : MvPolynomial (Fin 3 ⊕ Fin 3) k := ∏ σ : Equiv.Perm (Fin 3), rename (Sum.map σ σ) θ₀
+  have hev : ∀ s, eval s θ = ∏ σ : Equiv.Perm (Fin 3), eval (s ∘ Sum.map σ σ) θ₀ := fun s =&gt; by
+    simp only [θ, map_prod, eval_rename]
+  refine ⟨θ, ?_, ?_, ?_⟩
+  · intro τ a ha s
+    rw [hev, hev, ← Equiv.prod_comp (Equiv.mulLeft τ)]
+    refine Finset.prod_congr rfl fun σ _ =&gt; ?_
+    have : sliceAct τ a s ∘ Sum.map (Equiv.mulLeft τ σ) (Equiv.mulLeft τ σ) =
+        tact (a ∘ σ) (s ∘ Sum.map σ σ) := by
+      funext x; rcases x with i | i &lt;;&gt; simp [sliceAct, tact]
+    rw [this]
+    exact hT _ (by rw [← ha]; exact Equiv.prod_comp σ a) _
+  · rw [← eval_zero, hev]
+    refine Finset.prod_ne_zero_iff.mpr fun σ _ =&gt; ?_
+    exact h0
+  · intro u v hθ p hp
+    rw [hev] at hθ
+    have h1 := Finset.prod_ne_zero_iff.mp hθ 1 (Finset.mem_univ _)
+    have e : (Sum.elim u v ∘ Sum.map (1 : Equiv.Perm (Fin 3)) (1 : Equiv.Perm (Fin 3))) =
+        Sum.elim u v := by
+      funext x; rcases x with i | i &lt;;&gt; rfl
+    rw [e] at h1
+    obtain ⟨hp0, h2, h3⟩ := (singularAt_slice_iff u v p).mp hp
+    by_contra hcon
+    push Not at hcon
+    refine hp0 (hgood _ h1 p ?_)
+    rintro (i | _ | i)
+    · exact h2 i
+    · exact h3
+    · change eval p (gForm u v (.inr (some i))) = 0
+      simp only [gForm, map_mul, map_sub, map_pow, eval_X]
+      by_cases hi : p i.castSucc = 0
+      · rw [hi, zero_mul]
+      · rw [hcon i hi, sub_self, mul_zero]</pre></details></section>
+<h2><a href="../../chap-slice.html#prop:slice_singularities">Proposition 7.6</a> Singularities on the slice</h2>
+<section id="doc/CubicGIT.thmC_sing"><h3>CubicGIT.thmC_sing</h3><p>theorem in <code>GITCubicSurfaces/Slice/Singular.lean</code>, line 285; assumed axioms used: <span class="ax">Hilbert–Mumford</span></p><pre>/-- Prop. `sing` and Cor. `slicestable`, on one `H`-stable principal open neighbourhood of `0`. -/
+theorem thmC_sing [IsAlgClosed k] [CharZero k] :
+    ∃ θ : MvPolynomial (Fin 3 ⊕ Fin 3) k, HInvariant θ ∧ constantCoeff θ ≠ 0 ∧
+      ∀ u v : Fin 3 → k, eval (Sum.elim u v) θ ≠ 0 →
+        (∀ p, SingularAt (sliceForm u v) p ↔ ∃ (i : Fin 3) (τ c : k), c ≠ 0 ∧
+          p = c • (Pi.single i.castSucc 1 + Pi.single 3 τ) ∧
+          τ ^ 3 + v i * τ + u i = 0 ∧ 3 * τ ^ 2 + v i = 0) ∧
+        (∀ i, (4 * v i ^ 3 + 27 * u i ^ 2 ≠ 0 →
+            ¬ ∃ τ, τ ^ 3 + v i * τ + u i = 0 ∧ 3 * τ ^ 2 + v i = 0) ∧
+          (4 * v i ^ 3 + 27 * u i ^ 2 = 0 →
+            ∃! τ, τ ^ 3 + v i * τ + u i = 0 ∧ 3 * τ ^ 2 + v i = 0)) ∧
+        (∀ i τ, τ ^ 3 + v i * τ + u i = 0 → 3 * τ ^ 2 + v i = 0 →
+          ((u i, v i) ≠ (0, 0) →
+            IsTypeA 1 (sliceForm u v) (Pi.single i.castSucc 1 + Pi.single 3 τ)) ∧
+          ((u i, v i) = (0, 0) →
+            IsTypeA 2 (sliceForm u v) (Pi.single i.castSucc 1 + Pi.single 3 τ))) ∧
+        Semistable (sliceForm u v) ∧
+        (Stable (sliceForm u v) ↔ ∀ i, (u i, v i) ≠ (0, 0))</pre><details><summary>Proof (53 lines)</summary><pre>:= by
+  obtain ⟨θ, hinv, h0, hgood⟩ := exists_theta (k := k)
+  refine ⟨θ, hinv, h0, fun u v hθ =&gt; ?_⟩
+  have hs : ∀ p, SingularAt (sliceForm u v) p ↔ ∃ (i : Fin 3) (τ c : k), c ≠ 0 ∧
+      p = c • pt i τ ∧ τ ^ 3 + v i * τ + u i = 0 ∧ 3 * τ ^ 2 + v i = 0 := by
+    intro p
+    constructor
+    · intro hp
+      obtain ⟨i, hi, hi2⟩ := hgood u v hθ p hp
+      have e := singular_shape hp hi hi2
+      refine ⟨i, p 3 / p i.castSucc, p i.castSucc, hi, e, ?_⟩
+      rw [e] at hp
+      exact (singular_pt_iff u v i _ hi).mp hp
+    · rintro ⟨i, τ, c, hc, rfl, h⟩
+      exact (singular_pt_iff u v i τ hc).mpr h
+  have ht : ∀ i τ, τ ^ 3 + v i * τ + u i = 0 → 3 * τ ^ 2 + v i = 0 →
+      ((u i, v i) ≠ (0, 0) → IsTypeA 1 (sliceForm u v) (pt i τ)) ∧
+        ((u i, v i) = (0, 0) → IsTypeA 2 (sliceForm u v) (pt i τ)) := by
+    intro i τ h1 h2
+    refine slice_type u v i τ h1 h2 ?_
+    have hp : SingularAt (sliceForm u v) (pt i τ) := by
+      have := (singular_pt_iff u v i τ one_ne_zero).mpr ⟨h1, h2⟩
+      rwa [one_smul] at this
+    obtain ⟨t0, t1, t2, t3⟩ := pt_vals i τ
+    obtain ⟨j, hj, hj2⟩ := hgood u v hθ _ hp
+    rcases idx_cases i j with rfl | rfl | rfl
+    · simpa [lf, t0, t1, t2, t3] using hj2
+    · exact absurd t1 hj
+    · exact absurd t2 hj
+  have hne : sliceForm u v ≠ 0 := by
+    intro h
+    have := congrArg (fun f : CubicForm k =&gt; eval (Pi.single 3 1) f.1) h
+    simp [sliceForm, Fin.sum_univ_three] at this
+  refine ⟨hs, fun i =&gt; double_root (u i) (v i), ht, ?_, ?_⟩
+  · rw [semistable_iff_singular _ hne]
+    intro p hp
+    obtain ⟨i, τ, c, hc, rfl, h1, h2⟩ := (hs p).mp hp
+    by_cases h : (u i, v i) = (0, 0)
+    · exact .inr (((ht i τ h1 h2).2 h).smul_point hc)
+    · exact .inl (((ht i τ h1 h2).1 h).smul_point hc)
+  · rw [stable_iff_singular _ hne]
+    constructor
+    · intro H i hi
+      have hu : u i = 0 := congrArg Prod.fst hi
+      have hv : v i = 0 := congrArg Prod.snd hi
+      have e1 : (0 : k) ^ 3 + v i * 0 + u i = 0 := by rw [hu]; ring
+      have e2 : 3 * (0 : k) ^ 2 + v i = 0 := by rw [hv]; ring
+      have hp : SingularAt (sliceForm u v) (pt i 0) := (hs _).mpr
+        ⟨i, 0, 1, one_ne_zero, (one_smul _ _).symm, e1, e2⟩
+      exact not_isTypeA_two_of_one hp (H _ hp) ((ht i 0 e1 e2).2 hi)
+    · intro H p hp
+      obtain ⟨i, τ, c, hc, rfl, h1, h2⟩ := (hs p).mp hp
+      exact ((ht i τ h1 h2).1 (H i)).smul_point hc</pre></details></section>
+<h2><a href="../../chap-slice.html#cor:slice_over_o">Corollary 7.7</a> Which \(F_{u,v}\) lie over \(o\)</h2>
+<section id="doc/CubicGIT.thmC_over_o"><h3>CubicGIT.thmC_over_o</h3><p>theorem in <code>GITCubicSurfaces/Slice/Singular.lean</code>, line 356; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem</span></p><pre>/-- Cor. `slicestable`, last statement: near `0`, the forms `F_{u,v}` with some
+`(u_i, v_i) = (0, 0)` lie over the point `o` of `Mbar` (blueprint M7.12). -/
+theorem thmC_over_o [IsAlgClosed k] [CharZero k] :
+    ∃ θ : MvPolynomial (Fin 3 ⊕ Fin 3) k, HInvariant θ ∧ constantCoeff θ ≠ 0 ∧
+      ∀ u v : Fin 3 → k, eval (Sum.elim u v) θ ≠ 0 →
+        (GITEquiv (sliceForm u v) f₀ ↔ ∃ i, (u i, v i) = (0, 0))</pre><details><summary>Proof (7 lines)</summary><pre>:= by
+  obtain ⟨θ, hinv, h0, H⟩ := thmC_sing (k := k)
+  refine ⟨θ, hinv, h0, fun u v hθ =&gt; ?_⟩
+  obtain ⟨-, -, -, hss, hst⟩ := H u v hθ
+  rw [gitEquiv_f₀_iff hss, hst]
+  push Not
+  rfl</pre></details></section>
+<h2><a href="../../chap-slice.html#thm:invariants">Theorem 7.8</a> Theorem C, the invariants</h2>
+<section id="doc/CubicGIT.thmC_invariants"><h3>CubicGIT.thmC_invariants</h3><p>theorem in <code>GITCubicSurfaces/Slice/Invariants.lean</code>, line 475; no assumed axiom, only Lean's standard ones</p><pre>/-- Theorem `local`, algebraic part: `k[W]^H = k[A,B,E₁,E₂]` is a polynomial ring. -/
+theorem thmC_invariants [IsAlgClosed k] [CharZero k] :
+    AlgebraicIndependent k (invGen k) ∧
+    ∀ P : MvPolynomial (Fin 3 ⊕ Fin 3) k, HInvariant P ↔ P ∈ Algebra.adjoin k (Set.range (invGen k))</pre><details><summary>Proof (27 lines)</summary><pre>:= by
+  constructor
+  · rw [algebraicIndependent_iff]
+    intro p hp
+    have h : p * X 1 = 0 := by
+      apply MvPolynomial.funext
+      intro x
+      rw [map_mul, eval_X, map_zero]
+      by_cases hx : x 1 = 0
+      · rw [hx, mul_zero]
+      · obtain ⟨s, hs⟩ := Inv.exists_values (x 0) (x 1) (x 2) (x 3) hx
+        have h1 : (eval s).comp (aeval (invGen k) : MvPolynomial (Fin 4) k →ₐ[k] _).toRingHom =
+            eval x := by
+          apply MvPolynomial.ringHom_ext
+          · intro r; simp
+          · intro i
+            have := hs i
+            simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X, eval_X]
+            rw [this]; fin_cases i &lt;;&gt; rfl
+        have h2 := DFunLike.congr_fun h1 p
+        simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hp, map_zero] at h2
+        rw [← h2, zero_mul]
+    exact (mul_eq_zero.mp h).resolve_right (X_ne_zero 1)
+  · intro P
+    refine ⟨fun hP =&gt; ?_, Inv.hInvariant_of_mem⟩
+    obtain ⟨N, hN⟩ := Inv.HInvariant.onS hP
+    exact Inv.step₁ N P hN (Inv.HInvariant.perm hP)</pre></details></section>
+<h2><a href="../../chap-slice.html#cor:disc_identity">Corollary 7.9</a> The discriminant</h2>
+<section id="doc/CubicGIT.thmC_disc"><h3>CubicGIT.thmC_disc</h3><p>theorem in <code>GITCubicSurfaces/Slice/Invariants.lean</code>, line 21; no assumed axiom, only Lean's standard ones</p><pre>/-- Discriminant identity. -/
+theorem thmC_disc : ∏ i : Fin 3, (4 * X (.inr i) ^ 3 + 27 * X (.inl i) ^ 2) =
+    64 * invGen k 0 ^ 3 + 432 * invGen k 2 + 2916 * invGen k 3 + 19683 * invGen k 1 ^ 2</pre><details><summary>Proof (2 lines)</summary><pre>:= by
+  simp [invGen, Fin.prod_univ_three]; ring</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:inv_nbhd">Lemma 8.1</a> Invariant neighbourhoods</h2>
+<section id="doc/CubicGIT.exists_inv_nbhd"><h3>CubicGIT.exists_inv_nbhd</h3><p>theorem in <code>GITCubicSurfaces/Luna/Average.lean</code>, line 117; no assumed axiom, only Lean's standard ones</p><pre>/-- `(*)`: an `H`-stable open neighbourhood of `0` contains `{θ ≠ 0}` with `θ` invariant, `θ(0) ≠ 0`. -/
+theorem exists_inv_nbhd (E : Set (MvPolynomial (Fin 3 ⊕ Fin 3) k)) (h0 : (0 : Fin 3 ⊕ Fin 3 → k) ∈ openSet E)
+    (hH : ∀ σ a, ∏ i, a i = 1 → ∀ s ∈ openSet E, sliceAct σ a s ∈ openSet E) :
+    ∃ θ : MvPolynomial (Fin 3 ⊕ Fin 3) k, HInvariant θ ∧ eval 0 θ ≠ 0 ∧ ∀ s, eval s θ ≠ 0 → s ∈ openSet E</pre><details><summary>Proof (46 lines)</summary><pre>:= by
+  classical
+  obtain ⟨Q, hQE, hQ⟩ := h0
+  let R : MvPolynomial (Fin 3 ⊕ Fin 3) k :=
+    ∏ σ : Equiv.Perm (Fin 3), rename (Sum.map σ.symm σ.symm) (triv Q)
+  have hR : ∀ s, eval s R = ∏ σ : Equiv.Perm (Fin 3), eval (pact σ s) (triv Q) := by
+    intro s
+    rw [map_prod]
+    refine Finset.prod_congr rfl fun σ _ =&gt; ?_
+    rw [eval_rename]
+    congr 1
+  have hpt : ∀ (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k) (s : Fin 3 ⊕ Fin 3 → k),
+      pact σ (tact a s) = tact (a ∘ σ.symm) (pact σ s) := by
+    intro σ a s; funext x; rcases x with x | x &lt;;&gt; rfl
+  have hpr : ∀ (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k), ∏ i, a i = 1 → ∏ i, (a ∘ σ.symm) i = 1 := by
+    intro σ a ha; rw [← ha]; exact Equiv.prod_comp σ.symm a
+  have hact : ∀ (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k) (s : Fin 3 ⊕ Fin 3 → k),
+      sliceAct σ a s = pact σ (tact a s) := by
+    intro σ a s; funext x; rcases x with x | x &lt;;&gt; rfl
+  refine ⟨R, ?_, ?_, ?_⟩
+  · intro σ a ha s
+    rw [hR, hR, ← Equiv.prod_comp (Equiv.mulRight σ) (fun τ =&gt; eval (pact τ s) (triv Q))]
+    refine Finset.prod_congr rfl fun τ _ =&gt; ?_
+    rw [hact, ← pact_mul, hpt, triv_tact _ _ (hpr _ _ ha)]; rfl
+  · rw [hR]
+    refine Finset.prod_ne_zero_iff.mpr fun σ _ =&gt; ?_
+    have : pact σ (0 : Fin 3 ⊕ Fin 3 → k) = 0 := by funext x; rcases x with x | x &lt;;&gt; rfl
+    rw [this, triv_zero]; exact hQ
+  · intro s hs
+    by_contra hcon
+    refine hs ?_
+    rw [hR]
+    refine Finset.prod_eq_zero (Finset.mem_univ 1) (triv_vanish _ _ fun a ha =&gt; ?_)
+    by_contra hne
+    have h1 : tact a (pact 1 s) ∈ openSet E := ⟨Q, hQE, hne⟩
+    have ha&#x27; : ∀ i, a i ≠ 0 := fun i h =&gt; by
+      rw [Finset.prod_eq_zero (Finset.mem_univ i) h] at ha; exact zero_ne_one ha
+    have h2 := hH 1 a⁻¹ (by simp [ha]) _ h1
+    apply hcon
+    convert h2 using 1
+    rw [hact]
+    funext x; rcases x with x | x
+    · change s _ = (a x)⁻¹ ^ 3 * (a x ^ 3 * s _)
+      rw [inv_pow, inv_mul_cancel_left₀ (pow_ne_zero _ (ha&#x27; x))]; rfl
+    · change s _ = (a x)⁻¹ ^ 2 * (a x ^ 2 * s _)
+      rw [inv_pow, inv_mul_cancel_left₀ (pow_ne_zero _ (ha&#x27; x))]; rfl</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:X_smooth">Lemma 8.2</a> The chart upstairs is smooth</h2>
+<section id="doc/CubicGIT.ChartData.ringA_smooth"><h3>CubicGIT.ChartData.ringA_smooth</h3><p>theorem in <code>GITCubicSurfaces/Luna/ChartSmooth.lean</code>, line 199; no assumed axiom, only Lean's standard ones</p><pre>instance ringA_smooth [Infinite k] : Algebra.Smooth k D.ringA</pre><details><summary>Proof (10 lines)</summary><pre>:= by
+  rw [← RingHom.smooth_algebraMap]
+  refine RingHom.Smooth.ofLocalizationSpanTarget.ofIsLocalization RingHom.Smooth.respectsIso
+    (algebraMap k D.ringA) (Set.range fun m =&gt; D.T m m) span_T fun r =&gt; ?_
+  obtain ⟨_, m, rfl⟩ := r
+  letI := (resAm (D := D) m).toRingHom.toAlgebra
+  refine ⟨D.ringAm m, inferInstance, inferInstance, isLocalization_ringAm m, ?_⟩
+  have := ringAm_smooth (D := D) m
+  rw [← RingHom.smooth_algebraMap] at this
+  exact this</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:chart_invariants">Lemma 8.3</a> The chart is the quotient of \(X\)</h2>
+<section id="doc/CubicGIT.κ_bijective"><h3>CubicGIT.κ_bijective</h3><p>theorem in <code>GITCubicSurfaces/Luna/InvRings.lean</code>, line 93; no assumed axiom, only Lean's standard ones</p><pre>lemma κ_bijective : Function.Bijective (κ D)</pre><details><summary>Proof (59 lines)</summary><pre>:= by
+  constructor
+  · intro x₁ x₂ hx₁₂
+    rw [← sub_eq_zero]
+    have hx : ∀ f : D.XI, chartEval D.d D.I f.1 f.2 (x₁ - x₂) = 0 := fun f =&gt; by
+      rw [RingHom.map_sub, sub_eq_zero]
+      exact congrFun (congrArg (fun a =&gt; a.1.1) hx₁₂) f
+    generalize x₁ - x₂ = x at hx ⊢
+    obtain ⟨n, P, hP, -, h⟩ := chartRing_exists D.hI D.hinv x
+    have h1 : P * D.I = 0 := by
+      apply MvPolynomial.funext
+      intro z
+      rw [map_mul, map_zero, mul_eq_zero]
+      by_cases hz : eval z D.I = 0
+      · right; exact hz
+      · left
+        have hf : evalAt D.I (formOf z) = eval z D.I := by
+          change eval (coeffs (formOf z)) _ = _; rw [coeffs_formOf]
+        have hf&#x27; : evalAt P (formOf z) = eval z P := by
+          change eval (coeffs (formOf z)) _ = _; rw [coeffs_formOf]
+        have h2 := chartEval_eq (by rw [hf]; exact hz) x h
+        have h3 : chartEval D.d D.I (formOf z) (by rw [hf]; exact hz) x = 0 :=
+          hx ⟨formOf z, by rw [hf]; exact hz⟩
+        rw [← hf&#x27;, ← h2, h3, zero_mul]
+    have h2 : P = 0 := (mul_eq_zero.mp h1).resolve_right (I_ne_zero D)
+    rw [h2, map_zero] at h
+    have hu : IsUnit (algebraMap _ (Localization.Away D.I) D.I ^ n) :=
+      (IsLocalization.Away.algebraMap_isUnit D.I).pow n
+    exact Subtype.ext (hu.mul_left_eq_zero.mp h)
+  · intro a
+    obtain ⟨n, P, hP, h⟩ := a.1.2
+    have hPi : IsInvariant (P * D.I) := by
+      intro g f
+      have e3 := D.hinv g f
+      have hm : ∀ f, evalAt (P * D.I) f = evalAt P f * evalAt D.I f := fun f =&gt; map_mul _ _ _
+      rw [hm, hm, e3]
+      by_cases hf : evalAt D.I f = 0
+      · rw [hf, mul_zero, mul_zero]
+      · congr 1
+        have h1 := h ⟨f, hf⟩
+        have h2 := h (g • ⟨f, hf⟩)
+        have h3 := congrFun (congrArg Subtype.val (a.2 g⁻¹)) ⟨f, hf⟩
+        change a.1.1 ((g⁻¹)⁻¹ • ⟨f, hf⟩) = a.1.1 ⟨f, hf⟩ at h3
+        rw [inv_inv] at h3
+        rw [h3] at h2
+        change a.1.1 ⟨f, hf⟩ * evalAt D.I (g • f) ^ n = evalAt P (g • f) at h2
+        rw [← h2, ← h1, e3]
+    have hu : IsUnit (algebraMap _ (Localization.Away D.I) D.I ^ (n + 1)) :=
+      (IsLocalization.Away.algebraMap_isUnit D.I).pow _
+    let x₀ : Localization.Away D.I := algebraMap _ _ (P * D.I) * ↑(hu.unit⁻¹)
+    have hx₀ : x₀ * algebraMap _ _ D.I ^ (n + 1) = algebraMap _ _ (P * D.I) := by
+      rw [mul_assoc, IsUnit.val_inv_mul, mul_one]
+    have hx : x₀ ∈ chartRing D.d D.I := Algebra.subset_adjoin ⟨n + 1, P * D.I, by
+      rw [add_mul, one_mul]; exact hP.mul D.hI, hPi, hx₀⟩
+    refine ⟨⟨x₀, hx⟩, Subtype.ext (Subtype.ext (_root_.funext fun f =&gt; ?_))⟩
+    have h1 := chartEval_eq f.2 ⟨x₀, hx⟩ hx₀
+    rw [κ_apply]
+    refine mul_right_cancel₀ (pow_ne_zero (n + 1) f.2) (h1.trans ?_)
+    rw [pow_succ, ← mul_assoc, h]; exact map_mul _ _ _</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:Y_smooth">Lemma 8.4</a> \(\Gamma \times ^HW_\theta \) is smooth</h2>
+<section id="doc/CubicGIT.ringB_smooth"><h3>CubicGIT.ringB_smooth</h3><p>theorem in <code>GITCubicSurfaces/Luna/Theta.lean</code>, line 110; no assumed axiom, only Lean's standard ones</p><pre>lemma ringB_smooth (hθ : HInvariant θ) : Algebra.Smooth k (ringB θ)</pre><details><summary>Proof (6 lines)</summary><pre>:= by
+  letI := (ρB θ).toRingHom.toAlgebra
+  haveI := isLocalization_ρB hθ
+  haveI : IsScalarTower k (B1 k) (ringB θ) := .of_algebraMap_eq fun r =&gt; ((ρB θ).commutes r).symm
+  haveI : Algebra.Smooth (B1 k) (ringB θ) := Algebra.Smooth.of_isLocalization_Away (θB hθ)
+  exact Algebra.Smooth.comp k (B1 k) (ringB θ)</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:etale_criterion">Lemma 8.5</a> Étaleness from tangent vectors</h2>
+<section id="doc/CubicGIT.isEtaleAt_of_tangent"><h3>CubicGIT.isEtaleAt_of_tangent</h3><p>theorem in <code>GITCubicSurfaces/Luna/EtaleAt.lean</code>, line 83; no assumed axiom, only Lean's standard ones</p><pre>/-- **Étaleness from tangent vectors.** -/
+theorem isEtaleAt_of_tangent {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
+    [Algebra.Smooth k A] [Algebra.Smooth k B] (φ : A →ₐ[k] B) (y : B →ₐ[k] k)
+    (hinj : ∀ δ : B →ₗ[k] k, IsPtDer y δ → (∀ a, δ (φ a) = 0) → δ = 0)
+    (hsurj : ∀ ε : A →ₗ[k] k, IsPtDer (y.comp φ) ε → ∃ δ : B →ₗ[k] k, IsPtDer y δ ∧
+      ∀ a, δ (φ a) = ε a) :
+    letI := φ.toRingHom.toAlgebra; haveI := RingHom.ker_isPrime y.toRingHom
+      Algebra.IsEtaleAt A (RingHom.ker y.toRingHom)</pre><details><summary>Proof (122 lines)</summary><pre>:= by
+  letI : Algebra A B := φ.toRingHom.toAlgebra
+  haveI : IsScalarTower k A B := .of_algebraMap_eq fun r =&gt; (φ.commutes r).symm
+  haveI := RingHom.ker_isPrime y.toRingHom
+  let T := Localization.AtPrime (RingHom.ker y.toRingHom)
+  haveI : Algebra.FormallySmooth k T := by
+    haveI : Algebra.FormallySmooth B T := .of_isLocalization (RingHom.ker y.toRingHom).primeCompl
+    exact .comp k B T
+  have hy : ∀ s : (RingHom.ker y.toRingHom).primeCompl, IsUnit (y.toRingHom s) := fun s =&gt;
+    isUnit_iff_ne_zero.mpr s.2
+  let yT : T →+* k := IsLocalization.lift hy
+  have hyT : ∀ b, yT (algebraMap B T b) = y b := fun b =&gt; IsLocalization.lift_eq _ _
+  letI : Algebra T k := yT.toAlgebra
+  have hsc : ∀ (t : T) (c : k), t • c = yT t * c := fun t c =&gt; rfl
+  haveI : IsScalarTower k T k := .of_algebraMap_eq fun r =&gt; by
+    change _ = yT (algebraMap k T r)
+    rw [IsScalarTower.algebraMap_apply k B T, hyT, AlgHom.commutes]
+  letI : Algebra A k := (y.comp φ).toRingHom.toAlgebra
+  haveI : IsScalarTower A T k := .of_algebraMap_eq fun a =&gt; by
+    change _ = yT (algebraMap A T a)
+    rw [IsScalarTower.algebraMap_apply A B T, hyT]; rfl
+  haveI : IsScalarTower k A k := .of_algebraMap_eq fun r =&gt; ((y.comp φ).commutes r).symm
+  have hT : Function.Surjective (algebraMap T k) := fun c =&gt; ⟨algebraMap k T c, by
+    rw [← IsScalarTower.algebraMap_apply k T k]; rfl⟩
+  -- derivations of `T` with values in `k`
+  have hder : ∀ D : Derivation k T k,
+      IsPtDer y ((D : T →ₗ[k] k) ∘ₗ (IsScalarTower.toAlgHom k B T).toLinearMap) := by
+    intro D a b
+    change D (algebraMap B T (a * b)) = y a * D (algebraMap B T b) + y b * D (algebraMap B T a)
+    rw [map_mul, D.leibniz, hsc, hsc, hyT, hyT]
+  have hD0 : ∀ D : Derivation k T k, (∀ b, D (algebraMap B T b) = 0) → D = 0 := by
+    intro D hD
+    ext t
+    obtain ⟨b, s, rfl⟩ := IsLocalization.exists_mk&#x27;_eq (RingHom.ker y.toRingHom).primeCompl t
+    have h1 : D (IsLocalization.mk&#x27; T b s * algebraMap B T s) = 0 := by
+      rw [IsLocalization.mk&#x27;_spec]; exact hD b
+    rw [D.leibniz, hD, smul_zero, zero_add, hsc, hyT] at h1
+    exact (mul_eq_zero.mp h1).resolve_left (hy s).ne_zero
+  have hext : ∀ δ : B →ₗ[k] k, IsPtDer y δ → ∃ D : Derivation k T k, ∀ b, D (algebraMap B T b) = δ b := by
+    intro δ hδ
+    have hu : ∀ s : (RingHom.ker y.toRingHom).primeCompl, IsUnit (hδ.toDual.toRingHom s) := fun s =&gt; by
+      rw [TrivSqZeroExt.isUnit_iff_isUnit_fst]; exact (hδ.toDual_fst _).symm ▸ hy s
+    let L : T →+* DualNumber k := IsLocalization.lift hu
+    have hL : ∀ b, L (algebraMap B T b) = hδ.toDual b := fun b =&gt; IsLocalization.lift_eq _ _
+    have hL1 : ∀ t, (L t).fst = yT t := by
+      have : (TrivSqZeroExt.fstHom k k k).toRingHom.comp L = yT := by
+        apply IsLocalization.ringHom_ext (RingHom.ker y.toRingHom).primeCompl
+        ext b
+        change (L (algebraMap B T b)).fst = yT (algebraMap B T b)
+        rw [hL, hyT]; exact hδ.toDual_fst b
+      exact fun t =&gt; RingHom.congr_fun this t
+    have hLk : ∀ r : k, L (algebraMap k T r) = algebraMap k _ r := fun r =&gt; by
+      rw [IsScalarTower.algebraMap_apply k B T, hL, AlgHom.commutes]
+    refine ⟨Derivation.mk&#x27; { toFun := fun t =&gt; (L t).snd, map_add&#x27; := by simp, map_smul&#x27; := ?_ } ?_, ?_⟩
+    · intro r t
+      simp only [Algebra.smul_def, map_mul, hLk, RingHom.id_apply]
+      simp [TrivSqZeroExt.algebraMap_eq_inl]
+    · intro a b
+      change (L (a * b)).snd = a • (L b).snd + b • (L a).snd
+      rw [map_mul, TrivSqZeroExt.snd_mul, hsc, hsc, ← hL1, ← hL1]; simp [mul_comm]
+    · intro b
+      change (L (algebraMap B T b)).snd = _
+      rw [hL]; exact hδ.toDual_snd b
+  haveI : Module.Finite T Ω[T⁄k] := by
+    haveI : Algebra.EssFiniteType B T := .of_isLocalization _ (RingHom.ker y.toRingHom).primeCompl
+    haveI : Algebra.EssFiniteType k T := .comp k B T
+    infer_instance
+  haveI : Module.Projective T Ω[T⁄k] := inferInstance
+  haveI : Module.Finite T (T ⊗[A] Ω[A⁄k]) := inferInstance
+  have hbij : Function.Bijective (KaehlerDifferential.mapBaseChange k A T) := by
+    refine bijective_of_functionals hT _ (fun χ hχ =&gt; ?_) (fun ψ =&gt; ?_)
+    · have h0 : χ.compDer (KaehlerDifferential.D k T) = 0 := by
+        apply hD0
+        have := hinj _ (hder (χ.compDer (KaehlerDifferential.D k T))) (fun a =&gt; by
+          have := LinearMap.congr_fun hχ (1 ⊗ₜ KaehlerDifferential.D k A a)
+          simp only [LinearMap.comp_apply, KaehlerDifferential.mapBaseChange_tmul, one_smul,
+            KaehlerDifferential.map_D, LinearMap.zero_apply] at this
+          change χ (KaehlerDifferential.D k T (algebraMap B T (φ a))) = 0
+          rw [← this, IsScalarTower.algebraMap_apply A B T]; rfl)
+        exact fun b =&gt; LinearMap.congr_fun this b
+      have h3 : (KaehlerDifferential.linearMapEquivDerivation k T) χ = 0 := h0
+      exact (LinearEquiv.map_eq_zero_iff _).mp h3
+    · -- the derivation of `A` given by `ψ`
+      let ε : A →ₗ[k] k := { toFun := fun a =&gt; ψ (1 ⊗ₜ KaehlerDifferential.D k A a)
+                             map_add&#x27; := by intro a b; rw [map_add, tmul_add, map_add]
+                             map_smul&#x27; := by
+                              intro r a
+                              rw [Derivation.map_smul, RingHom.id_apply, ← LinearMap.map_smul_of_tower]
+                              congr 1
+                              rw [← algebraMap_smul A r (KaehlerDifferential.D k A a), tmul_smul,
+                                algebraMap_smul] }
+      have hε : IsPtDer (y.comp φ) ε := by
+        intro a b
+        have hs : ∀ (a : A) (ω : Ω[A⁄k]), ψ (1 ⊗ₜ (a • ω)) = (y.comp φ) a * ψ (1 ⊗ₜ ω) := by
+          intro a ω
+          rw [tmul_smul, ← algebraMap_smul T a, map_smul, hsc, IsScalarTower.algebraMap_apply A B T, hyT]
+          rfl
+        change ψ (1 ⊗ₜ KaehlerDifferential.D k A (a * b)) = _
+        rw [Derivation.leibniz, tmul_add, map_add, hs, hs]; rfl
+      obtain ⟨δ, hδ, hδε⟩ := hsurj ε hε
+      obtain ⟨D, hD⟩ := hext δ hδ
+      refine ⟨D.liftKaehlerDifferential, ?_⟩
+      apply TensorProduct.AlgebraTensorModule.ext
+      intro t ω
+      have h1 : ∀ ω : Ω[A⁄k], D.liftKaehlerDifferential (KaehlerDifferential.map k k A T ω) = ψ (1 ⊗ₜ ω) := by
+        intro ω
+        have hω : ω ∈ Submodule.span A (Set.range (KaehlerDifferential.D k A)) := by
+          rw [KaehlerDifferential.span_range_derivation]; trivial
+        induction hω using Submodule.span_induction with
+        | mem x hx =&gt;
+          obtain ⟨a, rfl⟩ := hx
+          rw [KaehlerDifferential.map_D, Derivation.liftKaehlerDifferential_comp_D,
+            IsScalarTower.algebraMap_apply A B T, hD]
+          exact hδε a
+        | zero =&gt; rw [map_zero, map_zero, tmul_zero, map_zero]
+        | add x y _ _ hx hy =&gt; rw [map_add, map_add, hx, hy, tmul_add, map_add]
+        | smul a x _ hx =&gt;
+          rw [LinearMap.map_smul, ← algebraMap_smul T a, LinearMap.map_smul, hx, tmul_smul,
+            ← algebraMap_smul T a (1 ⊗ₜ[A] x), LinearMap.map_smul]
+      rw [LinearMap.comp_apply, KaehlerDifferential.mapBaseChange_tmul, LinearMap.map_smul, h1,
+        ← LinearMap.map_smul, smul_tmul&#x27;, smul_eq_mul, mul_one]
+  exact TauCeti.formallyEtale_of_bijective_mapBaseChange hbij</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:phi_etale">Lemma 8.6</a> \(\varphi \) is étale at the base point</h2>
+<section id="doc/CubicGIT.phi_etaleAt"><h3>CubicGIT.phi_etaleAt</h3><p>theorem in <code>GITCubicSurfaces/Luna/Kernel.lean</code>, line 298; no assumed axiom, only Lean's standard ones</p><pre>/-- `phi` is étale at the base point. -/
+theorem phi_etaleAt :
+    haveI := ringB_smooth S.hinv
+    letI := (phi S).toRingHom.toAlgebra
+    haveI := RingHom.ker_isPrime (evPt (ringB S.θ) (p₀ S)).toRingHom
+    Algebra.IsEtaleAt D.ringA (RingHom.ker (evPt (ringB S.θ) (p₀ S)).toRingHom)</pre><details><summary>Proof (3 lines)</summary><pre>:= by
+  haveI := ringB_smooth S.hinv
+  exact isEtaleAt_of_tangent (phi S) (evPt _ (p₀ S)) (tangent_inj S) (tangent_surj S)</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:luna_applies">Lemma 8.7</a> Luna’s lemma applies</h2>
+<section id="doc/CubicGIT.etale_slice"><h3>CubicGIT.etale_slice</h3><p>theorem in <code>GITCubicSurfaces/Luna/Hyps.lean</code>, line 382; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- **The étale slice**, in the form given by Luna&#x27;s lemma. -/
+theorem etale_slice : ∃ θ&#x27; : FixedPoints.subalgebra k (ringB S.θ) SL(4, k),
+    EtaleSliceAt (phi S) (phi_smul S) (evPt _ (p₀ S)) θ&#x27;</pre><details><summary>Proof (4 lines)</summary><pre>:= by
+  haveI := ringB_smooth S.hinv
+  exact luna_fundamental_lemma k D.ringA (ringB S.θ) (regular_A D) (regular_B S) (phi S) (phi_smul S)
+    (evPt _ (p₀ S)) (phi_etaleAt S) (closed_B S) (closed_A S) (phi_inj_orbit S)</pre></details></section>
+<h2><a href="../../chap-luna.html#thm:etale_slice">Theorem 8.8</a> Theorem C, the étale slice</h2>
+<section id="doc/CubicGIT.explicitslice"><h3>CubicGIT.explicitslice</h3><p>theorem in <code>GITCubicSurfaces/Luna/Slice.lean</code>, line 194; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- **Theorem C, étale slice** (article Thm. `explicitslice`). For every `H`-stable open neighbourhood
+`openSet E` of `0` in `W` there is an invariant `θ` with `θ(0) ≠ 0` such that `W° = {θ ≠ 0}` is contained in it,
+all `F_s` with `s ∈ W°` are semistable and lie over the chart. Being of this form, `W°` is affine and
+`H`-saturated. Moreover:
+
+(a) `ψ`, the map `s̄ : W° // H → Mbar` on rings, is étale. It is determined by its values at points.
+`s̄(0) = o`, because `F_0 = f₀`; see `explicitslice_base`.
+
+(b) `Φ`, the map `Γ ×^H W° → X`, `[g, s] ↦ [g · F_s]` on rings, is strongly étale: `ψ` is étale, the square
+is a pushout, and the rings of `X // Γ` and `W° // H` are the rings of invariants. Its image is the preimage
+of the open neighbourhood `U = {h ≠ 0}` of `o`.
+
+(c) For `s ∈ W°` the stabilizer of `[F_s]` in `PGL₄` is the stabilizer of `s` in `H`, and the orbit of
+`[F_s]` is closed in `ℙ V^ss` iff the orbit `H · s` is closed in `W`. -/
+theorem explicitslice (D : ChartData k) (E : Set (MvPolynomial (Fin 3 ⊕ Fin 3) k))
+    (h0 : (0 : Fin 3 ⊕ Fin 3 → k) ∈ openSet E)
+    (hH : ∀ σ a, ∏ i, a i = 1 → ∀ s ∈ openSet E, sliceAct σ a s ∈ openSet E) :
+    ∃ θ : invAlg k, eval 0 θ.1 ≠ 0 ∧ (∀ s, eval s θ.1 ≠ 0 → s ∈ openSet E ∧ Semistable (sliceAt s)) ∧
+      ∃ hne : ∀ s, eval s θ.1 ≠ 0 → evalAt D.I (sliceAt s) ≠ 0,
+      ∃ (ψ : chartRing D.d D.I →+* Localization.Away θ) (incl : chartRing D.d D.I →+* D.ringA)
+        (Φ : D.ringA →+* ringB θ.1) (j : Localization.Away θ →+* ringB θ.1),
+      -- the maps, on points
+      (∀ s (hs : eval s θ.1 ≠ 0), (invEval θ s hs).comp ψ = chartEval D.d D.I (sliceAt s) (hne s hs)) ∧
+      (∀ x (f : D.XI), (incl x).1 f = chartEval D.d D.I f.1 f.2 x) ∧
+      (∀ (F : D.ringA) (p : Yp θ.1) (hp : evalAt D.I (glAct p.1.1 (sliceAt p.1.2)) ≠ 0), (Φ F).1 p = F.1 ⟨glAct p.1.1 (sliceAt p.1.2), hp⟩) ∧
+      (∀ t (p : Yp θ.1), (j t).1 p = invEval θ p.1.2 p.2.2 t) ∧
+      -- (a)
+      IsEtaleHom (A := chartRing D.d D.I) (B := Localization.Away θ) ψ ∧
+      -- (b)
+      (IsPushout (CommRingCat.ofHom incl)
+        (CommRingCat.ofHom (R := chartRing D.d D.I) (S := Localization.Away θ) ψ)
+        (CommRingCat.ofHom Φ) (CommRingCat.ofHom (R := Localization.Away θ) (S := ringB θ.1) j) ∧
+        (Function.Injective incl ∧ ∀ a : D.ringA, (∀ g : SL(4, k), g • a = a) ↔ ∃ x, incl x = a) ∧
+        (Function.Injective j ∧ ∀ b : ringB θ.1, (∀ g : SL(4, k), g • b = b) ↔ ∃ t, j t = b) ∧
+        IsEtaleHom Φ ∧
+        ∃ h : chartRing D.d D.I, chartEval D.d D.I f₀ D.h₀ h ≠ 0 ∧
+          (∀ s (hs : eval s θ.1 ≠ 0), chartEval D.d D.I (sliceAt s) (hne s hs) h ≠ 0) ∧
+          ∀ (f : CubicForm k) (hf : evalAt D.I f ≠ 0), chartEval D.d D.I f hf h ≠ 0 →
+            ∃ (g : Matrix (Fin 4) (Fin 4) k) (s : Fin 3 ⊕ Fin 3 → k) (c : k), g.det ≠ 0 ∧ c ≠ 0 ∧
+              eval s θ.1 ≠ 0 ∧ f = c • glAct g (sliceAt s)) ∧
+      -- (c)
+      ∀ s, eval s θ.1 ≠ 0 →
+        (∀ g : Matrix (Fin 4) (Fin 4) k, IsUnit g.det →
+          ((∃ c : k, c ≠ 0 ∧ subst g (sliceAt s).1 = C c * (sliceAt s).1) ↔
+            ∃ (e : k) (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k), e ≠ 0 ∧ ∏ i, a i = 1 ∧
+              sliceAct σ a s = s ∧ g = e • hMat σ a)) ∧
+        (ClosedOrbit (sliceAt s) ↔ HClosed s)</pre><details><summary>Proof (15 lines)</summary><pre>:= by
+  obtain ⟨θ₀, hinv, h00, hθ₀⟩ := exists_inv_nbhd E h0 hH
+  obtain ⟨N, h, hgood, h1, h2, h3⟩ := exists_good D hinv h00
+  refine ⟨N.Θ, N.Θ_zero, fun s hs =&gt; ⟨hθ₀ s (hgood s hs).1, (hgood s hs).2.1⟩, fun s hs =&gt; N.I_ne hs,
+    N.ψ, (FixedPoints.subalgebra k D.ringA SL(4, k)).val.toRingHom.comp (κ D), N.Φ.toRingHom, N.jΘ,
+    fun s hs =&gt; N.ψ_eval hs, fun _ _ =&gt; rfl, fun _ _ _ =&gt; rfl, N.jΘ_pt, N.ψ_etale,
+    ⟨N.isPushout, ⟨fun x y e =&gt; (κ_bijective D).1 (Subtype.ext e), fun a =&gt; ⟨fun ha =&gt; ?_, ?_⟩⟩, N.jΘ_invariants,
+      etale_of_isPushout N.isPushout N.ψ_etale, h, h1, fun s hs =&gt; ?_, h3⟩,
+    fun s hs =&gt; ⟨N.stabilizer hs, N.closedOrbit_iff hs (hgood s hs).2.1 (hgood s hs).2.2⟩⟩
+  · obtain ⟨x, hx⟩ := (κ_bijective D).2 ⟨a, ha⟩
+    exact ⟨x, congrArg Subtype.val hx⟩
+  · rintro ⟨x, rfl⟩ g
+    exact (κ D x).2 g
+  · rw [← DFunLike.congr_fun (N.ψ_eval hs) h]
+    exact (h2.map (invEval N.Θ s hs)).ne_zero</pre></details></section>
+<section id="doc/CubicGIT.explicitslice_base"><h3>CubicGIT.explicitslice_base</h3><p>theorem in <code>GITCubicSurfaces/Luna/Consequences.lean</code>, line 65; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- `ψ h` is a unit, so `W° // H → Mbar` and `Y → X` factor
+through `U = {h ≠ 0}` and `π⁻¹(U)`; `s̄(0) = o`. -/
+theorem explicitslice_base (D : ChartData k) (E : Set (MvPolynomial (Fin 3 ⊕ Fin 3) k)) (h0 : (0 : Fin 3 ⊕ Fin 3 → k) ∈ openSet E)
+    (hH : ∀ σ a, ∏ i, a i = 1 → ∀ s ∈ openSet E, sliceAct σ a s ∈ openSet E) :
+    ∃ (θ : invAlg k) (h00 : eval 0 θ.1 ≠ 0) (ψ : chartRing D.d D.I →+* Localization.Away θ) (h : chartRing D.d D.I),
+     (∀ s, eval s θ.1 ≠ 0 → s ∈ openSet E) ∧ IsEtaleHom (A := chartRing D.d D.I) (B := Localization.Away θ) ψ ∧
+     (invEval θ 0 h00).comp ψ = chartEval D.d D.I f₀ D.h₀ ∧ chartEval D.d D.I f₀ D.h₀ h ≠ 0 ∧ IsUnit (ψ h)</pre><details><summary>Proof (16 lines)</summary><pre>:= by
+  obtain ⟨θ, h1, h2, hne, ψ, incl, Φ, j, e1, e2, e3, e4, et, ⟨po, ⟨-, -⟩, ⟨ji, jr⟩, -, h, hh0, hhs, -⟩, -⟩ := explicitslice D E h0 hH
+  refine ⟨θ, h1, ψ, h, fun s hs =&gt; (h2 s hs).1, et, ?_, hh0, ?_⟩
+  · rw [e1]; congr 1; exact sliceAt_zero
+  · have hu := ringB_unit θ (j (ψ h)) (fun p =&gt; by
+      rw [e4]
+      have := DFunLike.congr_fun (e1 p.1.2 p.2.2) h
+      exact fun h9 =&gt; hhs _ p.2.2 (this.symm.trans h9))
+    obtain ⟨b&#x27;, hb&#x27;⟩ := hu.exists_right_inv
+    have hinv : ∀ g : SL(4, k), g • b&#x27; = b&#x27; := fun g =&gt; by
+      have h3 : g • (j (ψ h)) = j (ψ h) := (jr _).mpr ⟨_, rfl⟩ g
+      have h4 := congrArg (g • ·) hb&#x27;
+      simp only [smul_mul&#x27;, h3, smul_one] at h4
+      exact hu.mul_left_cancel (h4.trans hb&#x27;.symm)
+    obtain ⟨t, rfl⟩ := (jr b&#x27;).mp hinv
+    exact IsUnit.of_mul_eq_one t (ji (by rw [map_mul, hb&#x27;, map_one]))</pre></details></section>
+<section id="doc/CubicGIT.thmC_slice_ac"><h3>CubicGIT.thmC_slice_ac</h3><p>theorem in <code>GITCubicSurfaces/Luna/Slice.lean</code>, line 256; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- Thm. `explicitslice` (a) and (c), in the chart `D₊(I)` of `Mbar`. The map `ψ` is `s̄` on rings,
+pinned down by its values at points. -/
+theorem thmC_slice_ac (d : ℕ) (hd : 0 &lt; d) (I : MvPolynomial Mon3 k)
+    (hI : I.IsHomogeneous d) (hinv : IsInvariant I) (h : evalAt I (f₀ : CubicForm k) ≠ 0) :
+    ∃ θ : invAlg k, constantCoeff θ.1 ≠ 0 ∧
+      ∃ hne : ∀ s, eval s θ.1 ≠ 0 → evalAt I (sliceAt s) ≠ 0,
+      (∃ ψ : chartRing d I →+* Localization.Away θ, IsEtaleHom (A := chartRing d I) (B := Localization.Away θ) ψ ∧
+        ∀ s (hs : eval s θ.1 ≠ 0), (invEval θ s hs).comp ψ = chartEval d I (sliceAt s) (hne s hs)) ∧
+      ∀ s, eval s θ.1 ≠ 0 →
+        (∀ g : Matrix (Fin 4) (Fin 4) k, IsUnit g.det →
+          ((∃ c : k, c ≠ 0 ∧ subst g (sliceAt s).1 = C c * (sliceAt s).1) ↔
+            ∃ (e : k) (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → k), e ≠ 0 ∧ ∏ i, a i = 1 ∧
+              sliceAct σ a s = s ∧ g = e • hMat σ a)) ∧
+        (ClosedOrbit (sliceAt s) ↔ HClosed s)</pre><details><summary>Proof (4 lines)</summary><pre>:= by
+  obtain ⟨θ, h1, -, hne, ψ, -, -, -, h2, -, -, -, h3, -, h4⟩ := explicitslice ⟨d, hd, I, hI, hinv, h⟩ {1}
+    ⟨1, rfl, by simp⟩ (fun _ _ _ _ _ =&gt; ⟨1, rfl, by simp⟩)
+  exact ⟨θ, by rwa [constantCoeff_eq_eval], hne, ⟨ψ, h3, h2⟩, h4⟩</pre></details></section>
+<h2><a href="../../chap-luna.html#thm:smooth">Theorem 8.9</a> Theorem C, smoothness</h2>
+<section id="doc/CubicGIT.thmC_smooth"><h3>CubicGIT.thmC_smooth</h3><p>theorem in <code>GITCubicSurfaces/Luna/Smooth.lean</code>, line 158; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- **Theorem C, smoothness** (article Cor. `discriminant`): `Mbar` is smooth of dimension 4 at `o`. -/
+theorem thmC_smooth (d : ℕ) (hd : 0 &lt; d) (I : MvPolynomial Mon3 k)
+    (hI : I.IsHomogeneous d) (hinv : IsInvariant I) (h : evalAt I (f₀ : CubicForm k) ≠ 0) :
+    IsRegularLocalRing (LocalRingAt d I f₀ h) ∧ ringKrullDim (LocalRingAt d I f₀ h) = 4</pre><details><summary>Proof (7 lines)</summary><pre>:= by
+  let D : ChartData k := ⟨d, hd, I, hI, hinv, h⟩
+  obtain ⟨N, -⟩ := exists_nbhd D (θ₀ := 1) (fun _ _ _ _ =&gt; by simp) (by simp)
+  have hne : N.Θ ≠ 0 := fun e =&gt; N.Θ_zero (by rw [e]; exact map_zero _)
+  obtain ⟨h1, h2⟩ := etale_point (k := k) (A := chartRing D.d D.I) (R := invAlg k) N.Θ hne N.ψ N.ψ_etale
+    (invEval N.Θ 0 N.Θ_zero) (invEval_surjective N.Θ 0 N.Θ_zero) (RingHom.ker (chartEval D.d D.I f₀ D.h₀)) N.ker_zero
+  exact ⟨h1, h2.trans invAlg_dim⟩</pre></details></section>
+<h2><a href="../../chap-luna.html#lem:models_agree">Lemma 8.10</a> The two models of the quotient agree</h2>
+<section id="doc/CubicGIT.chart_iff_git"><h3>CubicGIT.chart_iff_git</h3><p>theorem in <code>GITCubicSurfaces/Luna/Consequences.lean</code>, line 18; no assumed axiom, only Lean's standard ones</p><pre>/-- The two models of `Mbar` near `o` have the same points: two forms in the chart have the same values on
+`chartRing` iff they are `GITEquiv`. -/
+theorem chart_iff_git (D : ChartData k) (f f&#x27; : CubicForm k) (hf : evalAt D.I f ≠ 0) (hf&#x27; : evalAt D.I f&#x27; ≠ 0) :
+    (∀ x, chartEval D.d D.I f hf x = chartEval D.d D.I f&#x27; hf&#x27; x) ↔ GITEquiv f f&#x27;</pre><details><summary>Proof (28 lines)</summary><pre>:= by
+  constructor
+  · intro H e P hP hinv
+    let x : Localization.Away D.I := IsLocalization.mk&#x27; _ (P ^ D.d) (⟨D.I ^ e, e, rfl⟩ : Submonoid.powers D.I)
+    have hx : x * algebraMap _ _ D.I ^ e = algebraMap _ _ (P ^ D.d) := by
+      rw [← map_pow]; exact IsLocalization.mk&#x27;_spec _ _ (⟨D.I ^ e, e, rfl⟩ : Submonoid.powers D.I)
+    have hmem : x ∈ chartRing D.d D.I := Algebra.subset_adjoin ⟨e, P ^ D.d, hP.pow D.d, fun g f =&gt; by
+      have := hinv g f; simp only [evalAt] at this ⊢; rw [map_pow, map_pow, this], hx⟩
+    have h1 := chartEval_eq hf ⟨x, hmem⟩ hx
+    have h2 := chartEval_eq hf&#x27; ⟨x, hmem⟩ hx
+    rw [H] at h1
+    have e1 : ∀ f, evalAt (P ^ D.d) f = evalAt P f ^ D.d := fun f =&gt; map_pow _ _ _
+    rw [e1] at h1 h2
+    have hd := D.hd.ne&#x27;
+    rw [← pow_eq_zero_iff hd, ← h1, ← pow_eq_zero_iff (a := evalAt P f&#x27;) hd, ← h2]
+    simp [hf, hf&#x27;]
+  · intro H x
+    obtain ⟨n, P, hP, hinv, h⟩ := chartRing_exists D.hI D.hinv x
+    have h1 := chartEval_eq hf x h
+    have h2 := chartEval_eq hf&#x27; x h
+    set c := chartEval D.d D.I f hf x
+    have hQ : ∀ f, evalAt (P - C c * D.I ^ n) f = evalAt P f - c * evalAt D.I f ^ n := fun f =&gt; by
+      simp [evalAt]
+    have := (H (n * D.d) (P - C c * D.I ^ n) (hP.sub (by
+      have := (isHomogeneous_C Mon3 c).mul (D.hI.pow n)
+      rwa [zero_add, mul_comm D.d n] at this)) (fun g f =&gt; by rw [hQ, hQ, hinv, D.hinv])).mp (by rw [hQ, ← h1, sub_self])
+    rw [hQ, ← h2, ← sub_mul] at this
+    exact (sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right (pow_ne_zero n hf&#x27;))).symm</pre></details></section>
+<h2><a href="../../chap-luna.html#cor:discriminant">Corollary 8.11</a> Theorem C, the locus of singular surfaces</h2>
+<section id="doc/CubicGIT.thmC_disc_preimage"><h3>CubicGIT.thmC_disc_preimage</h3><p>theorem in <code>GITCubicSurfaces/Luna/Disc.lean</code>, line 266; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- **Cor. `discriminant`, the preimage.** Near `0` the preimage of the locus of singular surfaces under
+`ψ` is the hypersurface `Δ = 0`: on points, and as an equality of radicals. Moreover this locus is closed in a
+neighbourhood `{h ≠ 0}` of `o`: a form there at which all functions of `singIdeal` vanish is singular.
+
+The article claims that the locus is closed in all of `Mbar`; that is not proved here. -/
+theorem thmC_disc_preimage (d : ℕ) (hd : 0 &lt; d) (I : MvPolynomial Mon3 k) (hI : I.IsHomogeneous d)
+    (hinv : IsInvariant I) (h₀ : evalAt I (f₀ : CubicForm k) ≠ 0) :
+    ∃ θ : invAlg k, eval 0 θ.1 ≠ 0 ∧ ∃ hne : ∀ s, eval s θ.1 ≠ 0 → evalAt I (sliceAt s) ≠ 0,
+      (∀ s, eval s θ.1 ≠ 0 → ((∃ p, SingularAt (sliceAt s) p) ↔ eval s (discInv k).1 = 0)) ∧
+      (∃ ψ : chartRing d I →+* Localization.Away θ, IsEtaleHom (A := chartRing d I) (B := Localization.Away θ) ψ ∧
+        (∀ s (hs : eval s θ.1 ≠ 0), (invEval θ s hs).comp ψ = chartEval d I (sliceAt s) (hne s hs)) ∧
+        ((singIdeal d I).map ψ).radical =
+          (Ideal.span {algebraMap (invAlg k) (Localization.Away θ) (discInv k)}).radical) ∧
+      ∃ h : chartRing d I, chartEval d I f₀ h₀ h ≠ 0 ∧ ∀ (f : CubicForm k) (hf : evalAt I f ≠ 0),
+        chartEval d I f hf h ≠ 0 → ((∀ x ∈ singIdeal d I, chartEval d I f hf x = 0) ↔ ∃ p, SingularAt f p)</pre><details><summary>Proof (26 lines)</summary><pre>:= by
+  let D : ChartData k := ⟨d, hd, I, hI, hinv, h₀⟩
+  obtain ⟨θ, hinv, h0, hθ⟩ := exists_sing (k := k)
+  obtain ⟨N, hN₀⟩ := exists_nbhd D hinv h0
+  have hN := fun s hs =&gt; hθ s (hN₀ s (N.ne₁ hs))
+  haveI := loc_finiteType (k := k) N.Θ
+  obtain ⟨h, h1, h3⟩ := open_avoid (k := k) (A := chartRing D.d D.I) (B := Localization.Away N.Θ) N.ψ N.ψ_etale
+    1 (invEval N.Θ 0 N.Θ_zero) (by rw [map_one]; exact one_ne_zero)
+  replace h1 : chartEval D.d D.I f₀ D.h₀ h ≠ 0 := fun e =&gt; h1 (by
+    have : h ∈ RingHom.ker (chartEval D.d D.I f₀ D.h₀) := e
+    rw [N.ker_zero] at this; exact this)
+  refine ⟨N.Θ, N.Θ_zero, fun s hs =&gt; N.I_ne hs, hN, ⟨N.ψ, N.ψ_etale, fun s hs =&gt; N.ψ_eval hs, le_antisymm ?_ ?_⟩,
+    h, h1, fun f hf hh =&gt; ⟨fun H =&gt; ?_, fun H x hx =&gt; mem_singIdeal.mp hx f hf H⟩⟩
+  · exact Ideal.radical_le_radical_iff.mpr (N.sing_le hN)
+  · exact Ideal.radical_le_radical_iff.mpr ((Ideal.span_singleton_le_iff_mem _).mpr (N.disc_mem hN))
+  · obtain ⟨w&#x27;, -, h6⟩ := h3 (RingHom.ker (chartEval D.d D.I f hf)) inferInstance hh
+    have h7 := N.point_over hf w&#x27; fun x hx =&gt; h6 x hx
+    obtain ⟨g, s, c, hg, hc, hs, hfc, hR⟩ := N.exists_of_point hf w&#x27; h7
+    have hle : ((singIdeal D.d D.I).map N.ψ).radical ≤ RingHom.ker w&#x27;.toRingHom := by
+      rw [(RingHom.ker_isPrime w&#x27;.toRingHom).radical_le_iff, Ideal.map_le_iff_le_comap]
+      exact fun x hx =&gt; (h7 x).trans (H x hx)
+    have h8 : eval s (discInv k).1 = 0 := (hR _).trans (hle (N.disc_mem hN))
+    refine singular_of_glAct (g := g⁻¹) (c := c⁻¹) ?_ (inv_ne_zero hc) ?_ ((hN s hs).mpr h8)
+    · exact (Matrix.isUnit_nonsing_inv_det _ (isUnit_iff_ne_zero.mpr hg)).ne_zero
+    · rw [hfc, glAct_smul, smul_smul, inv_mul_cancel₀ hc, one_smul, ← glAct_mul,
+        Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hg), glAct_one]</pre></details></section>
+<section id="doc/CubicGIT.thmC_disc_image"><h3>CubicGIT.thmC_disc_image</h3><p>theorem in <code>GITCubicSurfaces/Luna/Consequences.lean</code>, line 88; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- On `W°`, `Δ(s) = 0` iff `s̄(s)` lies in the image `𝒟`
+of the set of semistable singular surfaces (not only: iff `F_s` is singular). -/
+theorem thmC_disc_image (D : ChartData k) : ∃ θ : invAlg k, eval 0 θ.1 ≠ 0 ∧
+     (∀ s, eval s θ.1 ≠ 0 → (eval s (discInv k).1 = 0 ↔ ∃ f, Semistable f ∧ (∃ p, SingularAt f p) ∧ GITEquiv (sliceAt s) f))</pre><details><summary>Proof (13 lines)</summary><pre>:= by
+  obtain ⟨θ, h1, hne, c1, ⟨ψ, -, e1, rad⟩, -⟩ := thmC_disc_preimage D.d D.hd D.I D.hI D.hinv D.h₀
+  refine ⟨θ, h1, fun s hs =&gt; ⟨fun h =&gt; ⟨sliceAt s, ⟨D.d, D.I, D.hd, D.hI, D.hinv, hne s hs⟩, (c1 s hs).mpr h, fun _ _ _ _ =&gt; Iff.rfl⟩, ?_⟩⟩
+  rintro ⟨f, -, hsing, hg⟩
+  have hf : evalAt D.I f ≠ 0 := fun h =&gt; hne s hs ((hg D.d D.I D.hI D.hinv).mpr h)
+  have hle : ((singIdeal D.d D.I).map ψ).radical ≤ RingHom.ker (invEval θ s hs) := by
+    rw [(RingHom.ker_isPrime _).radical_le_iff, Ideal.map_le_iff_le_comap]
+    intro x hx
+    change invEval θ s hs (ψ x) = 0
+    rw [show invEval θ s hs (ψ x) = _ from DFunLike.congr_fun (e1 s hs) x, (chart_iff_git D _ f (hne s hs) hf).mpr hg x]
+    exact mem_singIdeal.mp hx f hf hsing
+  have := hle (rad ▸ Ideal.le_radical (Ideal.mem_span_singleton_self _))
+  exact (invEval_algebraMap θ s hs _).symm.trans this</pre></details></section>
+<section id="doc/CubicGIT.thmC_disc_smooth"><h3>CubicGIT.thmC_disc_smooth</h3><p>theorem in <code>GITCubicSurfaces/Luna/Disc.lean</code>, line 307; assumed axioms used: <span class="ax">Hilbert–Mumford, quotient theorem, Luna's lemma</span></p><pre>/-- **Theorem C, the locus of singular surfaces** (article Cor. `discriminant`): with its reduced structure it is
+smooth of dimension 3 at `o`. -/
+theorem thmC_disc_smooth (d : ℕ) (hd : 0 &lt; d)
+    (I : MvPolynomial Mon3 k) (hI : I.IsHomogeneous d) (hinv : IsInvariant I)
+    (h : evalAt I (f₀ : CubicForm k) ≠ 0) :
+    RegularQuotient (LocalRingAt d I f₀ h)
+      ((singIdeal d I).map (algebraMap (chartRing d I) (LocalRingAt d I f₀ h))) 3</pre><details><summary>Proof (11 lines)</summary><pre>:= by
+  let D : ChartData k := ⟨d, hd, I, hI, hinv, h⟩
+  obtain ⟨θ, hinv, h0, hθ⟩ := exists_sing (k := k)
+  obtain ⟨N, hN⟩ := exists_nbhd D hinv h0
+  have hN&#x27; := fun s hs =&gt; hθ s (hN s (N.ne₁ hs))
+  have hne : N.Θ ≠ 0 := fun e =&gt; N.Θ_zero (by rw [e]; exact map_zero _)
+  exact etale_disc (k := k) (A := chartRing D.d D.I) (R := invAlg k) N.Θ hne N.ψ N.ψ_etale
+    (invEval N.Θ 0 N.Θ_zero) (invEval_surjective N.Θ 0 N.Θ_zero) (RingHom.ker (chartEval D.d D.I f₀ D.h₀)) N.ker_zero
+    (singIdeal D.d D.I) (singIdeal_isRadical _ _) (discInv k) (N.sing_le hN&#x27;) (N.disc_mem hN&#x27;)
+    (tauE k) (fun R =&gt; (tauE_fst R).trans (invEval_algebraMap N.Θ 0 N.Θ_zero R).symm)
+    (by rw [tauE_fst, eval_discInv]; simp) tauE_disc_ne 3 (invAlg_dim.trans (by norm_num))</pre></details></section>
+</body></html>

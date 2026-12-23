@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The slice</title>
+<link rel="next" href="chap-luna.html" title="The étale slice and Theorem C" />
+<link rel="prev" href="chap-theorem_B.html" title="The boundary and Theorem B" />
+<link rel="up" href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The GIT quotient of cubic surfaces: Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-introduction.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-introduction.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">What is assumed</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000003"><span class="toc_ref">1.2</span> <span class="toc_entry">How the Lean statements differ from the article</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000004"><span class="toc_ref">1.3</span> <span class="toc_entry">How to read this blueprint</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-definitions.html"><span class="toc_ref">2</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="chap-axioms.html"><span class="toc_ref">3</span> <span class="toc_entry">The three assumed inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html"><span class="toc_ref">4</span> <span class="toc_entry">One-parameter subgroups and maximal families</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-families.html#a0000000005"><span class="toc_ref">4.1</span> <span class="toc_entry">Orbits and limits</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html#a0000000006"><span class="toc_ref">4.2</span> <span class="toc_entry">The maximal families</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html"><span class="toc_ref">5</span> <span class="toc_entry">Singularities and Theorem A</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-theorem_A.html#a0000000007"><span class="toc_ref">5.1</span> <span class="toc_entry">Coordinates at a singular point</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000008"><span class="toc_ref">5.2</span> <span class="toc_entry">Power series</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000009"><span class="toc_ref">5.3</span> <span class="toc_entry">Recognizing and excluding \(A_1\) and \(A_2\)</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000010"><span class="toc_ref">5.4</span> <span class="toc_entry">Theorem A</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-theorem_B.html"><span class="toc_ref">6</span> <span class="toc_entry">The boundary and Theorem B</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap-slice.html"><span class="toc_ref">7</span> <span class="toc_entry">The slice</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-slice.html#a0000000011"><span class="toc_ref">7.1</span> <span class="toc_entry">The stabilizer and the normal space</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000012"><span class="toc_ref">7.2</span> <span class="toc_entry">Stability on the slice</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000013"><span class="toc_ref">7.3</span> <span class="toc_entry">The ring of invariants</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-luna.html"><span class="toc_ref">8</span> <span class="toc_entry">The étale slice and Theorem C</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-luna.html#a0000000014"><span class="toc_ref">8.1</span> <span class="toc_entry">The hypotheses of Luna’s lemma</span></a>
+ </li>
+<li class="">
+  <a href="chap-luna.html#a0000000015"><span class="toc_ref">8.2</span> <span class="toc_entry">Theorem C</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-leftout.html"><span class="toc_ref">9</span> <span class="toc_entry">Parts of the article that are not formalized</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:slice">7 The slice</h1>
+
+<p>This chapter contains the part of Theorem C that does not use Luna’s lemma. </p>
+<h1 id="a0000000011">7.1 The stabilizer and the normal space</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:equivariant">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.1</span>
+    <span class="lemma_thmtitle">The slice is equivariant</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#lem:equivariant">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.slice_equivariant" class="lean_decl">CubicGIT.slice_equivariant</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(h\in H\) and \(s\in W\), the substitution \(h\) sends \(F_s\) to \(F_{h\cdot s}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000048">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Direct computation. The product \(xyz\) is preserved because \(a_1a_2a_3=1\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:stabilizer">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.2</span>
+    <span class="lemma_thmtitle">The stabilizer of \(f_0\)</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#lem:stabilizer">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-slice.html#lem:equivariant">Lemma 7.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_stab" class="lean_decl">CubicGIT.thmC_stab</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   An invertible matrix \(g\) sends \(f_0\) to a multiple of itself if and only if \(g=d\cdot h\) with \(d\in k^\times \) and \(h\in H\). That is, the stabilizer of \([f_0]\) in \(\operatorname {PGL}_4\) is \(H=T\rtimes S_3\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000049">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(g\) permutes the three singular points of Lemma&#160;<a href="chap-theorem_B.html#lem:f0_singular">6.2</a>. After a permutation it acts by \(x_j\mapsto a_jx_j+\alpha _jw\), \(w\mapsto dw\). The coefficients of \(xyw\), \(xzw\) and \(yzw\) force \(\alpha _j=0\), and then \(a_1a_2a_3=d^3\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:normal_space">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.3</span>
+    <span class="lemma_thmtitle">The normal space</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#lem:normal_space">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_normal" class="lean_decl">CubicGIT.thmC_normal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   \(V=\mathfrak {gl}_4\cdot f_0\oplus \langle x^3,y^3,z^3,x^2w,y^2w,z^2w\rangle \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000050">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(\mathfrak {gl}_4\cdot f_0\) is spanned by the products of a variable with a partial derivative of \(f_0\), that is by the monomials divisible by \(yz\), \(xz\), \(xy\) or \(w^2\). The six remaining cubic monomials are those in the statement. </p>
+
+  </div>
+</div>
+<h1 id="a0000000012">7.2 Stability on the slice</h1>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:slice_orbits">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">7.4</span>
+    <span class="proposition_thmtitle">Orbits of \(H\) on \(W\)</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#prop:slice_orbits">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_slicestab" class="lean_decl">CubicGIT.thmC_slicestab</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(s=(u,v)\in W\). </p>
+<ol class="enumerate">
+  <li><p>If \((u_i,v_i)\ne (0,0)\) for \(i=1,2,3\), then the orbit \(H\cdot s\) is closed in \(W\) and the stabilizer of \(s\) in \(H\) is finite. </p>
+</li>
+  <li><p>If \((u_i,v_i)=(0,0)\) for some \(i\), then \(0\) lies in the closure of \(H\cdot s\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>(a) Let \(s'\) be in the closure of \(T\cdot s\). The monomials \(m_1m_2m_3\) with \(m_i\in \{ u_i^2,v_i^3\} \) are invariant, and so are \(u_1u_2u_3\) and \(v_1v_2v_3\). Comparing their values at \(s\) and \(s'\) gives \(a_i\) with \(u_i'=a_i^3u_i\), \(v_i'=a_i^2v_i\) and \((a_1a_2a_3)^6=1\). The \(a_i\) can be corrected by roots of unity so that \(a_1a_2a_3=1\). For finiteness, each \(a_i\) solves an equation \(a^3=\ast \) or \(a^2=\ast \). </p>
+<p>(b) If \(i=1\), then \(\operatorname {diag}(t^{-2},t,t,1)\cdot s\to 0\) as \(t\to 0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:theta">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7.5</span>
+    <span class="lemma_thmtitle">An invariant neighbourhood</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#lem:theta">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_theta₀" class="lean_decl">CubicGIT.exists_theta₀</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.exists_theta" class="lean_decl">CubicGIT.exists_theta</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\ne 0\) such that, if \(\theta (u,v)\ne 0\), every singular point \(p\) of \(F_{u,v}\) satisfies \(p_i\ne 0\) and \(p_i^2\neq C_j(p)C_l(p)\) for some \(i\), where \(\{ i,j,l\} =\{ 1,2,3\} \) and \(C_j=3u_jx_j+2v_jw\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000052">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> A singular point that violates this is a common zero of seven forms: the four partial derivatives and the cubics \(x_i(x_i^2-C_jC_l)\). At \((u,v)=0\) the multiples of these forms contain all \(35\) monomials of degree \(4\). So there is a \(35\times 35\) determinant \(\theta _0(u,v)\) with \(\theta _0(0)\neq 0\) whose nonvanishing excludes common zeros. It is \(T\)-invariant, and \(\theta \) is the product of its translates under \(S_3\). In the article this step uses that \(\mathbb {P}^3\) is complete. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:slice_singularities">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">7.6</span>
+    <span class="proposition_thmtitle">Singularities on the slice</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#prop:slice_singularities">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:quadratic">Lemma 5.1</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_positive">Lemma 5.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:A1_not_A2">Lemma 5.9</a></li>
+          
+          <li><a href="chap-theorem_A.html#thm:theorem_A">Theorem 5.10</a></li>
+          
+          <li><a href="chap-slice.html#lem:theta">Lemma 7.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_sing" class="lean_decl">CubicGIT.thmC_sing</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\ne 0\) such that the following holds if \(\theta (u,v)\ne 0\). Put \(P_i(\tau )=\tau ^3+v_i\tau +u_i\) and \(\Delta _i=4v_i^3+27u_i^2\). </p>
+<ol class="enumerate">
+  <li><p>The singular points of \(F_{u,v}\) are the points \(e_i+\tau e_4\) with \(P_i(\tau )=P_i'(\tau )=0\). </p>
+</li>
+  <li><p>For each \(i\) there is no such \(\tau \) if \(\Delta _i\neq 0\), and exactly one if \(\Delta _i=0\). </p>
+</li>
+  <li><p>The point is of type \(A_1\) if \((u_i,v_i)\ne (0,0)\) and of type \(A_2\) if \((u_i,v_i)=(0,0)\). </p>
+</li>
+  <li><p>\(F_{u,v}\) is semistable, and it is stable if and only if \((u_i,v_i)\ne (0,0)\) for \(i=1,2,3\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000053">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(p\) be singular with \(p_1\neq 0\) and \(p_1^2\ne C_2C_3\). The equations \(xz+yC_2=0\) and \(xy+zC_3=0\) give \(y=z=0\). At \([1:0:0:\tau ]\) we have \(F=P_1(\tau )\) and \(\partial _wF=P_1'(\tau )\). The quadratic part of the local equation has rank \(3\) if \(\tau \ne 0\). If \(\tau =0\), it is \(yz\) and the cubic part contains the cube of the third coordinate. Lemma&#160;<a href="chap-theorem_A.html#lem:type_positive">5.6</a> gives the type, and Theorem&#160;<a href="chap-theorem_A.html#thm:theorem_A">5.10</a> gives the last claim. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:slice_over_o">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">7.7</span>
+    <span class="corollary_thmtitle">Which \(F_{u,v}\) lie over \(o\)</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#cor:slice_over_o">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:quotient_points">Definition 2.3</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_B.html#cor:boundary">Corollary 6.6</a></li>
+          
+          <li><a href="chap-slice.html#prop:slice_singularities">Proposition 7.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_over_o" class="lean_decl">CubicGIT.thmC_over_o</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\neq 0\) such that, if \(\theta (u,v)\neq 0\), then \(\pi ([F_{u,v}])=o\) if and only if \((u_i,v_i)=(0,0)\) for some \(i\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000054">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Proposition&#160;<a href="chap-slice.html#prop:slice_singularities">7.6</a> this condition says that \(F_{u,v}\) is semistable and not stable. Such forms lie over \(o\) by Proposition&#160;<a href="chap-theorem_B.html#prop:degenerate">6.1</a>, and stable ones do not. </p>
+
+  </div>
+</div>
+<h1 id="a0000000013">7.3 The ring of invariants</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:invariants">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">7.8</span>
+    <span class="theorem_thmtitle">Theorem C, the invariants</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#thm:invariants">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:slice">Definition 2.8</a></li>
+          
+          <li><a href="chap-definitions.html#def:inv_gen">Definition 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_invariants" class="lean_decl">CubicGIT.thmC_invariants</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(k[W]^H=k[A,B,E_1,E_2]\), and \(A,B,E_1,E_2\) are algebraically independent. So \(W/\! \! /H\cong \mathbb A^4\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>A monomial \(\prod u_i^{p_i}v_i^{q_i}\) is \(T\)-invariant if and only if \(3p_i+2q_i\) does not depend on \(i\). Let \(P\) be an \(H\)-invariant polynomial. On \(v_2=v_3=0\), and then on \(v_3=0\), it agrees with a polynomial \(Q\) in \(A,B,E_1,E_2\). By symmetry \(P-Q\) is divisible by \(v_1v_2v_3=A\), and one concludes by induction on the common value of \(3p_i+2q_i\). For independence, \(A,B,E_1,E_2\) take all values with \(B\neq 0\), as one sees by solving a cubic equation. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:disc_identity">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">7.9</span>
+    <span class="corollary_thmtitle">The discriminant</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-slice.html#cor:disc_identity">#</a>
+    
+    <a class="icon proof" href="chap-slice.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:inv_gen">Definition 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmC_disc" class="lean_decl">CubicGIT.thmC_disc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   \(\Delta _1\Delta _2\Delta _3=64A^3+432E_1+2916E_2+19683B^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Expand. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-theorem_B.html" title="The boundary and Theorem B"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-luna.html" title="The étale slice and Theorem C"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

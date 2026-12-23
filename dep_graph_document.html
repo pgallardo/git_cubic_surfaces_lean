@@ -1,0 +1,2575 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Red hexagons</dt><dd>the three inputs that are <em>assumed</em>, as Lean axioms</dd>
+      
+      <dt>Dark green</dt><dd>proved in Lean from its standard axioms alone</dd>
+      
+      <dt>Light green ellipses</dt><dd>proved in Lean, using at least one of the three assumed inputs</dd>
+      
+      <dt>Grey</dt><dd>in the article, not formalized</dd>
+      
+      <dt>Dashed arrows</dt><dd>used in the statement</dd>
+      
+      <dt>Solid arrows</dt><dd>used in the proof</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="ax:hilbert_mumford_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="ax:hilbert_mumford" style="display: none">
+    <div class="thm_thmheading">
+      <span class="axiom_thmcaption">
+      Axiom
+      </span>
+      <span class="axiom_thmlabel">3.1</span><span class="axiom_thmtitle">Hilbert–Mumford criterion</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f\neq 0\) be a cubic form. </p>
+<ol class="enumerate">
+  <li><p>If \(f\) is unstable, there is a one-parameter subgroup \(\rho \) of \(\operatorname {SL}_4\) with \(\lim _{t\to 0}\rho (t)\cdot f=0\). </p>
+</li>
+  <li><p>If \(f\) is not stable, there is a nontrivial one-parameter subgroup \(\rho \) of \(\operatorname {SL}_4\) such that \(\lim _{t\to 0}\rho (t)\cdot f\) exists. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-axioms.html#ax:hilbert_mumford">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.hilbert_mumford">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="ax:luna_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="ax:luna" style="display: none">
+    <div class="thm_thmheading">
+      <span class="axiom_thmcaption">
+      Axiom
+      </span>
+      <span class="axiom_thmlabel">3.3</span><span class="axiom_thmtitle">Luna’s fundamental lemma, for \(\operatorname {SL}_4\)</span></div>
+    <div class="thm_thmcontent"><p>   Let \(X=\operatorname {Spec}A\) and \(Y=\operatorname {Spec}B\) be smooth affine varieties with algebraic actions of \(G=\operatorname {SL}_4\), let \(\varphi \colon Y\to X\) be equivariant, and let \(y\in Y\). Suppose that \(\varphi \) is étale at \(y\), that the orbits of \(y\) and \(\varphi (y)\) are closed, and that \(\varphi \) is injective on the orbit of \(y\). Then there is \(\theta \in B^G\) with \(\theta (y)\ne 0\) such that \(Y_\theta /\! \! /G\to X/\! \! /G\) is étale and \(Y_\theta \cong X\times _{X/\! \! /G}(Y_\theta /\! \! /G)\). </p>
+</div>
+
+    <a class="latex_link" href="chap-axioms.html#ax:luna">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.luna_fundamental_lemma">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="ax:mumford_quotient_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="ax:mumford_quotient" style="display: none">
+    <div class="thm_thmheading">
+      <span class="axiom_thmcaption">
+      Axiom
+      </span>
+      <span class="axiom_thmlabel">3.2</span><span class="axiom_thmtitle">Mumford’s quotient theorem</span></div>
+    <div class="thm_thmcontent">
+<ol class="enumerate">
+  <li><p>Every semistable form is GIT equivalent to a polystable form. That is, every fibre of \(\pi \) contains a closed orbit. </p>
+</li>
+  <li><p>If \(f\) is stable, \(h\) is semistable and the two are GIT equivalent, then \(h\) is stable. That is, the stable locus is saturated. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-axioms.html#ax:mumford_quotient">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.mumford_quotient">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:boundary_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:boundary" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">6.6</span><span class="corollary_thmtitle">Theorem B, the boundary and its fibre</span></div>
+    <div class="thm_thmcontent"><p>   Let \(o=\pi ([f_0])\). </p>
+<ol class="enumerate">
+  <li><p>\(o\) is the only point of \(\overline{M}\) that is not the image of a stable form. </p>
+</li>
+  <li><p>A form \(f\ne 0\) is semistable with \(\pi ([f])=o\) if and only if all its singular points are of type \(A_1\) or \(A_2\) and at least one is of type \(A_2\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#cor:boundary">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmB_boundary" class="lean_decl">CubicGIT.thmB_boundary</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmB_fibre" class="lean_decl">CubicGIT.thmB_fibre</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.gitEquiv_f₀_iff" class="lean_decl">CubicGIT.gitEquiv_f₀_iff</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_stable_iff_A2" class="lean_decl">CubicGIT.not_stable_iff_A2</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:dimension_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:dimension" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">9.1</span><span class="corollary_thmtitle">Dimension of the quotient</span></div>
+    <div class="thm_thmcontent"><p>  \(\overline{M}\) is an irreducible normal projective variety of dimension \(4\). </p>
+</div>
+
+    <a class="latex_link" href="chap-leftout.html#cor:dimension">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:disc_closed_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:disc_closed" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">9.3</span><span class="corollary_thmtitle">The locus of singular surfaces is closed</span></div>
+    <div class="thm_thmcontent"><p>  \(\mathcal D\) is closed in all of \(\overline{M}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-leftout.html#cor:disc_closed">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:disc_identity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:disc_identity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">7.9</span><span class="corollary_thmtitle">The discriminant</span></div>
+    <div class="thm_thmcontent"><p>   \(\Delta _1\Delta _2\Delta _3=64A^3+432E_1+2916E_2+19683B^2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#cor:disc_identity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_disc">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:discriminant_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:discriminant" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">8.11</span><span class="corollary_thmtitle">Theorem C, the locus of singular surfaces</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\mathcal D\subset \overline{M}\) be the image of the set of semistable singular surfaces. </p>
+<ol class="enumerate">
+  <li><p>Near \(0\), the preimage of \(\mathcal D\) under \(\bar s\) is the hypersurface \(\Delta _1\Delta _2\Delta _3=0\). </p>
+</li>
+  <li><p>\(\mathcal D\) is closed in a neighbourhood of \(o\). </p>
+</li>
+  <li><p>With its reduced structure, \(\mathcal D\) is smooth of dimension \(3\) at \(o\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#cor:discriminant">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmC_disc_preimage" class="lean_decl">CubicGIT.thmC_disc_preimage</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmC_disc_image" class="lean_decl">CubicGIT.thmC_disc_image</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmC_disc_smooth" class="lean_decl">CubicGIT.thmC_disc_smooth</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:hm_support_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:hm_support" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">4.7</span><span class="corollary_thmtitle">Numerical criterion on supports</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f\ne 0\). Then \(f\) is not stable (respectively, unstable) if and only if there are \(g\in \operatorname {SL}_4\) and a nonzero \(r\in \mathbb {Z}^4\), decreasing with sum \(0\), such that all monomials of \(g\cdot f\) have weight \(\ge 0\) (respectively, \({\gt}0\)). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#cor:hm_support">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_stable_iff_supp" class="lean_decl">CubicGIT.not_stable_iff_supp</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_semistable_iff_supp" class="lean_decl">CubicGIT.not_semistable_iff_supp</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:normal_forms_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:normal_forms" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">4.12</span><span class="corollary_thmtitle">Normal forms</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f\ne 0\). Then \(f\) is not stable if and only if up to coordinates it lies in \(N_1\), that is \(f=wx\, \ell (x,y,z)+c(x,y,z)\). It is unstable if and only if up to coordinates it lies in \(U_3\), that is \(f=w\, q(x,y)+c(x,y,z)\) with no \(z^3\) term in \(c\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#cor:normal_forms">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_stable_iff_N1" class="lean_decl">CubicGIT.not_stable_iff_N1</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_semistable_iff_U3" class="lean_decl">CubicGIT.not_semistable_iff_U3</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cor:slice_over_o_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cor:slice_over_o" style="display: none">
+    <div class="thm_thmheading">
+      <span class="corollary_thmcaption">
+      Corollary
+      </span>
+      <span class="corollary_thmlabel">7.7</span><span class="corollary_thmtitle">Which \(F_{u,v}\) lie over \(o\)</span></div>
+    <div class="thm_thmcontent"><p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\neq 0\) such that, if \(\theta (u,v)\neq 0\), then \(\pi ([F_{u,v}])=o\) if and only if \((u_i,v_i)=(0,0)\) for some \(i\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#cor:slice_over_o">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_over_o">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:chart_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:chart" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.11</span><span class="definition_thmtitle">A chart of the quotient at \(o\)</span></div>
+    <div class="thm_thmcontent"><p>   Let \(I\) be an invariant, homogeneous of degree \(d{\gt}0\), with \(I(f_0)\ne 0\). The <em>chart ring</em> is \((k[V]^{\operatorname {SL}_4}[1/I])_0\), the ring of functions of the affine open set \(D_+(I)\ni o\) of \(\overline{M}\). A form \(f\) with \(I(f)\neq 0\) gives a point of the chart, by evaluation. The local ring of \(\overline{M}\) at that point is the localization of the chart ring there. The ring of functions of \(X=\pi ^{-1}(D_+(I))\) is \((k[V][1/I])_0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:chart">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.ChartData" class="lean_decl">CubicGIT.ChartData</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.chartRing" class="lean_decl">CubicGIT.chartRing</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.chartEval" class="lean_decl">CubicGIT.chartEval</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.LocalRingAt" class="lean_decl">CubicGIT.LocalRingAt</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.ChartData.ringA" class="lean_decl">CubicGIT.ChartData.ringA</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:cubic_forms_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:cubic_forms" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.1</span><span class="definition_thmtitle">Cubic forms</span></div>
+    <div class="thm_thmcontent"><p>  \(V=k[x,y,z,w]_3\) is the space of cubic forms and \(\operatorname {SL}_4\) acts on it by linear substitution: \(g\) sends the variable \(x_j\) to \(\sum _ig_{ij}x_i\). This is a left action. There are \(20\) cubic monomials. </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:cubic_forms">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.CubicForm" class="lean_decl">CubicGIT.CubicForm</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Mon3" class="lean_decl">CubicGIT.Mon3</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.subst" class="lean_decl">CubicGIT.subst</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:f0_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:f0" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.7</span><span class="definition_thmtitle">The boundary form</span></div>
+    <div class="thm_thmcontent"><p>   \(f_0=xyz+w^3\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:f0">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.f₀">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:families_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:families" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.5</span><span class="definition_thmtitle">Families of monomials</span></div>
+    <div class="thm_thmcontent"><p>   The weight of \(x^ay^bz^cw^d\) for \(r\in \mathbb {Z}^4\) is \(ar_0+br_1+cr_2+dr_3\). The six families of cubic monomials are given by the conditions </p>
+<div class="displaymath" id="a0000000016">
+  \[  N_1: d\le a,\quad N_2: 2d\le a+b,\quad N_3: c+d\le 2a,  \]
+</div>
+<div class="displaymath" id="a0000000017">
+  \[  U_1: b+c+d{\lt}3a,\quad U_2: 5d{\lt}3a+b+c,\quad U_3: c+5d{\lt}3a+3b .  \]
+</div>
+<p> A form lies in a family <em>up to coordinates</em> if after an invertible linear change of variables all its monomials satisfy the condition. </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:families">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.N1" class="lean_decl">CubicGIT.N1</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.N2" class="lean_decl">CubicGIT.N2</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.N3" class="lean_decl">CubicGIT.N3</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.U1" class="lean_decl">CubicGIT.U1</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.U2" class="lean_decl">CubicGIT.U2</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.U3" class="lean_decl">CubicGIT.U3</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.wt" class="lean_decl">CubicGIT.wt</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.SuppIn" class="lean_decl">CubicGIT.SuppIn</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.UpToCoords" class="lean_decl">CubicGIT.UpToCoords</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:inv_gen_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:inv_gen" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.9</span><span class="definition_thmtitle">The four invariants</span></div>
+    <div class="thm_thmcontent"><p>  \(A=v_1v_2v_3\), \(B=u_1u_2u_3\), and \(E_1,E_2\) are defined by \(\prod _i(v_i^3+\sigma u_i^2)=A^3+\sigma E_1+\sigma ^2E_2+\sigma ^3B^2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:inv_gen">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.invGen">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:luna_terms_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:luna_terms" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.10</span><span class="definition_thmtitle">Terms used in Luna’s lemma</span></div>
+    <div class="thm_thmcontent"><p>  For a \(k\)-algebra \(A\) on which \(\operatorname {SL}_4\) acts: the action is <em>algebraic</em> if each \(g\cdot a\) is polynomial in the entries of \(g\); the orbit of a \(k\)-point of \(\operatorname {Spec}A\) is <em>closed</em> if every \(k\)-point at which all functions vanishing on the orbit vanish lies in the orbit. An equivariant map \(A\to B\) induces a map \(A^{\operatorname {SL}_4}\to B^{\operatorname {SL}_4}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:luna_terms">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.IsRegularAction" class="lean_decl">CubicGIT.IsRegularAction</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.PointOrbitClosed" class="lean_decl">CubicGIT.PointOrbitClosed</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.invMap" class="lean_decl">CubicGIT.invMap</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:model_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:model" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.12</span><span class="definition_thmtitle">The model of \(\Gamma \times ^HW_\theta \)</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\Gamma =\operatorname {PGL}_4\), let \(\theta \in k[W]^H\) and \(W_\theta =\{ \theta \ne 0\} \). The ring of functions of \(\Gamma \times ^HW_\theta \) is modelled by the regular functions on \(\operatorname {GL}_4\times W_\theta \) that are constant on the orbits of \(k^\times \times H\). If \(I(F_s)\ne 0\) on \(W_\theta \), the map \(\varphi \colon [g,s]\mapsto g\cdot [F_s]\) to \(X\) is given on rings by \(\varphi ^*\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:model">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.Yp" class="lean_decl">CubicGIT.Yp</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.ringB" class="lean_decl">CubicGIT.ringB</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.SliceData" class="lean_decl">CubicGIT.SliceData</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.phi" class="lean_decl">CubicGIT.phi</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:one_ps_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:one_ps" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.4</span><span class="definition_thmtitle">One-parameter subgroups</span></div>
+    <div class="thm_thmcontent"><p>   A one-parameter subgroup of \(\operatorname {SL}_4\) is a group homomorphism \(\rho \colon k^\times \to \operatorname {SL}_4(k)\) whose entries are Laurent polynomials. We write \(\lim _{t\to 0}\rho (t)\cdot f=h\) if \(t\mapsto \rho (t)\cdot f\) extends to a polynomial curve with value \(h\) at \(t=0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:one_ps">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.OnePS" class="lean_decl">CubicGIT.OnePS</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.HasLimit" class="lean_decl">CubicGIT.HasLimit</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:quotient_points_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:quotient_points" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.3</span><span class="definition_thmtitle">Points of the quotient</span></div>
+    <div class="thm_thmcontent"><p>   Two forms are <em>GIT equivalent</em> if exactly the same homogeneous invariants vanish at them. The set of points of \(\overline{M}\) is the set of semistable forms modulo GIT equivalence. </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:quotient_points">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.GITEquiv" class="lean_decl">CubicGIT.GITEquiv</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.gitSetoid" class="lean_decl">CubicGIT.gitSetoid</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Mbar" class="lean_decl">CubicGIT.Mbar</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:sing_locus_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:sing_locus" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.13</span><span class="definition_thmtitle">The locus of singular surfaces</span></div>
+    <div class="thm_thmcontent"><p>   In a chart, the ideal of the locus \(\mathcal D\) of singular surfaces consists of the functions that vanish at every form of the chart that has a singular point. It is a radical ideal. On the slice, put \(\Delta _i=4v_i^3+27u_i^2\) and \(\Delta =\Delta _1\Delta _2\Delta _3\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:sing_locus">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.singIdeal" class="lean_decl">CubicGIT.singIdeal</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.RegularQuotient" class="lean_decl">CubicGIT.RegularQuotient</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.discInv" class="lean_decl">CubicGIT.discInv</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:slice_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:slice" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.8</span><span class="definition_thmtitle">The slice and the group \(H\)</span></div>
+    <div class="thm_thmcontent"><p>   For \((u,v)\in W=k^6\) put </p>
+<div class="displaymath" id="a0000000018">
+  \[  F_{u,v}=xyz+w^3+u_1x^3+u_2y^3+u_3z^3+v_1x^2w+v_2y^2w+v_3z^2w .  \]
+</div>
+<p> \(H=T\rtimes S_3\) is the group of pairs \((\sigma ,a)\) with \(\sigma \in S_3\) and \(a_1a_2a_3=1\). It acts on \(W\) by \(u_i\mapsto a_i^3u_i\), \(v_i\mapsto a_i^2v_i\) and by permuting the indices. \(k[W]^H\) is the algebra of \(H\)-invariant polynomials. </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:slice">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.hMat" class="lean_decl">CubicGIT.hMat</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.sliceAct" class="lean_decl">CubicGIT.sliceAct</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.sliceForm" class="lean_decl">CubicGIT.sliceForm</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.sliceAt" class="lean_decl">CubicGIT.sliceAt</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.HInvariant" class="lean_decl">CubicGIT.HInvariant</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.invAlg" class="lean_decl">CubicGIT.invAlg</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.HClosed" class="lean_decl">CubicGIT.HClosed</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:stability_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:stability" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.2</span><span class="definition_thmtitle">Stability</span></div>
+    <div class="thm_thmcontent"><p>   A form \(f\) is <em>semistable</em> if some homogeneous \(\operatorname {SL}_4\)-invariant polynomial of positive degree in the coefficients does not vanish at \(f\), and <em>unstable</em> otherwise. It is <em>polystable</em> if it is semistable and its orbit in \(\mathbb {P}V\) is closed in the semistable locus \(\mathbb {P}V^{\mathrm{ss}}\). It is <em>stable</em> if it is polystable and the stabilizer of \([f]\) in \(\operatorname {SL}_4\) is finite. Orbit closures are defined by the vanishing of homogeneous polynomials. </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:stability">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.evalAt" class="lean_decl">CubicGIT.evalAt</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.IsInvariant" class="lean_decl">CubicGIT.IsInvariant</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Semistable" class="lean_decl">CubicGIT.Semistable</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.SameOrbit" class="lean_decl">CubicGIT.SameOrbit</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.InOrbitClosure" class="lean_decl">CubicGIT.InOrbitClosure</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.ClosedOrbit" class="lean_decl">CubicGIT.ClosedOrbit</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.projStab" class="lean_decl">CubicGIT.projStab</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Polystable" class="lean_decl">CubicGIT.Polystable</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Stable" class="lean_decl">CubicGIT.Stable</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:type_A_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:type_A" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2.6</span><span class="definition_thmtitle">Singular points of type \(A_n\)</span></div>
+    <div class="thm_thmcontent"><p>   A point \(p\ne 0\) of \(k^4\) is a singular point of \(\{ f=0\} \) if \(f\) and its partial derivatives vanish at \(p\). It is of <em>type \(A_n\)</em> if in some affine chart at \(p\), with local equation \(g\), there is an isomorphism of \(k\)-algebras \(k[[X,Y,Z]]/(g)\cong k[[X,Y,Z]]/(XY+Z^{n+1})\). </p>
+</div>
+
+    <a class="latex_link" href="chap-definitions.html#def:type_A">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.SingularAt" class="lean_decl">CubicGIT.SingularAt</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.localEq" class="lean_decl">CubicGIT.localEq</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.IsTypeA" class="lean_decl">CubicGIT.IsTypeA</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:A1_not_A2_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:A1_not_A2" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.9</span><span class="lemma_thmtitle">\(A_1\) and \(A_2\) exclude each other</span></div>
+    <div class="thm_thmcontent"><p>   A singular point of type \(A_1\) is not of type \(A_2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:A1_not_A2">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.not_isTypeA_two_of_one">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:chart_at_point_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:chart_at_point" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.2</span><span class="lemma_thmtitle">Chart at a singular point</span></div>
+    <div class="thm_thmcontent"><p>   Let \(p\) be a singular point of \(\{ f=0\} \). There are coordinates in which \(p=[0:0:0:1]\) and \(f=w\, Q(x,y,z)+c(x,y,z)\), where \(c\) is cubic and \(Q\) is one of \(xy+z^2\), \(xy\), \(ax^2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:chart_at_point">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.SingularAt.exists_chart">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:chart_invariants_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:chart_invariants" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.3</span><span class="lemma_thmtitle">The chart is the quotient of \(X\)</span></div>
+    <div class="thm_thmcontent"><p>   The chart ring is the ring of \(\operatorname {SL}_4\)-invariant functions on \(X\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:chart_invariants">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.κ_bijective">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:closed_orbit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:closed_orbit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">6.4</span><span class="lemma_thmtitle">A criterion for a closed orbit</span></div>
+    <div class="thm_thmcontent"><p>   Let \(q\) be a semistable form that is not stable and lies in the closure of the orbit of every semistable form that is not stable. Then the orbit of \([q]\) is closed in \(\mathbb {P}V^{\mathrm{ss}}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#lem:closed_orbit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.closedOrbit_of_degenerate">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:closure_git_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:closure_git" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.2</span><span class="lemma_thmtitle">Orbit closures and the quotient</span></div>
+    <div class="thm_thmcontent"><p>   If \(h\) is semistable and lies in the closure of the orbit of \(f\), then \(f\) and \(h\) are GIT equivalent. </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:closure_git">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.GITEquiv.of_inOrbitClosure">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:comparison_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:comparison" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.7</span><span class="lemma_thmtitle">Comparison of quadratic parts</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f=w\, Q+c\) and suppose that \(p=[0:0:0:1]\) is of type \(A_n\) with \(n\ge 1\). Then the quadratic part of \(XY+Z^{n+1}\) is a multiple of \(Q\) up to invertible linear changes on both sides. If \(n=2\), then \(c\) has no zero on the vertex line of \(Q\) other than \(0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:comparison">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.exists_comparison">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:coordinates_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:coordinates" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.4</span><span class="lemma_thmtitle">Formal changes of coordinates</span></div>
+    <div class="thm_thmcontent"><p>  If \(x_i\equiv w_iX_i\) modulo \(\mathfrak {m}^2\) with \(w_i\ne 0\) for \(i=1,2,3\), then \(X_i\mapsto x_i\) defines an automorphism of the \(k\)-algebra \(S\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:coordinates">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.exists_autom" class="lean_decl">CubicGIT.exists_autom</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.quotient_equiv" class="lean_decl">CubicGIT.quotient_equiv</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:diagonal_limits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:diagonal_limits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.5</span><span class="lemma_thmtitle">Limits of diagonal subgroups</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\lambda (t)=\operatorname {diag}(t^{r_0},\dots ,t^{r_3})\) with \(\sum r_i=0\). The limit of \(\lambda (t)\cdot f\) exists if and only if all monomials of \(f\) have weight \(\ge 0\), and it is \(0\) if and only if they all have weight \({\gt}0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:diagonal_limits">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.nonneg_of_hasLimit_diag" class="lean_decl">CubicGIT.nonneg_of_hasLimit_diag</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.pos_of_hasLimit_diag_zero" class="lean_decl">CubicGIT.pos_of_hasLimit_diag_zero</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.exists_hasLimit_diag" class="lean_decl">CubicGIT.exists_hasLimit_diag</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.hasLimit_diag_zero" class="lean_decl">CubicGIT.hasLimit_diag_zero</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:diagonalization_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:diagonalization" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.4</span><span class="lemma_thmtitle">Diagonalization</span></div>
+    <div class="thm_thmcontent"><p>   For every one-parameter subgroup \(\rho \) of \(\operatorname {SL}_4\) there are \(g\in \operatorname {SL}_4\) and integers \(r_0\ge r_1\ge r_2\ge r_3\) with sum \(0\) such that \(g\, \rho (t)\, g^{-1}=\operatorname {diag}(t^{r_0},\dots ,t^{r_3})\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:diagonalization">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.OnePS.exists_diagonal">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:equivariant_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:equivariant" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">7.1</span><span class="lemma_thmtitle">The slice is equivariant</span></div>
+    <div class="thm_thmcontent"><p>   For \(h\in H\) and \(s\in W\), the substitution \(h\) sends \(F_s\) to \(F_{h\cdot s}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#lem:equivariant">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.slice_equivariant">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:etale_criterion_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:etale_criterion" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.5</span><span class="lemma_thmtitle">Étaleness from tangent vectors</span></div>
+    <div class="thm_thmcontent"><p>  A morphism of smooth affine \(k\)-schemes is étale at a \(k\)-point if it induces a bijection on tangent spaces there. </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:etale_criterion">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.isEtaleAt_of_tangent">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:f0_singular_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:f0_singular" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">6.2</span><span class="lemma_thmtitle">Singular points of \(f_0\)</span></div>
+    <div class="thm_thmcontent"><p>   The singular points of \(\{ xyz+w^3=0\} \) are \([1:0:0:0]\), \([0:1:0:0]\) and \([0:0:1:0]\). All three are of type \(A_2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#lem:f0_singular">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmB_f₀_sing">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:f0_strict_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:f0_strict" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">6.3</span><span class="lemma_thmtitle">\(f_0\) is strictly semistable</span></div>
+    <div class="thm_thmcontent"><p>   \(f_0\) is semistable and not stable. </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#lem:f0_strict">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.f₀_semistable" class="lean_decl">CubicGIT.f₀_semistable</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.f₀_not_stable" class="lean_decl">CubicGIT.f₀_not_stable</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:factor_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:factor" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.3</span><span class="lemma_thmtitle">Fixed-point factorization</span></div>
+    <div class="thm_thmcontent"><p>  Let \(d\le 3\), \(u_0\in S\) and \(c\in \mathfrak {m}^3\). There are \(a,b\in \mathfrak {m}^2\) and \(u\in S\) with </p>
+<div class="displaymath" id="a0000000034">
+  \[  XY+Z^du_0+c=(X+a)(Y+b)+Z^du .  \]
+</div>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:factor">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.exists_factor">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:gl_to_sl_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:gl_to_sl" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.6</span><span class="lemma_thmtitle">From \(\operatorname {GL}_4\) to \(\operatorname {SL}_4\)</span></div>
+    <div class="thm_thmcontent"><p>   If \(h\) is obtained from \(f\) by an invertible linear substitution and rescaling, then \([f]\) and \([h]\) lie in the same \(\operatorname {SL}_4\)-orbit. </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:gl_to_sl">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.sameOrbit_of_subst">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:hm_easy_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:hm_easy" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.3</span><span class="lemma_thmtitle">Hilbert–Mumford, easy direction</span></div>
+    <div class="thm_thmcontent"><p>   If \(\lim _{t\to 0}\rho (t)\cdot f=0\) for some \(\rho \), then \(f\) is unstable. If the limit exists for a nontrivial \(\rho \), then \(f\) is not stable. </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:hm_easy">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_semistable_of_limit_zero" class="lean_decl">CubicGIT.not_semistable_of_limit_zero</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_stable_of_limit" class="lean_decl">CubicGIT.not_stable_of_limit</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:inv_nbhd_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:inv_nbhd" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.1</span><span class="lemma_thmtitle">Invariant neighbourhoods</span></div>
+    <div class="thm_thmcontent"><p>   Every \(H\)-stable open neighbourhood of \(0\) in \(W\) contains \(\{ \theta \ne 0\} \) for some \(\theta \in k[W]^H\) with \(\theta (0)\neq 0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:inv_nbhd">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.exists_inv_nbhd">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:luna_applies_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:luna_applies" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.7</span><span class="lemma_thmtitle">Luna’s lemma applies</span></div>
+    <div class="thm_thmcontent"><p>   The conclusion of Axiom&#160;<a href="chap-axioms.html#ax:luna">3.3</a> holds for \(\varphi \colon \Gamma \times ^HW_\theta \to X\) at \([1,0]\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:luna_applies">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.etale_slice">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:models_agree_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:models_agree" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.10</span><span class="lemma_thmtitle">The two models of the quotient agree</span></div>
+    <div class="thm_thmcontent"><p>   Two forms in the chart have the same values on the chart ring if and only if they are GIT equivalent. </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:models_agree">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.chart_iff_git">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:normal_space_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:normal_space" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">7.3</span><span class="lemma_thmtitle">The normal space</span></div>
+    <div class="thm_thmcontent"><p>   \(V=\mathfrak {gl}_4\cdot f_0\oplus \langle x^3,y^3,z^3,x^2w,y^2w,z^2w\rangle \). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#lem:normal_space">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_normal">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:orbit_invariance_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:orbit_invariance" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.1</span><span class="lemma_thmtitle">Stability depends only on the orbit</span></div>
+    <div class="thm_thmcontent"><p>   If \(h=c\, (g\cdot f)\) with \(g\in \operatorname {SL}_4\) and \(c\ne 0\), then \(f\) and \(h\) are GIT equivalent, and if \(f\) is semistable or stable, so is \(h\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:orbit_invariance">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.Semistable.of_sameOrbit" class="lean_decl">CubicGIT.Semistable.of_sameOrbit</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.Stable.of_sameOrbit" class="lean_decl">CubicGIT.Stable.of_sameOrbit</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.GITEquiv.of_sameOrbit" class="lean_decl">CubicGIT.GITEquiv.of_sameOrbit</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:phi_etale_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:phi_etale" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.6</span><span class="lemma_thmtitle">\(\varphi \) is étale at the base point</span></div>
+    <div class="thm_thmcontent"><p>   The map \(\varphi \colon \Gamma \times ^HW_\theta \to X\) is étale at \([1,0]\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:phi_etale">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.phi_etaleAt">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:quadratic_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:quadratic" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.1</span><span class="lemma_thmtitle">Ternary quadratic forms</span></div>
+    <div class="thm_thmcontent"><p>  By an invertible linear change of \(X,Y,Z\) every quadratic form becomes \(XY+Z^2\), \(XY\) or \(aX^2\) with \(a\in k\). If the form involves only \(X,Y\), a change of \(X,Y\) is enough, and the result is \(XY\) or \(aX^2\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:quadratic">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.quad_normal" class="lean_decl">CubicGIT.quad_normal</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.quad_normal_two" class="lean_decl">CubicGIT.quad_normal_two</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:reduce_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:reduce" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.11</span><span class="lemma_thmtitle">One family of each kind is enough</span></div>
+    <div class="thm_thmcontent"><p>   Up to coordinates, every form in \(N_2\) or \(N_3\) lies in \(N_1\), and every form in \(U_1\) or \(U_2\) lies in \(U_3\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#lem:reduce">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.reduce_N2" class="lean_decl">CubicGIT.reduce_N2</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.reduce_N3" class="lean_decl">CubicGIT.reduce_N3</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.reduce_U1" class="lean_decl">CubicGIT.reduce_U1</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.reduce_U2" class="lean_decl">CubicGIT.reduce_U2</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:roots_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:roots" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.5</span><span class="lemma_thmtitle">Roots of units</span></div>
+    <div class="thm_thmcontent"><p>  A power series with nonzero constant term has an \(n\)-th root for every \(n\ge 1\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:roots">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.exists_root_of_unit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:stabilizer_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:stabilizer" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">7.2</span><span class="lemma_thmtitle">The stabilizer of \(f_0\)</span></div>
+    <div class="thm_thmcontent"><p>   An invertible matrix \(g\) sends \(f_0\) to a multiple of itself if and only if \(g=d\cdot h\) with \(d\in k^\times \) and \(h\in H\). That is, the stabilizer of \([f_0]\) in \(\operatorname {PGL}_4\) is \(H=T\rtimes S_3\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#lem:stabilizer">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_stab">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:theta_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:theta" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">7.5</span><span class="lemma_thmtitle">An invariant neighbourhood</span></div>
+    <div class="thm_thmcontent"><p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\ne 0\) such that, if \(\theta (u,v)\ne 0\), every singular point \(p\) of \(F_{u,v}\) satisfies \(p_i\ne 0\) and \(p_i^2\neq C_j(p)C_l(p)\) for some \(i\), where \(\{ i,j,l\} =\{ 1,2,3\} \) and \(C_j=3u_jx_j+2v_jw\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#lem:theta">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.exists_theta₀" class="lean_decl">CubicGIT.exists_theta₀</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.exists_theta" class="lean_decl">CubicGIT.exists_theta</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:type_negative_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:type_negative" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.8</span><span class="lemma_thmtitle">Negative criteria</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f=w\, Q+c\) and \(p=[0:0:0:1]\). </p>
+<ol class="enumerate">
+  <li><p>If \(Q\) is degenerate, then \(p\) is not of type \(A_1\). </p>
+</li>
+  <li><p>If \(Q=ax^2\), then \(p\) is not of type \(A_n\) for any \(n\ge 1\). </p>
+</li>
+  <li><p>If \(Q=xy\) and \(c\) has no \(z^3\) term, then \(p\) is not of type \(A_2\). </p>
+</li>
+  <li><p>If \(Q=xy+z^2\), then \(p\) is not of type \(A_n\) for any \(n\ge 2\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:type_negative">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_one" class="lean_decl">CubicGIT.not_isTypeA_one</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_of_rank_one" class="lean_decl">CubicGIT.not_isTypeA_of_rank_one</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_two" class="lean_decl">CubicGIT.not_isTypeA_two</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.not_isTypeA_of_rank_three" class="lean_decl">CubicGIT.not_isTypeA_of_rank_three</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:type_positive_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:type_positive" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">5.6</span><span class="lemma_thmtitle">Positive criteria</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f=w\, Q+c\) as in Lemma&#160;<a href="chap-theorem_A.html#lem:chart_at_point">5.2</a> and \(p=[0:0:0:1]\). </p>
+<ol class="enumerate">
+  <li><p>If \(Q=xy+z^2\), then \(p\) is of type \(A_1\). </p>
+</li>
+  <li><p>If \(Q=xy\) and the coefficient of \(z^3\) in \(c\) is not \(0\), then \(p\) is of type \(A_2\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#lem:type_positive">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.isTypeA_one" class="lean_decl">CubicGIT.isTypeA_one</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.isTypeA_two" class="lean_decl">CubicGIT.isTypeA_two</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:X_smooth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:X_smooth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.2</span><span class="lemma_thmtitle">The chart upstairs is smooth</span></div>
+    <div class="thm_thmcontent"><p>   \(X\) is smooth over \(k\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:X_smooth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.ChartData.ringA_smooth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:Y_smooth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:Y_smooth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">8.4</span><span class="lemma_thmtitle">\(\Gamma \times ^HW_\theta \) is smooth</span></div>
+    <div class="thm_thmcontent"><p>   The model of \(\Gamma \times ^HW_\theta \) is smooth over \(k\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#lem:Y_smooth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.ringB_smooth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:degenerate_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:degenerate" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">6.1</span><span class="proposition_thmtitle">Degeneration to \(f_0\)</span></div>
+    <div class="thm_thmcontent"><p>   If \(f\) is semistable and not stable, then \([f_0]\) lies in the closure of the orbit of \([f]\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#prop:degenerate">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.degenerate">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:max_N_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:max_N" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">4.8</span><span class="proposition_thmtitle">Maximal families for stability</span></div>
+    <div class="thm_thmcontent"><p>   Let \(r\ne 0\) be decreasing with sum \(0\). The set of cubic monomials of weight \(\ge 0\) is contained in \(N_1\), \(N_2\) or \(N_3\). None of these three is contained in another. </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#prop:max_N">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.maxN" class="lean_decl">CubicGIT.maxN</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.N_not_subset" class="lean_decl">CubicGIT.N_not_subset</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:max_U_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:max_U" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">4.9</span><span class="proposition_thmtitle">Maximal families for semistability</span></div>
+    <div class="thm_thmcontent"><p>   Let \(r\) be decreasing with sum \(0\). The set of cubic monomials of weight \({\gt}0\) is contained in \(U_1\), \(U_2\) or \(U_3\). None of these three is contained in another. </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#prop:max_U">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.maxU" class="lean_decl">CubicGIT.maxU</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.U_not_subset" class="lean_decl">CubicGIT.U_not_subset</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:slice_orbits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:slice_orbits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">7.4</span><span class="proposition_thmtitle">Orbits of \(H\) on \(W\)</span></div>
+    <div class="thm_thmcontent"><p>   Let \(s=(u,v)\in W\). </p>
+<ol class="enumerate">
+  <li><p>If \((u_i,v_i)\ne (0,0)\) for \(i=1,2,3\), then the orbit \(H\cdot s\) is closed in \(W\) and the stabilizer of \(s\) in \(H\) is finite. </p>
+</li>
+  <li><p>If \((u_i,v_i)=(0,0)\) for some \(i\), then \(0\) lies in the closure of \(H\cdot s\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#prop:slice_orbits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_slicestab">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:slice_singularities_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:slice_singularities" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">7.6</span><span class="proposition_thmtitle">Singularities on the slice</span></div>
+    <div class="thm_thmcontent"><p>   There is \(\theta \in k[W]^H\) with \(\theta (0)\ne 0\) such that the following holds if \(\theta (u,v)\ne 0\). Put \(P_i(\tau )=\tau ^3+v_i\tau +u_i\) and \(\Delta _i=4v_i^3+27u_i^2\). </p>
+<ol class="enumerate">
+  <li><p>The singular points of \(F_{u,v}\) are the points \(e_i+\tau e_4\) with \(P_i(\tau )=P_i'(\tau )=0\). </p>
+</li>
+  <li><p>For each \(i\) there is no such \(\tau \) if \(\Delta _i\neq 0\), and exactly one if \(\Delta _i=0\). </p>
+</li>
+  <li><p>The point is of type \(A_1\) if \((u_i,v_i)\ne (0,0)\) and of type \(A_2\) if \((u_i,v_i)=(0,0)\). </p>
+</li>
+  <li><p>\(F_{u,v}\) is semistable, and it is stable if and only if \((u_i,v_i)\ne (0,0)\) for \(i=1,2,3\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#prop:slice_singularities">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_sing">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:stable_points_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:stable_points" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">9.2</span><span class="proposition_thmtitle">The quotient at a stable point</span></div>
+    <div class="thm_thmcontent"><p>  Let \([f]\) be stable, with stabilizer \(\Gamma _f\subset \Gamma \) and normal space \(N_f\) to its orbit. Then \(\Gamma _f\) is finite, \(\dim N_f=4\), and \(\overline{M}\) at \(\pi ([f])\) is étale locally isomorphic to \(N_f/\Gamma _f\) at \(0\). </p>
+</div>
+
+    <a class="latex_link" href="chap-leftout.html#prop:stable_points">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:combinatorial_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:combinatorial" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.10</span><span class="theorem_thmtitle">Stability by families</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f\neq 0\). Then \(f\) is stable if and only if, up to coordinates, it lies in none of \(N_1,N_2,N_3\). It is semistable if and only if, up to coordinates, it lies in none of \(U_1,U_2,U_3\). </p>
+</div>
+
+    <a class="latex_link" href="chap-families.html#thm:combinatorial">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.stable_iff" class="lean_decl">CubicGIT.stable_iff</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.semistable_iff" class="lean_decl">CubicGIT.semistable_iff</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:etale_slice_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:etale_slice" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">8.8</span><span class="theorem_thmtitle">Theorem C, the étale slice</span></div>
+    <div class="thm_thmcontent"><p>   Every \(H\)-stable open neighbourhood of \(0\) in \(W\) contains \(W^\circ =\{ \theta \ne 0\} \), for some \(\theta \in k[W]^H\) with \(\theta (0)\neq 0\), such that the following holds. </p>
+<ol class="enumerate">
+  <li><p>\(F_s\) is semistable for \(s\in W^\circ \), and \(s\mapsto [F_s]\) induces an étale morphism \(\bar s\colon W^\circ /\! \! /H\to \overline{M}\) into the chart, with \(\bar s(0)=o\). </p>
+</li>
+  <li><p>The map \(\Gamma \times ^HW^\circ \to X\), \([g,s]\mapsto g\cdot [F_s]\), is strongly étale: it is étale, and \(\Gamma \times ^HW^\circ \cong X\times _{X/\! \! /\Gamma }(W^\circ /\! \! /H)\). Its image is \(\pi ^{-1}(U)\) for an affine open neighbourhood \(U\) of \(o\). </p>
+</li>
+  <li><p>For \(s\in W^\circ \) the stabilizer of \([F_s]\) in \(\Gamma \) is the stabilizer of \(s\) in \(H\). The orbit of \([F_s]\) is closed in \(\mathbb {P}V^{\mathrm{ss}}\) if and only if \(H\cdot s\) is closed in \(W\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#thm:etale_slice">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.explicitslice" class="lean_decl">CubicGIT.explicitslice</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.explicitslice_base" class="lean_decl">CubicGIT.explicitslice_base</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmC_slice_ac" class="lean_decl">CubicGIT.thmC_slice_ac</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:invariants_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:invariants" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">7.8</span><span class="theorem_thmtitle">Theorem C, the invariants</span></div>
+    <div class="thm_thmcontent"><p>   \(k[W]^H=k[A,B,E_1,E_2]\), and \(A,B,E_1,E_2\) are algebraically independent. So \(W/\! \! /H\cong \mathbb A^4\). </p>
+</div>
+
+    <a class="latex_link" href="chap-slice.html#thm:invariants">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_invariants">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:smooth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:smooth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">8.9</span><span class="theorem_thmtitle">Theorem C, smoothness</span></div>
+    <div class="thm_thmcontent"><p>   The local ring of \(\overline{M}\) at \(o\) is regular of dimension \(4\). </p>
+</div>
+
+    <a class="latex_link" href="chap-luna.html#thm:smooth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="lean/find/#doc/CubicGIT.thmC_smooth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:theorem_A_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:theorem_A" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">5.10</span><span class="theorem_thmtitle">Theorem A</span></div>
+    <div class="thm_thmcontent"><p>   Let \(f\ne 0\) be a cubic form and \(S=\{ f=0\} \). </p>
+<ol class="enumerate">
+  <li><p>\(S\) is stable if and only if every singular point of \(S\) is of type \(A_1\). </p>
+</li>
+  <li><p>\(S\) is semistable if and only if every singular point of \(S\) is of type \(A_1\) or \(A_2\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="chap-theorem_A.html#thm:theorem_A">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmA" class="lean_decl">CubicGIT.thmA</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.stable_iff_singular" class="lean_decl">CubicGIT.stable_iff_singular</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.semistable_iff_singular" class="lean_decl">CubicGIT.semistable_iff_singular</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:theorem_B_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:theorem_B" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">6.5</span><span class="theorem_thmtitle">Theorem B, the polystable orbit</span></div>
+    <div class="thm_thmcontent"><p>   \(f_0=xyz+w^3\) is polystable and not stable. Every form that is polystable and not stable lies in the orbit of \([f_0]\). </p>
+</div>
+
+    <a class="latex_link" href="chap-theorem_B.html#thm:theorem_B">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="lean/find/#doc/CubicGIT.thmB_orbit" class="lean_decl">CubicGIT.thmB_orbit</a></li>
+        
+           <li><a href="lean/find/#doc/CubicGIT.f₀_closedOrbit" class="lean_decl">CubicGIT.f₀_closedOrbit</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:slice"	[color=green,		fillcolor="#B0ECA3",		label=slice,		shape=box,		style=filled];	"thm:invariants"	[color=green,		fillcolor="#1CAC78",		label=invariants,		shape=ellipse,		style=filled];	"def:slice" -> "thm:invariants"	[style=dashed];	"lem:theta"	[color=green,		fillcolor="#1CAC78",		label=theta,		shape=ellipse,		style=filled];	"def:slice" -> "lem:theta"	[style=dashed];	"lem:equivariant"	[color=green,		fillcolor="#1CAC78",		label=equivariant,		shape=ellipse,		style=filled];	"def:slice" -> "lem:equivariant"	[style=dashed];	"lem:inv_nbhd"	[color=green,		fillcolor="#1CAC78",		label=inv_nbhd,		shape=ellipse,		style=filled];	"def:slice" -> "lem:inv_nbhd"	[style=dashed];	"prop:slice_orbits"	[color=green,		fillcolor="#1CAC78",		label=slice_orbits,		shape=ellipse,		style=filled];	"def:slice" -> "prop:slice_orbits"	[style=dashed];	"thm:etale_slice"	[color=green,		fillcolor="#9CEC8B",		label=etale_slice,		shape=ellipse,		style=filled];	"thm:invariants" -> "thm:etale_slice";	"thm:smooth"	[color=green,		fillcolor="#9CEC8B",		label=smooth,		shape=ellipse,		style=filled];	"thm:invariants" -> "thm:smooth";	"def:sing_locus"	[color=green,		fillcolor="#B0ECA3",		label=sing_locus,		shape=box,		style=filled];	"thm:invariants" -> "def:sing_locus"	[style=dashed];	"prop:slice_singularities"	[color=green,		fillcolor="#9CEC8B",		label=slice_singularities,		shape=ellipse,		style=filled];	"lem:theta" -> "prop:slice_singularities";	"def:model"	[color=green,		fillcolor="#B0ECA3",		label=model,		shape=box,		style=filled];	"lem:equivariant" -> "def:model"	[style=dashed];	"lem:stabilizer"	[color=green,		fillcolor="#1CAC78",		label=stabilizer,		shape=ellipse,		style=filled];	"lem:equivariant" -> "lem:stabilizer";	"lem:inv_nbhd" -> "thm:etale_slice";	"prop:slice_orbits" -> "thm:etale_slice";	"lem:phi_etale"	[color=green,		fillcolor="#1CAC78",		label=phi_etale,		shape=ellipse,		style=filled];	"lem:luna_applies"	[color=green,		fillcolor="#9CEC8B",		label=luna_applies,		shape=ellipse,		style=filled];	"lem:phi_etale" -> "lem:luna_applies";	"lem:luna_applies" -> "thm:etale_slice";	"cor:discriminant"	[color=green,		fillcolor="#9CEC8B",		label=discriminant,		shape=ellipse,		style=filled];	"lem:luna_applies" -> "cor:discriminant";	"lem:luna_applies" -> "thm:smooth";	"lem:Y_smooth"	[color=green,		fillcolor="#1CAC78",		label=Y_smooth,		shape=ellipse,		style=filled];	"lem:Y_smooth" -> "lem:phi_etale";	"def:sing_locus" -> "cor:discriminant"	[style=dashed];	"cor:disc_closed"	[color="#8A8A8A",		fillcolor="#E3E3E3",		label=disc_closed,		shape=ellipse,		style=filled];	"def:sing_locus" -> "cor:disc_closed"	[style=dashed];	"prop:slice_singularities" -> "thm:etale_slice";	"prop:slice_singularities" -> "cor:discriminant";	"cor:slice_over_o"	[color=green,		fillcolor="#9CEC8B",		label=slice_over_o,		shape=ellipse,		style=filled];	"prop:slice_singularities" -> "cor:slice_over_o";	"def:model" -> "lem:Y_smooth"	[style=dashed];	"lem:stabilizer" -> "lem:luna_applies";	"lem:hm_easy"	[color=green,		fillcolor="#1CAC78",		label=hm_easy,		shape=ellipse,		style=filled];	"cor:hm_support"	[color=green,		fillcolor="#9CEC8B",		label=hm_support,		shape=ellipse,		style=filled];	"lem:hm_easy" -> "cor:hm_support";	"thm:combinatorial"	[color=green,		fillcolor="#9CEC8B",		label=combinatorial,		shape=ellipse,		style=filled];	"cor:hm_support" -> "thm:combinatorial";	"cor:normal_forms"	[color=green,		fillcolor="#9CEC8B",		label=normal_forms,		shape=ellipse,		style=filled];	"thm:combinatorial" -> "cor:normal_forms";	"thm:theorem_A"	[color=green,		fillcolor="#9CEC8B",		label=theorem_A,		shape=ellipse,		style=filled];	"cor:normal_forms" -> "thm:theorem_A";	"lem:models_agree"	[color=green,		fillcolor="#1CAC78",		label=models_agree,		shape=ellipse,		style=filled];	"lem:models_agree" -> "cor:discriminant";	"prop:max_N"	[color=green,		fillcolor="#1CAC78",		label=max_N,		shape=ellipse,		style=filled];	"prop:max_N" -> "thm:combinatorial";	"ax:luna"	[color="#B3261E",		fillcolor="#F6B8B0",		label=luna,		shape=hexagon,		style=filled];	"ax:luna" -> "lem:luna_applies";	"def:type_A"	[color=green,		fillcolor="#B0ECA3",		label=type_A,		shape=box,		style=filled];	"def:type_A" -> "lem:theta"	[style=dashed];	"def:type_A" -> "def:sing_locus"	[style=dashed];	"def:type_A" -> "lem:stabilizer";	"lem:chart_at_point"	[color=green,		fillcolor="#1CAC78",		label=chart_at_point,		shape=ellipse,		style=filled];	"def:type_A" -> "lem:chart_at_point"	[style=dashed];	"lem:type_positive"	[color=green,		fillcolor="#1CAC78",		label=type_positive,		shape=ellipse,		style=filled];	"def:type_A" -> "lem:type_positive"	[style=dashed];	"lem:comparison"	[color=green,		fillcolor="#1CAC78",		label=comparison,		shape=ellipse,		style=filled];	"def:type_A" -> "lem:comparison"	[style=dashed];	"lem:A1_not_A2"	[color=green,		fillcolor="#1CAC78",		label=A1_not_A2,		shape=ellipse,		style=filled];	"lem:chart_at_point" -> "lem:A1_not_A2";	"lem:chart_at_point" -> "thm:theorem_A";	"lem:type_positive" -> "thm:theorem_A";	"lem:f0_singular"	[color=green,		fillcolor="#1CAC78",		label=f0_singular,		shape=ellipse,		style=filled];	"lem:type_positive" -> "lem:f0_singular";	"lem:type_negative"	[color=green,		fillcolor="#1CAC78",		label=type_negative,		shape=ellipse,		style=filled];	"lem:comparison" -> "lem:type_negative";	"lem:A1_not_A2" -> "prop:slice_singularities";	"lem:f0_strict"	[color=green,		fillcolor="#9CEC8B",		label=f0_strict,		shape=ellipse,		style=filled];	"lem:A1_not_A2" -> "lem:f0_strict";	"thm:theorem_A" -> "prop:slice_singularities";	"thm:theorem_A" -> "lem:f0_strict";	"prop:degenerate"	[color=green,		fillcolor="#9CEC8B",		label=degenerate,		shape=ellipse,		style=filled];	"thm:theorem_A" -> "prop:degenerate";	"cor:dimension"	[color="#8A8A8A",		fillcolor="#E3E3E3",		label=dimension,		shape=ellipse,		style=filled];	"thm:theorem_A" -> "cor:dimension"	[style=dashed];	"cor:boundary"	[color=green,		fillcolor="#9CEC8B",		label=boundary,		shape=ellipse,		style=filled];	"cor:boundary" -> "cor:slice_over_o";	"lem:f0_singular" -> "lem:f0_strict";	"lem:type_negative" -> "lem:A1_not_A2";	"lem:type_negative" -> "thm:theorem_A";	"lem:f0_strict" -> "cor:boundary";	"thm:theorem_B"	[color=green,		fillcolor="#9CEC8B",		label=theorem_B,		shape=ellipse,		style=filled];	"lem:f0_strict" -> "thm:theorem_B";	"thm:theorem_B" -> "lem:luna_applies";	"prop:degenerate" -> "cor:boundary";	"prop:degenerate" -> "thm:theorem_B";	"def:luna_terms"	[color=green,		fillcolor="#B0ECA3",		label=luna_terms,		shape=box,		style=filled];	"def:luna_terms" -> "ax:luna"	[style=dashed];	"lem:quadratic"	[color=green,		fillcolor="#1CAC78",		label=quadratic,		shape=ellipse,		style=filled];	"lem:quadratic" -> "lem:chart_at_point";	"lem:closed_orbit"	[color=green,		fillcolor="#9CEC8B",		label=closed_orbit,		shape=ellipse,		style=filled];	"lem:closed_orbit" -> "thm:theorem_B";	"lem:X_smooth"	[color=green,		fillcolor="#1CAC78",		label=X_smooth,		shape=ellipse,		style=filled];	"lem:X_smooth" -> "lem:phi_etale";	"prop:max_U"	[color=green,		fillcolor="#1CAC78",		label=max_U,		shape=ellipse,		style=filled];	"prop:max_U" -> "thm:combinatorial";	"cor:disc_identity"	[color=green,		fillcolor="#1CAC78",		label=disc_identity,		shape=ellipse,		style=filled];	"cor:disc_identity" -> "cor:discriminant";	"lem:gl_to_sl"	[color=green,		fillcolor="#1CAC78",		label=gl_to_sl,		shape=ellipse,		style=filled];	"lem:gl_to_sl" -> "prop:degenerate";	"lem:orbit_invariance"	[color=green,		fillcolor="#1CAC78",		label=orbit_invariance,		shape=ellipse,		style=filled];	"lem:orbit_invariance" -> "cor:hm_support";	"lem:reduce"	[color=green,		fillcolor="#1CAC78",		label=reduce,		shape=ellipse,		style=filled];	"lem:reduce" -> "cor:normal_forms";	"lem:factor"	[color=green,		fillcolor="#1CAC78",		label=factor,		shape=ellipse,		style=filled];	"lem:factor" -> "lem:type_positive";	"lem:coordinates"	[color=green,		fillcolor="#1CAC78",		label=coordinates,		shape=ellipse,		style=filled];	"lem:coordinates" -> "lem:type_positive";	"def:chart"	[color=green,		fillcolor="#B0ECA3",		label=chart,		shape=box,		style=filled];	"def:chart" -> "def:sing_locus"	[style=dashed];	"def:chart" -> "def:model"	[style=dashed];	"def:chart" -> "lem:models_agree"	[style=dashed];	"def:chart" -> "lem:X_smooth"	[style=dashed];	"lem:chart_invariants"	[color=green,		fillcolor="#1CAC78",		label=chart_invariants,		shape=ellipse,		style=filled];	"def:chart" -> "lem:chart_invariants"	[style=dashed];	"lem:chart_invariants" -> "thm:etale_slice";	"lem:chart_invariants" -> "cor:discriminant";	"lem:chart_invariants" -> "thm:smooth";	"prop:stable_points"	[color="#8A8A8A",		fillcolor="#E3E3E3",		label=stable_points,		shape=ellipse,		style=filled];	"lem:closure_git"	[color=green,		fillcolor="#1CAC78",		label=closure_git,		shape=ellipse,		style=filled];	"lem:closure_git" -> "cor:boundary";	"def:families"	[color=green,		fillcolor="#B0ECA3",		label=families,		shape=box,		style=filled];	"def:families" -> "prop:max_N"	[style=dashed];	"def:families" -> "prop:max_U"	[style=dashed];	"def:families" -> "lem:reduce"	[style=dashed];	"def:quotient_points"	[color=green,		fillcolor="#B0ECA3",		label=quotient_points,		shape=box,		style=filled];	"def:quotient_points" -> "cor:disc_closed"	[style=dashed];	"def:quotient_points" -> "lem:models_agree"	[style=dashed];	"def:quotient_points" -> "lem:orbit_invariance"	[style=dashed];	"def:quotient_points" -> "prop:stable_points"	[style=dashed];	"def:quotient_points" -> "lem:closure_git"	[style=dashed];	"ax:mumford_quotient"	[color="#B3261E",		fillcolor="#F6B8B0",		label=mumford_quotient,		shape=hexagon,		style=filled];	"def:quotient_points" -> "ax:mumford_quotient"	[style=dashed];	"ax:mumford_quotient" -> "cor:boundary";	"ax:mumford_quotient" -> "lem:closed_orbit";	"def:stability"	[color=green,		fillcolor="#B0ECA3",		label=stability,		shape=box,		style=filled];	"def:stability" -> "lem:hm_easy"	[style=dashed];	"def:stability" -> "lem:gl_to_sl"	[style=dashed];	"def:stability" -> "def:chart"	[style=dashed];	"def:stability" -> "def:quotient_points"	[style=dashed];	"ax:hilbert_mumford"	[color="#B3261E",		fillcolor="#F6B8B0",		label=hilbert_mumford,		shape=hexagon,		style=filled];	"def:stability" -> "ax:hilbert_mumford"	[style=dashed];	"ax:hilbert_mumford" -> "cor:hm_support";	"def:f0"	[color=green,		fillcolor="#B0ECA3",		label=f0,		shape=box,		style=filled];	"def:f0" -> "def:slice"	[style=dashed];	"def:f0" -> "lem:f0_singular"	[style=dashed];	"def:f0" -> "prop:degenerate"	[style=dashed];	"def:f0" -> "def:chart"	[style=dashed];	"lem:normal_space"	[color=green,		fillcolor="#1CAC78",		label=normal_space,		shape=ellipse,		style=filled];	"def:f0" -> "lem:normal_space"	[style=dashed];	"lem:normal_space" -> "lem:phi_etale";	"def:inv_gen"	[color=green,		fillcolor="#B0ECA3",		label=inv_gen,		shape=box,		style=filled];	"def:inv_gen" -> "thm:invariants"	[style=dashed];	"def:inv_gen" -> "cor:disc_identity"	[style=dashed];	"lem:diagonal_limits"	[color=green,		fillcolor="#1CAC78",		label=diagonal_limits,		shape=ellipse,		style=filled];	"lem:diagonal_limits" -> "cor:hm_support";	"def:cubic_forms"	[color=green,		fillcolor="#B0ECA3",		label=cubic_forms,		shape=box,		style=filled];	"def:cubic_forms" -> "def:type_A"	[style=dashed];	"def:cubic_forms" -> "def:families"	[style=dashed];	"def:cubic_forms" -> "def:stability"	[style=dashed];	"def:cubic_forms" -> "def:f0"	[style=dashed];	"def:one_ps"	[color=green,		fillcolor="#B0ECA3",		label=one_ps,		shape=box,		style=filled];	"def:cubic_forms" -> "def:one_ps"	[style=dashed];	"def:one_ps" -> "lem:hm_easy"	[style=dashed];	"def:one_ps" -> "ax:hilbert_mumford"	[style=dashed];	"def:one_ps" -> "lem:diagonal_limits"	[style=dashed];	"lem:diagonalization"	[color=green,		fillcolor="#1CAC78",		label=diagonalization,		shape=ellipse,		style=filled];	"def:one_ps" -> "lem:diagonalization"	[style=dashed];	"lem:diagonalization" -> "cor:hm_support";	"lem:roots"	[color=green,		fillcolor="#1CAC78",		label=roots,		shape=ellipse,		style=filled];	"lem:roots" -> "lem:type_positive";	"lem:etale_criterion"	[color=green,		fillcolor="#1CAC78",		label=etale_criterion,		shape=ellipse,		style=filled];	"lem:etale_criterion" -> "lem:phi_etale";}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

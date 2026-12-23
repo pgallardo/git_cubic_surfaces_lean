@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The boundary and Theorem B</title>
+<link rel="next" href="chap-slice.html" title="The slice" />
+<link rel="prev" href="chap-theorem_A.html" title="Singularities and Theorem A" />
+<link rel="up" href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The GIT quotient of cubic surfaces: Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-introduction.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-introduction.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">What is assumed</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000003"><span class="toc_ref">1.2</span> <span class="toc_entry">How the Lean statements differ from the article</span></a>
+ </li>
+<li class="">
+  <a href="chap-introduction.html#a0000000004"><span class="toc_ref">1.3</span> <span class="toc_entry">How to read this blueprint</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-definitions.html"><span class="toc_ref">2</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="chap-axioms.html"><span class="toc_ref">3</span> <span class="toc_entry">The three assumed inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html"><span class="toc_ref">4</span> <span class="toc_entry">One-parameter subgroups and maximal families</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-families.html#a0000000005"><span class="toc_ref">4.1</span> <span class="toc_entry">Orbits and limits</span></a>
+ </li>
+<li class="">
+  <a href="chap-families.html#a0000000006"><span class="toc_ref">4.2</span> <span class="toc_entry">The maximal families</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html"><span class="toc_ref">5</span> <span class="toc_entry">Singularities and Theorem A</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-theorem_A.html#a0000000007"><span class="toc_ref">5.1</span> <span class="toc_entry">Coordinates at a singular point</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000008"><span class="toc_ref">5.2</span> <span class="toc_entry">Power series</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000009"><span class="toc_ref">5.3</span> <span class="toc_entry">Recognizing and excluding \(A_1\) and \(A_2\)</span></a>
+ </li>
+<li class="">
+  <a href="chap-theorem_A.html#a0000000010"><span class="toc_ref">5.4</span> <span class="toc_entry">Theorem A</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-theorem_B.html"><span class="toc_ref">6</span> <span class="toc_entry">The boundary and Theorem B</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html"><span class="toc_ref">7</span> <span class="toc_entry">The slice</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-slice.html#a0000000011"><span class="toc_ref">7.1</span> <span class="toc_entry">The stabilizer and the normal space</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000012"><span class="toc_ref">7.2</span> <span class="toc_entry">Stability on the slice</span></a>
+ </li>
+<li class="">
+  <a href="chap-slice.html#a0000000013"><span class="toc_ref">7.3</span> <span class="toc_entry">The ring of invariants</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-luna.html"><span class="toc_ref">8</span> <span class="toc_entry">The étale slice and Theorem C</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-luna.html#a0000000014"><span class="toc_ref">8.1</span> <span class="toc_entry">The hypotheses of Luna’s lemma</span></a>
+ </li>
+<li class="">
+  <a href="chap-luna.html#a0000000015"><span class="toc_ref">8.2</span> <span class="toc_entry">Theorem C</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-leftout.html"><span class="toc_ref">9</span> <span class="toc_entry">Parts of the article that are not formalized</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:theorem_B">6 The boundary and Theorem B</h1>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:degenerate">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">6.1</span>
+    <span class="proposition_thmtitle">Degeneration to \(f_0\)</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#prop:degenerate">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-definitions.html#def:one_ps">Definition 2.4</a></li>
+          
+          <li><a href="chap-definitions.html#def:families">Definition 2.5</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-families.html#lem:gl_to_sl">Lemma 4.6</a></li>
+          
+          <li><a href="chap-families.html#thm:combinatorial">Theorem 4.10</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:chart_at_point">Lemma 5.2</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_positive">Lemma 5.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#thm:theorem_A">Theorem 5.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.degenerate" class="lean_decl">CubicGIT.degenerate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   If \(f\) is semistable and not stable, then \([f_0]\) lies in the closure of the orbit of \([f]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Corollary&#160;<a href="chap-families.html#cor:normal_forms">4.12</a> we may assume \(f=wx\, \ell (x,y,z)+c(x,y,z)\). If \(\ell \) were a multiple of \(x\), then \(f\) would lie in \(U_2\) and be unstable. So after a change of coordinates \(\ell =y\). The coefficient of \(z^3\) in \(c\) is not \(0\), since otherwise \(f\) would lie in \(U_3\). Exchange \(z\) and \(w\) and rescale: \(f=xyz+w^3+\cdots \), where the other monomials involve only \(x,y,w\) and are divisible by \(x\) or \(y\). Then \(\operatorname {diag}(t,t,t^{-2},1)\cdot f\to f_0\) as \(t\to 0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:f0_singular">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.2</span>
+    <span class="lemma_thmtitle">Singular points of \(f_0\)</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#lem:f0_singular">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:type_positive">Lemma 5.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmB_f₀_sing" class="lean_decl">CubicGIT.thmB_f₀_sing</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   The singular points of \(\{ xyz+w^3=0\} \) are \([1:0:0:0]\), \([0:1:0:0]\) and \([0:0:1:0]\). All three are of type \(A_2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The partial derivatives are \(yz\), \(xz\), \(xy\) and \(3w^2\). The type is given by Lemma&#160;<a href="chap-theorem_A.html#lem:type_positive">5.6</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:f0_strict">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.3</span>
+    <span class="lemma_thmtitle">\(f_0\) is strictly semistable</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#lem:f0_strict">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:A1_not_A2">Lemma 5.9</a></li>
+          
+          <li><a href="chap-theorem_A.html#thm:theorem_A">Theorem 5.10</a></li>
+          
+          <li><a href="chap-theorem_B.html#lem:f0_singular">Lemma 6.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.f₀_semistable" class="lean_decl">CubicGIT.f₀_semistable</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.f₀_not_stable" class="lean_decl">CubicGIT.f₀_not_stable</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   \(f_0\) is semistable and not stable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000044">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Theorem&#160;<a href="chap-theorem_A.html#thm:theorem_A">5.10</a>, with Lemmas&#160;<a href="chap-theorem_B.html#lem:f0_singular">6.2</a> and&#160;<a href="chap-theorem_A.html#lem:A1_not_A2">5.9</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:closed_orbit">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.4</span>
+    <span class="lemma_thmtitle">A criterion for a closed orbit</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#lem:closed_orbit">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:quotient_points">Definition 2.3</a></li>
+          
+          <li><a href="chap-axioms.html#ax:mumford_quotient">Axiom 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.closedOrbit_of_degenerate" class="lean_decl">CubicGIT.closedOrbit_of_degenerate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(q\) be a semistable form that is not stable and lies in the closure of the orbit of every semistable form that is not stable. Then the orbit of \([q]\) is closed in \(\mathbb {P}V^{\mathrm{ss}}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000045">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Axiom&#160;<a href="chap-axioms.html#ax:mumford_quotient">3.2</a>(a) there is a polystable form \(h\) that is GIT equivalent to \(q\). It is not stable, because the stable locus is saturated and \(q\) is not stable. So \(q\) lies in the closure of the orbit of \(h\), which is closed. Hence \(q\) lies in the orbit of \(h\), and its orbit is closed. This replaces the use of Borel’s theorem in the article. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:theorem_B">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.5</span>
+    <span class="theorem_thmtitle">Theorem B, the polystable orbit</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#thm:theorem_B">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-theorem_B.html#prop:degenerate">Proposition 6.1</a></li>
+          
+          <li><a href="chap-theorem_B.html#lem:f0_strict">Lemma 6.3</a></li>
+          
+          <li><a href="chap-theorem_B.html#lem:closed_orbit">Lemma 6.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmB_orbit" class="lean_decl">CubicGIT.thmB_orbit</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.f₀_closedOrbit" class="lean_decl">CubicGIT.f₀_closedOrbit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(f_0=xyz+w^3\) is polystable and not stable. Every form that is polystable and not stable lies in the orbit of \([f_0]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000046">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The orbit of \([f_0]\) is closed by Proposition&#160;<a href="chap-theorem_B.html#prop:degenerate">6.1</a> and Lemmas&#160;<a href="chap-theorem_B.html#lem:f0_strict">6.3</a> and&#160;<a href="chap-theorem_B.html#lem:closed_orbit">6.4</a>. If \(f\) is polystable and not stable, then \([f_0]\) lies in the closure of its orbit, which is closed. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:boundary">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">6.6</span>
+    <span class="corollary_thmtitle">Theorem B, the boundary and its fibre</span>
+    <div class="thm_header_extras">
+
+    
+    <span title="formalized">✓</span>
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-theorem_B.html#cor:boundary">#</a>
+    
+    <a class="icon proof" href="chap-theorem_B.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-definitions.html#def:cubic_forms">Definition 2.1</a></li>
+          
+          <li><a href="chap-definitions.html#def:stability">Definition 2.2</a></li>
+          
+          <li><a href="chap-definitions.html#def:quotient_points">Definition 2.3</a></li>
+          
+          <li><a href="chap-definitions.html#def:type_A">Definition 2.6</a></li>
+          
+          <li><a href="chap-definitions.html#def:f0">Definition 2.7</a></li>
+          
+          <li><a href="chap-axioms.html#ax:mumford_quotient">Axiom 3.2</a></li>
+          
+          <li><a href="chap-families.html#lem:closure_git">Lemma 4.2</a></li>
+          
+          <li><a href="chap-theorem_A.html#lem:A1_not_A2">Lemma 5.9</a></li>
+          
+          <li><a href="chap-theorem_A.html#thm:theorem_A">Theorem 5.10</a></li>
+          
+          <li><a href="chap-theorem_B.html#prop:degenerate">Proposition 6.1</a></li>
+          
+          <li><a href="chap-theorem_B.html#lem:f0_strict">Lemma 6.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmB_boundary" class="lean_decl">CubicGIT.thmB_boundary</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.thmB_fibre" class="lean_decl">CubicGIT.thmB_fibre</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.gitEquiv_f₀_iff" class="lean_decl">CubicGIT.gitEquiv_f₀_iff</a></li>
+          
+          <li><a href="lean/find/#doc/CubicGIT.not_stable_iff_A2" class="lean_decl">CubicGIT.not_stable_iff_A2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   Let \(o=\pi ([f_0])\). </p>
+<ol class="enumerate">
+  <li><p>\(o\) is the only point of \(\overline{M}\) that is not the image of a stable form. </p>
+</li>
+  <li><p>A form \(f\ne 0\) is semistable with \(\pi ([f])=o\) if and only if all its singular points are of type \(A_1\) or \(A_2\) and at least one is of type \(A_2\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000047">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Proposition&#160;<a href="chap-theorem_B.html#prop:degenerate">6.1</a> and Lemma&#160;<a href="chap-families.html#lem:closure_git">4.2</a> every semistable form that is not stable maps to \(o\). A stable form does not, because the stable locus is saturated. The description of the fibre is Theorem&#160;<a href="chap-theorem_A.html#thm:theorem_A">5.10</a> with Lemma&#160;<a href="chap-theorem_A.html#lem:A1_not_A2">5.9</a>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-theorem_A.html" title="Singularities and Theorem A"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The GIT quotient of cubic surfaces: Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-slice.html" title="The slice"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
